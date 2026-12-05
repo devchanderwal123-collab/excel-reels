@@ -1,0 +1,17 @@
+Naam alag karne ke liye formula? Bilkul nahi! 🚫
+
+Excel ka Flash Fill (Ctrl + E) pattern khud samajh leta hai:
+1️⃣ Pehli cell mein khud likho (jaise "Rahul")
+2️⃣ Next cell select karo
+3️⃣ Ctrl + E dabao — baaki sab 2 second mein fill ✅
+
+Isse ye bhi kar sakte ho:
+👉 Last name nikalna
+👉 Email se naam nikalna
+👉 Phone number format karna
+👉 Initials banana
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #msexcel #excelshortcuts #flashfill #mis #misexecutive #dataanalyst #exceltricks #officetips #hinglish #learnexcel #exceltutorial #productivity

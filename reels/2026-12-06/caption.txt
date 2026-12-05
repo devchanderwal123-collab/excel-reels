@@ -1,0 +1,19 @@
+VLOOKUP mein column number ginna band karo! 🙅
+
+XLOOKUP ka simple formula:
+=XLOOKUP(lookup_value, lookup_range, return_range)
+
+Example: =XLOOKUP(A6,A2:A5,C2:C5) → P103 ka price 2500 ✅
+
+XLOOKUP ke fayde:
+👉 Exact match by default
+👉 Left side bhi dhoondhe
+👉 Not found par apna message
+👉 Column insert se formula nahi tootega
+
+(Excel 2021 / Microsoft 365 mein available)
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #xlookup #vlookup #msexcel #exceltricks #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #hinglish #officetips

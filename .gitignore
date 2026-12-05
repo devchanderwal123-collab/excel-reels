@@ -1,0 +1,4 @@
+.kokoro/
+__pycache__/
+**/_work/
+reels/*/preview.png

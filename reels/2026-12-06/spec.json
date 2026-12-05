@@ -1,0 +1,151 @@
+{
+ "id": "2026-12-06",
+ "tip_no": 2,
+ "tag": "XLOOKUP",
+ "topic": "XLOOKUP se price dhoondhna (VLOOKUP ka better option)",
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "VLOOKUP mein",
+    "column number gin-gin ke",
+    "thak gaye ho?"
+   ],
+   "box": [
+    "Use karo XLOOKUP",
+    "seedha aur easy"
+   ],
+   "say": [
+    "वीलुकअप में कॉलम नंबर गिन गिन के थक गए हो?",
+    "यूज़ करो एक्स लुकअप, सीधा और ईज़ी।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Code P103 ka Price chahiye",
+   "headers": [
+    "Code",
+    "Product",
+    "Price"
+   ],
+   "rows": [
+    [
+     "P101",
+     "Shirt",
+     "850"
+    ],
+    [
+     "P102",
+     "Jeans",
+     "1200"
+    ],
+    [
+     "P103",
+     "Jacket",
+     "2500"
+    ],
+    [
+     "P104",
+     "Cap",
+     "300"
+    ],
+    [
+     "P103",
+     "Price =",
+     ""
+    ]
+   ],
+   "note": [
+    "Column index number?",
+    "Bhool jao."
+   ],
+   "say": [
+    "ये है डेटा। कोड पी वन ज़ीरो थ्री का प्राइस चाहिए।",
+    "कॉलम इंडेक्स नंबर? भूल जाओ।"
+   ],
+   "refs": true
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "Result cell mein ye likho",
+   "headers": [
+    "Code",
+    "Product",
+    "Price"
+   ],
+   "rows": [
+    [
+     "P101",
+     "Shirt",
+     "850"
+    ],
+    [
+     "P102",
+     "Jeans",
+     "1200"
+    ],
+    [
+     "P103",
+     "Jacket",
+     "2500"
+    ],
+    [
+     "P104",
+     "Cap",
+     "300"
+    ],
+    [
+     "P103",
+     "Price =",
+     ""
+    ]
+   ],
+   "cell": [
+    4,
+    2
+   ],
+   "text": "=XLOOKUP(A6,A2:A5,C2:C5)",
+   "result": "2500",
+   "note": "Enter dabao - answer ready!",
+   "say": [
+    "स्टेप वन। रिज़ल्ट सेल में ये फ़ॉर्मूला लिखो,",
+    "इक्वल टू एक्स लुकअप, ए सिक्स, ए टू से ए फ़ाइव, सी टू से सी फ़ाइव।",
+    "एंटर दबाओ, आंसर रेडी!"
+   ],
+   "refs": true
+  },
+  {
+   "type": "list",
+   "big": [
+    "No column count.",
+    "Left lookup bhi!"
+   ],
+   "sub": "XLOOKUP ke fayde:",
+   "items": [
+    "Exact match by default",
+    "Left side bhi dhoondhe",
+    "Not found par apna message",
+    "Column insert se tootega nahi"
+   ],
+   "say": [
+    "कोई कॉलम काउंट नहीं।",
+    "लेफ़्ट लुकअप भी!",
+    "एक्स लुकअप के फ़ायदे,",
+    "एग्ज़ैक्ट मैच बाय डिफ़ॉल्ट,",
+    "लेफ़्ट साइड भी ढूंढे,",
+    "नॉट फ़ाउंड पर अपना मैसेज,",
+    "और कॉलम इंसर्ट से टूटेगा नहीं।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "सेव करो, काम आएगा!",
+    "डेली एक्सेल और एम आई एस टिप्स के लिए, फ़ॉलो करो।"
+   ]
+  }
+ ],
+ "caption": "VLOOKUP mein column number ginna band karo! 🙅\n\nXLOOKUP ka simple formula:\n=XLOOKUP(lookup_value, lookup_range, return_range)\n\nExample: =XLOOKUP(A6,A2:A5,C2:C5) → P103 ka price 2500 ✅\n\nXLOOKUP ke fayde:\n👉 Exact match by default\n👉 Left side bhi dhoondhe\n👉 Not found par apna message\n👉 Column insert se formula nahi tootega\n\n(Excel 2021 / Microsoft 365 mein available)\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #xlookup #vlookup #msexcel #exceltricks #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #hinglish #officetips"
+}

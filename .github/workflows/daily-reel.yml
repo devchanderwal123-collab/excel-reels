@@ -1,0 +1,61 @@
+name: Daily Reel
+
+# Backup only: daily reels are made by the Claude scheduled task (see DAILY_RUN.md).
+# Use "Run workflow" to render the next spec from bank/ if Claude is unavailable.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-reel
+  cancel-in-progress: false
+
+jobs:
+  make-reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      KOKORO_DIR: ${{ github.workspace }}/.kokoro
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+
+      - name: Install Python packages
+        run: pip install -q kokoro-onnx soundfile numpy pillow
+
+      - name: Cache voice model
+        id: kcache
+        uses: actions/cache@v4
+        with:
+          path: .kokoro
+          key: kokoro-v1.0
+
+      - name: Download voice model
+        if: steps.kcache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p .kokoro
+          curl -sSL -o .kokoro/kokoro.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+          curl -sSL -o .kokoro/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+
+      - name: Make today's reel
+        run: python3 scripts/next_reel.py
+
+      - name: Commit and push
+        run: |
+          git config user.name "excel-reels-bot"
+          git config user.email "excel-reels-bot@users.noreply.github.com"
+          git add -A reels queue.json bank
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit"
+          else
+            git commit -m "Daily reel $(TZ=Asia/Kolkata date +%F)"
+            git push
+          fi
