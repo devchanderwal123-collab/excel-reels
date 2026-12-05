@@ -23,6 +23,7 @@ var CONFIG = {
   SHEET_NAME: 'Reels',
   PAGES_BASE: 'https://YOUR_GITHUB_USERNAME.github.io/excel-reels/',
   APPROVER_EMAIL: 'chauhansatyamsilika@gmail.com',
+  WEBAPP_URL: 'PASTE_WEB_APP_URL_ENDING_IN_/exec',  // Deploy > Manage deployments > Web app URL
   PUBLISH_MODE: 'MANUAL',                       // 'MANUAL' (you post yourself), 'MAKE' or 'API'
   MAKE_WEBHOOK_URL: 'PASTE_MAKE_WEBHOOK_URL_HERE',
   MAKE_TIMEOUT_MINUTES: 30,                     // no reply from Make by then = Failed
@@ -120,7 +121,7 @@ function checkQueue() {
 }
 
 function sendApprovalEmail_(it, videoUrl, caption) {
-  var base = ScriptApp.getService().getUrl();
+  var base = getWebAppUrl_();
   var k = PropertiesService.getScriptProperties().getProperty('APPROVE_SECRET');
   var review = base + '?id=' + encodeURIComponent(it.id) + '&k=' + k;
   var html =
@@ -316,7 +317,7 @@ function sendToMake_(id, videoUrl, caption) {
     id: String(id),
     video_url: videoUrl,
     caption: caption,
-    callback_url: ScriptApp.getService().getUrl(),
+    callback_url: getWebAppUrl_(),
     k: k
   };
   var res = UrlFetchApp.fetch(CONFIG.MAKE_WEBHOOK_URL, {
@@ -453,6 +454,30 @@ function igFetch_(url, opt) {
 }
 
 /* ============================== HELPERS ============================== */
+
+/** The /exec link from Deploy > Manage deployments. getService().getUrl() can return a /dev link
+ *  when run from the editor, and /dev links don't open on phones. */
+function getWebAppUrl_() {
+  var u = String(CONFIG.WEBAPP_URL || '');
+  if (u.indexOf('https://') === 0 && u.indexOf('/exec') > -1) return u;
+  return ScriptApp.getService().getUrl();
+}
+
+/** Re-sends the email for every reel that is still Pending (use after fixing WEBAPP_URL). */
+function resendPendingEmails() {
+  var sh = getSheet_();
+  var last = sh.getLastRow();
+  if (last < 2) return;
+  var vals = sh.getRange(2, 1, last - 1, HEADERS.length).getValues();
+  var n = 0;
+  for (var i = 0; i < vals.length; i++) {
+    if (vals[i][COL.STATUS - 1] !== 'Pending') continue;
+    var it = { id: vals[i][COL.ID - 1], tip_no: vals[i][COL.TIP - 1], topic: vals[i][COL.TOPIC - 1] };
+    sendApprovalEmail_(it, vals[i][COL.VIDEO - 1], vals[i][COL.CAPTION - 1]);
+    n++;
+  }
+  Logger.log('Re-sent ' + n + ' email(s). Link used: ' + getWebAppUrl_());
+}
 
 function getSheet_() {
   var ss = SpreadsheetApp.openById(CONFIG.SHEET_ID);
