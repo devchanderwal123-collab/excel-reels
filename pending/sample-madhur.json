@@ -1,0 +1,148 @@
+{
+ "tag": "Alt+= AutoSum",
+ "topic": "Alt + = se 1 second mein Total (AutoSum shortcut)",
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Total ke liye",
+    "SUM type karte ho?",
+    "Time waste!"
+   ],
+   "box": [
+    "Sirf 1 shortcut:",
+    "Alt + ="
+   ],
+   "say": [
+    "टोटल निकालने के लिए, आप अभी भी सम टाइप करते हो? ये टाइम वेस्ट है!",
+    "बस एक शॉर्टकट याद कर लो, ऑल्ट प्लस इक्वल!"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "4 month ki sales ka Total chahiye",
+   "headers": [
+    "Month",
+    "Sales"
+   ],
+   "rows": [
+    [
+     "Jan",
+     "5000"
+    ],
+    [
+     "Feb",
+     "3500"
+    ],
+    [
+     "Mar",
+     "4200"
+    ],
+    [
+     "Apr",
+     "6100"
+    ],
+    [
+     "Total",
+     ""
+    ]
+   ],
+   "note": [
+    "=SUM( ... ) likhna?",
+    "Zaroorat nahi."
+   ],
+   "say": [
+    "देखो, ये रहा डेटा। हमें चार महीने की सेल्स का टोटल चाहिए।",
+    "तो क्या सम का फ़ॉर्मूला लिखोगे? बिल्कुल ज़रूरत नहीं।"
+   ],
+   "refs": true
+  },
+  {
+   "type": "keys",
+   "step": "Step 1",
+   "title": "B6 select karke dabao",
+   "headers": [
+    "Month",
+    "Sales"
+   ],
+   "rows": [
+    [
+     "Jan",
+     "5000"
+    ],
+    [
+     "Feb",
+     "3500"
+    ],
+    [
+     "Mar",
+     "4200"
+    ],
+    [
+     "Apr",
+     "6100"
+    ],
+    [
+     "Total",
+     ""
+    ]
+   ],
+   "sel": [
+    4,
+    1
+   ],
+   "keys": [
+    "Alt",
+    "="
+   ],
+   "fill": [
+    [
+     4,
+     1,
+     "18800"
+    ]
+   ],
+   "done": "Phir Enter - Total ready!",
+   "say": [
+    "बस बी सिक्स सेलेक्ट करो, और दबाओ,",
+    "ऑल्ट प्लस इक्वल!",
+    "अब एंटर मारो, और टोटल रेडी!"
+   ],
+   "refs": true
+  },
+  {
+   "type": "list",
+   "big": [
+    "SUM formula",
+    "khud lag gaya!"
+   ],
+   "sub": "Alt + = ke fayde:",
+   "items": [
+    "Range khud select kare",
+    "Row aur column dono",
+    "Poori table ek saath",
+    "Mac par Cmd + Shift + T"
+   ],
+   "say": [
+    "सम फ़ॉर्मूला,",
+    "अपने आप लग गया!",
+    "और इसके फ़ायदे देखो,",
+    "रेंज खुद सेलेक्ट हो जाती है,",
+    "रो और कॉलम, दोनों का टोटल,",
+    "पूरी टेबल का टोटल एक साथ,",
+    "और मैक पर, कमांड शिफ़्ट टी।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे सेव कर लो, काम आएगा!",
+    "ऐसी ही एक्सेल और एम आई एस टिप्स के लिए, फ़ॉलो करो!"
+   ]
+  }
+ ],
+ "caption": "Total ke liye SUM type karna band karo! ⚡\n\nAutoSum shortcut: Alt + =\n1️⃣ Total wali cell select karo (jaise B6)\n2️⃣ Alt + = dabao → Excel khud =SUM(B2:B5) laga deta hai\n3️⃣ Enter → 5000 + 3500 + 4200 + 6100 = 18800 ✅\n\nAlt + = ke fayde:\n👉 Range khud select karta hai\n👉 Row aur column dono ka total\n👉 Poori table select karke ek saath sab totals\n👉 Mac par: Cmd + Shift + T\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #excelshortcuts #autosum #msexcel #exceltricks #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #hinglish #officetips #productivity",
+ "id": "sample-madhur",
+ "tip_no": 4
+}

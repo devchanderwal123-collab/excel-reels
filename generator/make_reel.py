@@ -54,22 +54,58 @@ def ctext(d, y, text, kind, size, fill, alpha=1.0, maxw=960):
     atext(d, ((W - w) / 2, y), text, f, fill, max(0, min(1, alpha)))
 
 # ------------------------------------------------------------------ voice
+EDGE_VOICE = "hi-IN-MadhurNeural"   # natural Microsoft male Hindi voice (needs internet + WebSocket, e.g. GitHub Actions)
+
+def edge_tts_audio(text, out_mp3, rate):
+    import asyncio, edge_tts
+    async def go():
+        await edge_tts.Communicate(text, os.environ.get("EDGE_VOICE", EDGE_VOICE), rate=rate).save(out_mp3)
+    for attempt in range(3):
+        try:
+            asyncio.run(go())
+            if os.path.getsize(out_mp3) > 1000: return
+        except Exception as e:
+            print("edge-tts attempt %d failed: %s" % (attempt + 1, e))
+    raise RuntimeError("edge-tts failed")
+
+def decode_audio(path, sr):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"],
+                         check=True, stdout=subprocess.PIPE).stdout
+    return np.frombuffer(raw, dtype=np.float32).copy()
+
 def make_voice(spec, workdir):
+    """TTS_ENGINE=edge -> Microsoft neural voice (falls back to Kokoro if it fails); default kokoro (offline)."""
+    if os.environ.get("TTS_ENGINE", "kokoro").lower() == "edge":
+        try:
+            return make_voice_any(spec, workdir, "edge")
+        except Exception as e:
+            print("WARNING: edge voice failed (%s), using Kokoro instead" % e)
+    return make_voice_any(spec, workdir, "kokoro")
+
+def make_voice_any(spec, workdir, engine):
     import soundfile as sf
-    from kokoro_onnx import Kokoro
-    kd = os.environ.get("KOKORO_DIR", "/home/claude/tts")
-    k = Kokoro(os.path.join(kd, "kokoro.onnx"), os.path.join(kd, "voices-v1.0.bin"))
     # Male Hindi voice, quick and energetic (like popular Excel reels). Override with spec "voice": {"mix": {...}, "speed": x}
     vcfg = spec.get("voice", {})
-    mix = vcfg.get("mix", {"hm_omega": 0.7, "hm_psi": 0.3})
-    style = sum(k.get_voice_style(n) * w for n, w in mix.items())
-    speed = float(vcfg.get("speed", 1.12))
+    if engine == "kokoro":
+        from kokoro_onnx import Kokoro
+        kd = os.environ.get("KOKORO_DIR", "/home/claude/tts")
+        k = Kokoro(os.path.join(kd, "kokoro.onnx"), os.path.join(kd, "voices-v1.0.bin"))
+        mix = vcfg.get("mix", {"hm_omega": 0.7, "hm_psi": 0.3})
+        style = sum(k.get_voice_style(n) * w for n, w in mix.items())
+        speed = float(vcfg.get("speed", 1.12))
+    print("voice engine:", engine)
     LEAD, TAIL, SR = 0.18, 0.32, 24000
     track = []; timing = []; tg = 0.0
     for sc in spec["scenes"]:
         segs = sc["say"]
-        a, sr = k.create(" ".join(segs), voice=style, speed=speed, lang="hi")
-        a = np.trim_zeros(np.where(np.abs(a) < 1e-4, 0, a), "fb")
+        if engine == "edge":
+            mp3 = os.path.join(workdir, "tts_%02d.mp3" % len(track))
+            edge_tts_audio(" ".join(segs), mp3, vcfg.get("edge_rate", "+6%"))
+            sr = SR; a = decode_audio(mp3, SR)
+        else:
+            a, sr = k.create(" ".join(segs), voice=style, speed=speed, lang="hi")
+        nz = np.where(np.abs(a) > 0.008)[0]
+        if len(nz): a = a[max(0, nz[0] - int(0.02 * sr)): nz[-1] + int(0.05 * sr)]
         L = len(a) / sr
         tot = float(sum(len(s) for s in segs)); acc = 0; cues = []
         for s in segs:

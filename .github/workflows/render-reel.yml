@@ -1,0 +1,66 @@
+name: Render Reel
+
+# The Claude scheduled task pushes pending/<id>.json; this renders it with the natural
+# Microsoft Hindi voice (edge-tts), commits reels/<id>/ and updates queue.json.
+on:
+  push:
+    paths:
+      - "pending/**"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-reel-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      KOKORO_DIR: ${{ github.workspace }}/.kokoro
+      TTS_ENGINE: edge
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+
+      - name: Install Python packages
+        run: pip install -q edge-tts kokoro-onnx soundfile numpy pillow
+
+      - name: Cache backup voice model
+        id: kcache
+        uses: actions/cache@v4
+        with:
+          path: .kokoro
+          key: kokoro-v1.0
+
+      - name: Download backup voice model
+        if: steps.kcache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p .kokoro
+          curl -sSL -o .kokoro/kokoro.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+          curl -sSL -o .kokoro/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+
+      - name: Render pending reels
+        run: python3 scripts/render_pending.py
+
+      - name: Commit and push
+        if: always()
+        run: |
+          git config user.name "Satyam Chauhan"
+          git config user.email "devchanderwal123-collab@users.noreply.github.com"
+          git add -A reels queue.json pending
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit"
+          else
+            git commit -m "Render reel(s) with natural voice"
+            for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+          fi
