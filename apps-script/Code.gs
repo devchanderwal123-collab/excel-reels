@@ -139,7 +139,8 @@ function sendApprovalEmail_(it, videoUrl, caption) {
     (CONFIG.PUBLISH_MODE === 'MANUAL' ?
       '<p style="font-size:12px;color:#777">The page (on GitHub, no Google login needed) has Download video, Download cover and Copy caption.<br>' +
       'Optional: <a href="' + review + '">Mark as Posted</a> (opens the Apps Script page; needs the devchanderwal Google account).</p>' :
-      '<p style="font-size:12px;color:#777">Opening the link does not post anything. The reel is uploaded only when you click Approve on the review page.</p>') +
+      '<p style="font-size:12px;color:#777">Opening the link does not post anything. The reel is uploaded only when you click Approve on the review page.<br>' +
+      'If that page does not open: <a href="' + pageUrl_(videoUrl) + '">download and post it yourself</a>.</p>') +
     '</div>';
   MailApp.sendEmail({
     to: CONFIG.APPROVER_EMAIL,
@@ -401,7 +402,7 @@ function publishReel_(videoUrl, caption) {
   // 1. create container
   var c = igFetch_(api + uid + '/media', {
     method: 'post',
-    payload: { media_type: 'REELS', video_url: videoUrl, caption: caption, share_to_feed: 'true', access_token: token }
+    payload: { media_type: 'REELS', video_url: videoUrl, cover_url: coverUrl_(videoUrl), caption: caption, share_to_feed: 'true', access_token: token }
   });
   var cid = c.id;
 
