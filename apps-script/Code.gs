@@ -24,6 +24,8 @@ var CONFIG = {
   PAGES_BASE: 'https://YOUR_GITHUB_USERNAME.github.io/excel-reels/',
   APPROVER_EMAIL: 'chauhansatyamsilika@gmail.com',
   WEBAPP_URL: 'PASTE_WEB_APP_URL_ENDING_IN_/exec',  // Deploy > Manage deployments > Web app URL
+  SKIP_IDS_BEFORE: '',                          // e.g. '2026-12-07-pm': reels with an older id are never emailed (use when moving to a new sheet)
+  MAX_EMAILS_PER_RUN: 2,                        // safety cap so a bug can never flood the inbox
   PUBLISH_MODE: 'MANUAL',                       // 'MANUAL' (you post yourself), 'MAKE' or 'API'
   MAKE_WEBHOOK_URL: 'PASTE_MAKE_WEBHOOK_URL_HERE',
   MAKE_TIMEOUT_MINUTES: 30,                     // no reply from Make by then = Failed
@@ -112,9 +114,12 @@ function checkQueue() {
     var ids = sh.getRange(2, COL.ID, last - 1, 1).getValues();
     for (var i = 0; i < ids.length; i++) known[idStr_(ids[i][0])] = true;
   }
+  var sent = 0;
   for (var j = 0; j < items.length; j++) {
     var it = items[j];
     if (known[String(it.id)]) continue;
+    if (CONFIG.SKIP_IDS_BEFORE && String(it.id) < CONFIG.SKIP_IDS_BEFORE) continue;
+    if (sent >= CONFIG.MAX_EMAILS_PER_RUN) break;
     known[String(it.id)] = true;
     var videoUrl = CONFIG.PAGES_BASE + it.video;
     var head = UrlFetchApp.fetch(videoUrl, { method: 'get', muteHttpExceptions: true, headers: { Range: 'bytes=0-15' } });
@@ -126,6 +131,7 @@ function checkQueue() {
     var capRes = UrlFetchApp.fetch(CONFIG.PAGES_BASE + it.caption_file + '?t=' + new Date().getTime(), { muteHttpExceptions: true });
     var caption = capRes.getResponseCode() === 200 ? capRes.getContentText('UTF-8') : '';
     sh.appendRow(["'" + it.id, it.tip_no, it.topic, videoUrl, caption, 'Pending', new Date(), '', '', '', '']);
+    sent++;
     sendApprovalEmail_(it, videoUrl, caption);
   }
 }
