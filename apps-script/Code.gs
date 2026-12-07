@@ -101,11 +101,12 @@ function checkQueue() {
   var last = sh.getLastRow();
   if (last > 1) {
     var ids = sh.getRange(2, COL.ID, last - 1, 1).getValues();
-    for (var i = 0; i < ids.length; i++) known[String(ids[i][0])] = true;
+    for (var i = 0; i < ids.length; i++) known[idStr_(ids[i][0])] = true;
   }
   for (var j = 0; j < items.length; j++) {
     var it = items[j];
     if (known[String(it.id)]) continue;
+    known[String(it.id)] = true;
     var videoUrl = CONFIG.PAGES_BASE + it.video;
     var head = UrlFetchApp.fetch(videoUrl, { method: 'get', muteHttpExceptions: true, headers: { Range: 'bytes=0-15' } });
     var code = head.getResponseCode();
@@ -115,7 +116,7 @@ function checkQueue() {
     }
     var capRes = UrlFetchApp.fetch(CONFIG.PAGES_BASE + it.caption_file + '?t=' + new Date().getTime(), { muteHttpExceptions: true });
     var caption = capRes.getResponseCode() === 200 ? capRes.getContentText('UTF-8') : '';
-    sh.appendRow([it.id, it.tip_no, it.topic, videoUrl, caption, 'Pending', new Date(), '', '', '', '']);
+    sh.appendRow(["'" + it.id, it.tip_no, it.topic, videoUrl, caption, 'Pending', new Date(), '', '', '', '']);
     sendApprovalEmail_(it, videoUrl, caption);
   }
 }
@@ -486,7 +487,7 @@ function resendPendingEmails() {
   var n = 0;
   for (var i = 0; i < vals.length; i++) {
     if (vals[i][COL.STATUS - 1] !== 'Pending') continue;
-    var it = { id: vals[i][COL.ID - 1], tip_no: vals[i][COL.TIP - 1], topic: vals[i][COL.TOPIC - 1] };
+    var it = { id: idStr_(vals[i][COL.ID - 1]), tip_no: vals[i][COL.TIP - 1], topic: vals[i][COL.TOPIC - 1] };
     sendApprovalEmail_(it, vals[i][COL.VIDEO - 1], vals[i][COL.CAPTION - 1]);
     n++;
   }
@@ -506,9 +507,32 @@ function findRow_(id) {
   if (last < 2) return 0;
   var ids = sh.getRange(2, COL.ID, last - 1, 1).getValues();
   for (var i = 0; i < ids.length; i++) {
-    if (String(ids[i][0]) === String(id)) return i + 2;
+    if (idStr_(ids[i][0]) === String(id)) return i + 2;
   }
   return 0;
+}
+
+/** Sheets turns "2026-12-07" into a date; turn it back into the reel id. */
+function idStr_(v) {
+  if (v instanceof Date) return Utilities.formatDate(v, 'Asia/Kolkata', 'yyyy-MM-dd');
+  return String(v).trim();
+}
+
+/** One-time repair: stores every ID as text again and deletes duplicate rows (keeps the first). Run once. */
+function fixSheetIds() {
+  var sh = getSheet_();
+  var last = sh.getLastRow();
+  if (last < 2) { Logger.log('Sheet is empty.'); return; }
+  var ids = sh.getRange(2, COL.ID, last - 1, 1).getValues();
+  var seen = {}, del = [];
+  for (var i = 0; i < ids.length; i++) {
+    var id = idStr_(ids[i][0]);
+    if (seen[id]) { del.push(i + 2); continue; }
+    seen[id] = true;
+    sh.getRange(i + 2, COL.ID).setValue("'" + id);
+  }
+  for (var j = del.length - 1; j >= 0; j--) sh.deleteRow(del[j]);
+  Logger.log('Fixed ' + Object.keys(seen).length + ' reel(s), removed ' + del.length + ' duplicate row(s).');
 }
 
 function checkSecret_(k) {
