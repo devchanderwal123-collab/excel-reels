@@ -1,0 +1,151 @@
+{
+ "tag": "SUMIFS",
+ "topic": "SUMIFS se Region + Month wise sales total",
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Region aur month ka",
+    "total calculator se",
+    "jod rahe ho?"
+   ],
+   "box": [
+    "Ek formula: SUMIFS",
+    "2 condition, 1 answer"
+   ],
+   "say": [
+    "रीजन और मंथ का टोटल, कैलकुलेटर से जोड़ रहे हो?",
+    "एक फ़ॉर्मूला, सम इफ़्स। दो कंडीशन, एक आंसर।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "North ka Jan total chahiye",
+   "headers": [
+    "Region",
+    "Month",
+    "Sales"
+   ],
+   "rows": [
+    [
+     "North",
+     "Jan",
+     "5000"
+    ],
+    [
+     "South",
+     "Jan",
+     "3000"
+    ],
+    [
+     "North",
+     "Feb",
+     "4000"
+    ],
+    [
+     "North",
+     "Jan",
+     "2500"
+    ],
+    [
+     "North",
+     "Jan",
+     ""
+    ]
+   ],
+   "note": [
+    "Filter laga ke jodna?",
+    "Ab nahi."
+   ],
+   "say": [
+    "ये है डेटा। नॉर्थ का, जनवरी का टोटल चाहिए।",
+    "फ़िल्टर लगा के जोड़ना? अब नहीं।"
+   ],
+   "refs": true
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "C6 mein ye likho",
+   "headers": [
+    "Region",
+    "Month",
+    "Sales"
+   ],
+   "rows": [
+    [
+     "North",
+     "Jan",
+     "5000"
+    ],
+    [
+     "South",
+     "Jan",
+     "3000"
+    ],
+    [
+     "North",
+     "Feb",
+     "4000"
+    ],
+    [
+     "North",
+     "Jan",
+     "2500"
+    ],
+    [
+     "North",
+     "Jan",
+     ""
+    ]
+   ],
+   "cell": [
+    4,
+    2
+   ],
+   "text": "=SUMIFS(C2:C5,A2:A5,A6,B2:B5,B6)",
+   "result": "7500",
+   "note": "5000 + 2500 = 7500!",
+   "say": [
+    "स्टेप वन। सी सिक्स में ये फ़ॉर्मूला लिखो,",
+    "इक्वल टू सम इफ़्स, सी टू से सी फ़ाइव, ए टू से ए फ़ाइव, ए सिक्स, बी टू से बी फ़ाइव, बी सिक्स।",
+    "पाँच हज़ार प्लस पच्चीस सौ, पचहत्तर सौ!"
+   ],
+   "refs": true
+  },
+  {
+   "type": "list",
+   "big": [
+    "Pehle sum range,",
+    "phir condition pairs."
+   ],
+   "sub": "SUMIFS se ye bhi:",
+   "items": [
+    "Salesman-wise total",
+    "Date range ka total",
+    "Product + City total",
+    "Pending amount total"
+   ],
+   "say": [
+    "पहले सम रेंज,",
+    "फिर कंडीशन के जोड़े।",
+    "सम इफ़्स से ये भी,",
+    "सेल्समैन वाइज़ टोटल,",
+    "डेट रेंज का टोटल,",
+    "प्रोडक्ट और सिटी का टोटल,",
+    "और पेंडिंग अमाउंट का टोटल।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "सेव करो, काम आएगा!",
+    "डेली एक्सेल और एम आई एस टिप्स के लिए, फ़ॉलो करो।"
+   ]
+  }
+ ],
+ "caption": "Region + Month ka total calculator se jodna band karo! 🙅\n\nSUMIFS ka formula:\n=SUMIFS(sum_range, criteria_range1, criteria1, criteria_range2, criteria2)\n\nExample: =SUMIFS(C2:C5,A2:A5,A6,B2:B5,B6) → North + Jan = 5000 + 2500 = 7500 ✅\n\nYaad rakho: pehle sum range, phir condition ke pairs.\n\nSUMIFS se ye bhi:\n👉 Salesman-wise total\n👉 Date range ka total (\">=\"&date)\n👉 Product + City wise total\n👉 Pending amount ka total\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #sumifs #msexcel #exceltricks #excelformulas #mis #misexecutive #misreport #dataanalyst #learnexcel #exceltutorial #hinglish #officetips",
+ "id": "2026-12-07",
+ "tip_no": 3
+}

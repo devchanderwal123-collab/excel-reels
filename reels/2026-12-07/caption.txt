@@ -1,0 +1,19 @@
+Region + Month ka total calculator se jodna band karo! 🙅
+
+SUMIFS ka formula:
+=SUMIFS(sum_range, criteria_range1, criteria1, criteria_range2, criteria2)
+
+Example: =SUMIFS(C2:C5,A2:A5,A6,B2:B5,B6) → North + Jan = 5000 + 2500 = 7500 ✅
+
+Yaad rakho: pehle sum range, phir condition ke pairs.
+
+SUMIFS se ye bhi:
+👉 Salesman-wise total
+👉 Date range ka total (">="&date)
+👉 Product + City wise total
+👉 Pending amount ka total
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #sumifs #msexcel #exceltricks #excelformulas #mis #misexecutive #misreport #dataanalyst #learnexcel #exceltutorial #hinglish #officetips
