@@ -1,9 +1,9 @@
 # Excel Reels: daily Excel/MIS Instagram reels
 
-Every morning a **Claude scheduled task** picks a new topic and makes a reel: an animated Excel tip, a Hindi female voiceover, music and a Hinglish caption. It pushes the reel to this repo. A **Google Apps Script** then emails you a page with **Download video**, **Copy caption** and **Mark as Posted**. You post the reel in the Instagram app, which takes about 30 seconds.
+Twice a day (morning ~8:30 AM and evening by 5 PM IST) a **Claude scheduled task** picks a new topic and makes a reel with a cover/thumbnail (`cover.jpg`, also the video's first frame): an animated Excel tip, a Hindi female voiceover, music and a Hinglish caption. It pushes the reel to this repo. A **Google Apps Script** then emails you a page with **Download video**, **Copy caption** and **Mark as Posted**. You post the reel in the Instagram app, which takes about 30 seconds.
 
 ```
-Claude task (~8:45 AM IST) --> reels/<date>/reel.mp4 + caption + queue.json --> GitHub Pages
+Claude tasks (~8:35 AM + ~4:45 PM IST) --> reels/<date>/reel.mp4 + caption + queue.json --> GitHub Pages
 Apps Script (every 10 min) --> Email "Today's reel ready" --> page: Download + Copy caption --> you post --> Mark as Posted
 ```
 

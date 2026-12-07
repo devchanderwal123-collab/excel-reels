@@ -128,7 +128,8 @@ function sendApprovalEmail_(it, videoUrl, caption) {
     '<div style="font-family:Arial,sans-serif;max-width:560px;border-top:6px solid #107C41;padding:20px;background:#fff">' +
     '<div style="color:#107C41;font-weight:bold;font-size:13px">EXCEL TIP #' + esc_(it.tip_no) + '</div>' +
     '<h2 style="margin:6px 0 14px;color:#0c281a">' + esc_(it.topic) + '</h2>' +
-    '<p style="margin:0 0 16px"><a href="' + videoUrl + '">Watch video</a></p>' +
+    '<p style="margin:0 0 16px"><img src="' + coverUrl_(videoUrl) + '" alt="Cover" style="width:180px;border-radius:8px;display:block;margin-bottom:8px">' +
+    '<a href="' + videoUrl + '">Watch video</a> &nbsp;|&nbsp; <a href="' + coverUrl_(videoUrl) + '">Cover (thumbnail)</a></p>' +
     '<div style="background:#f3f7f4;padding:12px;border-radius:8px;white-space:pre-wrap;font-size:13px;color:#333">' + esc_(caption) + '</div>' +
     '<p style="margin:22px 0 8px">' +
     '<a href="' + review + '" style="background:#107C41;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:bold">' +
@@ -273,11 +274,13 @@ function manualPage_(id, k, v, status) {
     '<p><span class="st">' + esc_(status) + '</span></p>' +
     '<video controls playsinline src="' + esc_(video) + '"></video>' +
     '<a class="btn ok" href="' + esc_(video) + '" download="' + fileName + '" target="_blank">1. Download video</a>' +
+    '<img src="' + esc_(coverUrl_(video)) + '" alt="Cover" style="width:45%;border-radius:8px;display:block;margin:10px auto 0">' +
+    '<a class="btn sec" href="' + esc_(coverUrl_(video)) + '" download="Excel_Tip_' + v[COL.TIP - 1] + '_cover.jpg" target="_blank">Download cover (thumbnail)</a>' +
     '<p style="font-weight:bold;margin:14px 0 6px">Caption</p>' +
     '<textarea id="cap" readonly>' + esc_(v[COL.CAPTION - 1]) + '</textarea>' +
     '<button class="btn sec" onclick="copyCap()">2. Copy caption</button>' +
     '<ol><li>Download the video (if it opens in a new tab: use the browser menu / ⋮ / Share &rarr; Download or Save Video).</li>' +
-    '<li>Copy the caption.</li><li>Instagram app &rarr; <b>+</b> &rarr; <b>Reel</b> &rarr; pick the video &rarr; Next &rarr; paste caption &rarr; Share.</li>' +
+    '<li>Copy the caption.</li><li>Instagram app &rarr; <b>+</b> &rarr; <b>Reel</b> &rarr; pick the video &rarr; Next &rarr; <b>Edit cover &rarr; Add from camera roll</b> &rarr; pick the cover &rarr; paste caption &rarr; Share. (The video already starts with the cover, so this step is optional.)</li>' +
     '<li>Come back and tap <b>Mark as Posted</b>.</li></ol>' +
     (v[COL.LINK - 1] ? '<p><a href="' + esc_(v[COL.LINK - 1]) + '" target="_blank">View on Instagram</a></p>' : '') +
     (done ? '' :
@@ -457,6 +460,11 @@ function igFetch_(url, opt) {
 
 /** The /exec link from Deploy > Manage deployments. getService().getUrl() can return a /dev link
  *  when run from the editor, and /dev links don't open on phones. */
+/** cover.jpg sits next to reel.mp4 in reels/<id>/ */
+function coverUrl_(videoUrl) {
+  return String(videoUrl).replace(/reel\.mp4$/, 'cover.jpg');
+}
+
 function getWebAppUrl_() {
   var u = String(CONFIG.WEBAPP_URL || '');
   if (u.indexOf('https://') === 0 && u.indexOf('/exec') > -1) return u;

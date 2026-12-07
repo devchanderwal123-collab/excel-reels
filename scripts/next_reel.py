@@ -1,5 +1,6 @@
 """Take the next spec from bank/, render it as today's reel, add it to queue.json.
-Run from the repo root:  python3 scripts/next_reel.py
+Run from the repo root:  python3 scripts/next_reel.py          (morning reel, id = YYYY-MM-DD)
+                         REEL_SLOT=pm python3 scripts/next_reel.py  (5 PM reel, id = YYYY-MM-DD-pm)
 Exit 0 with 'SKIP' if today's reel already exists. Exit 1 if the bank is empty
 (GitHub then emails you that the workflow failed = time to add more specs)."""
 import json, os, sys, glob, subprocess, datetime, shutil
@@ -8,6 +9,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 
 today = os.environ.get("REEL_DATE") or (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)).strftime("%Y-%m-%d")
+if os.environ.get("REEL_SLOT", "am").lower() == "pm":
+    today += "-pm"
 queue = json.load(open("queue.json", encoding="utf-8"))
 items = queue.get("items", [])
 
@@ -40,7 +43,7 @@ if r.returncode != 0 or not os.path.exists(os.path.join(out_dir, "reel.mp4")):
     print("ERROR: render failed for " + src); sys.exit(1)
 
 items.append({"id": today, "tip_no": tip_no, "tag": spec.get("tag", ""), "topic": spec.get("topic", ""),
-              "video": out_dir + "/reel.mp4", "caption_file": out_dir + "/caption.txt"})
+              "video": out_dir + "/reel.mp4", "cover": out_dir + "/cover.jpg", "caption_file": out_dir + "/caption.txt"})
 queue["items"] = items
 json.dump(queue, open("queue.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 os.remove(src)

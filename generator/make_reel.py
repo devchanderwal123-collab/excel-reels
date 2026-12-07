@@ -1,6 +1,6 @@
 """Excel/MIS reel generator.
 Usage:  python3 make_reel.py <spec.json> <out_dir>
-Output: <out_dir>/reel.mp4  and  <out_dir>/caption.txt
+Output: <out_dir>/reel.mp4, <out_dir>/cover.jpg (thumbnail, also the video's first frame) and <out_dir>/caption.txt
 Needs:  ffmpeg, Pillow, numpy, soundfile, kokoro-onnx, and the Kokoro model files
         (path in env KOKORO_DIR, default /home/claude/tts: kokoro.onnx + voices-v1.0.bin)
 """
@@ -306,6 +306,29 @@ def draw_cta(sc, T, t, spec):
     ctext(d, 1282, "FOLLOW", "Bold", 64, GREEN, c)
     return im
 
+COVER_SEC = 0.5  # the cover is shown as the video's first frames, so Instagram/gallery use it as thumbnail
+
+def draw_cover(spec):
+    """Thumbnail: key text kept inside the centre 1080x1350 area so the profile grid crop shows it."""
+    im = Image.new("RGB", (W, H), GREEN); d = ImageDraw.Draw(im, "RGBA")
+    for x in range(0, W, 120): d.line((x, 0, x, H), fill=(255, 255, 255, 18), width=2)
+    for y in range(0, H, 80): d.line((0, y, W, y), fill=(255, 255, 255, 18), width=2)
+    pill = "EXCEL TIP #%s" % spec.get("tip_no", "")
+    f = PB(48); tw = d.textlength(pill, font=f)
+    d.rounded_rectangle(((W - tw) / 2 - 45, 470, (W + tw) / 2 + 45, 560), 45, fill=WHITE)
+    d.text(((W - tw) / 2, 482), pill, font=f, fill=GREEN)
+    tag = spec.get("tag", "")
+    ft = fit(d, tag, "Bold", 150, 820); bw = d.textlength(tag, font=ft)
+    d.rounded_rectangle(((W - bw) / 2 - 60, 650, (W + bw) / 2 + 60, 880), 50, fill=YEL)
+    tb = d.textbbox((0, 0), tag, font=ft)
+    d.text(((W - bw) / 2, 765 - (tb[1] + tb[3]) / 2), tag, font=ft, fill=DARK)
+    lines = spec.get("cover") or next((sc["lines"] for sc in spec["scenes"] if sc["type"] == "hook"), [])
+    lines = lines[:3]
+    for i, l in enumerate(lines):
+        ctext(d, 970 + i * 115, l, "Bold", 84, YEL if (i == len(lines) - 1 and len(lines) > 1) else WHITE, maxw=940)
+    ctext(d, 1380, "Save karo  |  Follow karo", "Medium", 50, (220, 240, 228))
+    return im
+
 DRAW = {"hook": draw_hook, "table": draw_table, "type": draw_type, "keys": draw_keys,
         "list": draw_list, "cta": draw_cta}
 
@@ -396,15 +419,18 @@ def main(spec_path, out_dir, preview=False):
     for sc in spec["scenes"]:
         if sc["type"] not in DRAW: raise SystemExit("unknown scene type: " + sc["type"])
     timing = make_voice(spec, work)
+    cover = draw_cover(spec)
+    cover.save(os.path.join(out_dir, "cover.jpg"), quality=92)
     if preview:
-        ims = []
+        ims = [cover.resize((360, 640))]
         for sc, T in zip(spec["scenes"], timing):
             ims.append(DRAW[sc["type"]](sc, T, T["dur"] - 0.3, spec).resize((360, 640)))
         sheet = Image.new("RGB", (360 * len(ims), 640))
         for i, im in enumerate(ims): sheet.paste(im, (i * 360, 0))
         sheet.save(os.path.join(out_dir, "preview.png")); print("preview saved"); return
     make_music_sfx(spec, timing, work)
-    names = []
+    names = [os.path.join(work, "s_cover.mp4")]
+    render_scene(names[0], lambda t: cover, COVER_SEC)
     for i, (sc, T) in enumerate(zip(spec["scenes"], timing)):
         p = os.path.join(work, "s%02d.mp4" % i)
         render_scene(p, (lambda sc_, T_: lambda t: DRAW[sc_["type"]](sc_, T_, t, spec))(sc, T), T["dur"])
@@ -425,11 +451,12 @@ def main(spec_path, out_dir, preview=False):
         "-map", "[a]", "-ar", "44100", mix], check=True)
     final = os.path.join(out_dir, "reel.mp4")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", mix, "-map", "0:v", "-map", "1:a",
+                    "-af", "adelay=%d:all=1" % int(COVER_SEC * 1000),
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", final], check=True)
     with open(os.path.join(out_dir, "caption.txt"), "w", encoding="utf-8") as f:
         f.write(spec["caption"].strip() + "\n")
     shutil.rmtree(work)
-    print("done", final, round(timing[-1]["start"] + timing[-1]["dur"], 1), "sec")
+    print("done", final, round(COVER_SEC + timing[-1]["start"] + timing[-1]["dur"], 1), "sec")
 
 if __name__ == "__main__":
     if len(sys.argv) < 3: raise SystemExit(__doc__)

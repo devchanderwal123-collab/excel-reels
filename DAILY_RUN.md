@@ -1,6 +1,10 @@
 # Daily run (Claude scheduled task)
 
-Each morning the Claude scheduled task makes **one** new reel and pushes it. Nothing is posted automatically:
+Two Claude scheduled tasks each make **one** new reel and push it:
+- **Morning (8:32 AM IST)**, slot `am`: id = `YYYY-MM-DD`. Category: a **formula** tip.
+- **Evening (~4:45 PM IST, email by 5 PM)**, slot `pm`: id = `YYYY-MM-DD-pm`. Category: a **shortcut, data-cleaning or MIS-report trick** (not a formula tip).
+
+Every reel also gets `cover.jpg` (the thumbnail). It is the video's first frame too. Nothing is posted automatically:
 Apps Script emails Satyam a page with Download video, Copy caption and Mark as Posted.
 
 ## 1. Environment
@@ -13,11 +17,12 @@ mkdir -p /home/claude/tts && cd /home/claude/tts
 ```
 
 ## 2. Check today
-Today's id = today's date in IST (YYYY-MM-DD). If `queue.json` already has that id, stop: today's reel is done.
+Today's id = today's date in IST (YYYY-MM-DD), plus `-pm` for the evening slot. If `queue.json` already has that id, stop: this slot's reel is done.
 
 ## 3. Pick the topic
 - Read `queue.json`. Every `topic` and `tag` in it is done already. **Never repeat one**, and avoid near-duplicates.
-- Choose a practical Excel or MIS tip that fits the scene types and rules in **WRITE_SPECS.md**. Rotate categories so consecutive days differ (formula → shortcut → data cleaning → MIS report trick ...).
+- Choose a practical Excel or MIS tip that fits the scene types and rules in **WRITE_SPECS.md**. Morning = formula; evening = shortcut / data cleaning / MIS report trick (rotate these). Don't pick the same function or shortcut as the reel just before it.
+- Optional `"cover": ["line 1", "line 2", "line 3"]` sets the thumbnail text; without it the hook lines are used.
 - **Every formula, shortcut and result must be correct.** Work out each result from the table data and double-check it.
 
 ## 4. Write the spec
@@ -28,11 +33,12 @@ Use `reels/2026-12-05/spec.json` and `reels/2026-12-06/spec.json` as examples.
 ```bash
 KOKORO_DIR=/home/claude/tts python3 generator/make_reel.py bank/000_today.json /tmp/prev --preview
 ```
-Look at `/tmp/prev/preview.png`: no cut-off or overlapping text, and the table values and results are correct. Fix the spec if needed, then:
+Look at `/tmp/prev/preview.png` (first panel = the cover/thumbnail): no cut-off or overlapping text, and the table values and results are correct. Fix the spec if needed, then:
 ```bash
-KOKORO_DIR=/home/claude/tts python3 scripts/next_reel.py
+KOKORO_DIR=/home/claude/tts python3 scripts/next_reel.py                # morning
+KOKORO_DIR=/home/claude/tts REEL_SLOT=pm python3 scripts/next_reel.py   # evening
 ```
-This renders the reel into `reels/<today>/`, adds it to `queue.json` and removes the spec from `bank/`.
+This renders the reel (`reel.mp4`, `cover.jpg`, `caption.txt`) into `reels/<id>/`, adds it to `queue.json` and removes the spec from `bank/`.
 (If `bank/` holds other specs, make sure `000_today.json` sorts first.)
 
 ## 6. Push
