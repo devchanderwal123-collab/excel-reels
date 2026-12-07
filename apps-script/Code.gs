@@ -28,6 +28,7 @@ var CONFIG = {
   MAKE_WEBHOOK_URL: 'PASTE_MAKE_WEBHOOK_URL_HERE',
   MAKE_TIMEOUT_MINUTES: 30,                     // no reply from Make by then = Failed
   IG_API_VERSION: 'v25.0',
+  IG_HOST: 'graph.facebook.com',                // 'graph.facebook.com' = token from "API setup with Unified login"; 'graph.instagram.com' = old Instagram-login token
   POLL_SECONDS: 10,
   POLL_MAX_TRIES: 30
 };
@@ -75,14 +76,22 @@ function setup() {
 
 function testInstagramConnection() {
   var p = PropertiesService.getScriptProperties();
-  var url = 'https://graph.instagram.com/' + CONFIG.IG_API_VERSION + '/me?fields=user_id,username&access_token=' +
-            encodeURIComponent(p.getProperty('IG_ACCESS_TOKEN'));
-  var res = igFetch_(url, { method: 'get' });
-  Logger.log('Connected as @' + res.username + ' (user_id ' + res.user_id + ')');
-  if (String(res.user_id) !== String(p.getProperty('IG_USER_ID'))) {
-    Logger.log('NOTE: IG_USER_ID saved differs from user_id returned. Saving returned user_id.');
-    p.setProperty('IG_USER_ID', String(res.user_id));
+  var token = encodeURIComponent(p.getProperty('IG_ACCESS_TOKEN'));
+  if (CONFIG.IG_HOST === 'graph.instagram.com') {
+    var res = igFetch_(igApi_() + 'me?fields=user_id,username&access_token=' + token, { method: 'get' });
+    Logger.log('Connected as @' + res.username + ' (user_id ' + res.user_id + ')');
+    if (String(res.user_id) !== String(p.getProperty('IG_USER_ID'))) {
+      Logger.log('NOTE: IG_USER_ID saved differs from user_id returned. Saving returned user_id.');
+      p.setProperty('IG_USER_ID', String(res.user_id));
+    }
+    return;
   }
+  var r2 = igFetch_(igApi_() + p.getProperty('IG_USER_ID') + '?fields=id,username&access_token=' + token, { method: 'get' });
+  Logger.log('Connected as @' + r2.username + ' (id ' + r2.id + ')');
+}
+
+function igApi_() {
+  return 'https://' + CONFIG.IG_HOST + '/' + CONFIG.IG_API_VERSION + '/';
 }
 
 /* ============================== QUEUE -> EMAIL ============================== */
@@ -397,7 +406,7 @@ function publishReel_(videoUrl, caption) {
   var token = p.getProperty('IG_ACCESS_TOKEN');
   var uid = p.getProperty('IG_USER_ID');
   if (!token || !uid) throw new Error('Instagram token/user id not saved. Run saveInstagramCredentials().');
-  var api = 'https://graph.instagram.com/' + CONFIG.IG_API_VERSION + '/';
+  var api = igApi_();
 
   // 1. create container
   var c = igFetch_(api + uid + '/media', {
@@ -434,6 +443,10 @@ function refreshIgToken() {
   var token = p.getProperty('IG_ACCESS_TOKEN');
   if (!token) return;
   try {
+    if (CONFIG.IG_HOST !== 'graph.instagram.com') {  // Unified-login tokens: no refresh call, just check it still works
+      testInstagramConnection();
+      return;
+    }
     var r = igFetch_('https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=' +
                      encodeURIComponent(token), { method: 'get' });
     if (r.access_token) {
@@ -441,8 +454,8 @@ function refreshIgToken() {
       p.setProperty('TOKEN_SAVED_AT', new Date().toISOString());
     }
   } catch (err) {
-    MailApp.sendEmail(CONFIG.APPROVER_EMAIL, 'Excel Reels: Instagram token refresh failed',
-      'Token refresh failed: ' + err.message + '\nGenerate a new token and run saveInstagramCredentials().');
+    MailApp.sendEmail(CONFIG.APPROVER_EMAIL, 'Excel Reels: Instagram token problem',
+      'Instagram token check/refresh failed: ' + err.message + '\nGenerate a new token and run saveInstagramCredentials().');
   }
 }
 
