@@ -42,6 +42,13 @@ Daily Excel &amp; MIS tips ke liye Follow karo!
 #excel #exceltips #sumifs #msexcel #exceltricks #excelformulas #mis #misexecutive #misreport #dataanalyst #learnexcel #exceltutorial #hinglish #officetips</textarea>
 <button class="btn sec" onclick="copyCap()">2. Copy caption</button>
 <div id="msg"></div>
+<div id="act" style="display:none;margin-top:14px;border-top:1px solid #dde5df;padding-top:12px">
+<p style="font-weight:bold;margin:0 0 6px">Auto-upload to Instagram</p>
+<button class="btn ok" id="b1" onclick="act('approve')">Approve &amp; Post</button>
+<button class="btn sec" id="b3" onclick="act('posted')">I posted it myself (Mark as Posted)</button>
+<button class="btn" id="b2" style="background:#e9ecea;color:#333" onclick="act('reject')">Reject</button>
+<div id="amsg" style="font-weight:bold;margin-top:8px"></div>
+</div>
 <ol><li>Download the video (if it opens in a new tab: browser menu / &#8942; / Share &rarr; Download or Save Video).</li>
 <li>Copy the caption.</li>
 <li>Instagram app &rarr; <b>+</b> &rarr; <b>Reel</b> &rarr; pick the video &rarr; Next &rarr; (optional) <b>Edit cover &rarr; Add from camera roll</b> &rarr; paste caption &rarr; Share.</li></ol>
@@ -52,4 +59,15 @@ function fallback(){t.removeAttribute("readonly");t.focus();t.select();t.setSele
 try{ok=document.execCommand("copy");}catch(e){}t.setAttribute("readonly","readonly");
 m.innerHTML=ok?"Caption copied.":"Select the caption text and copy it manually.";}
 if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t.value).then(function(){m.innerHTML="Caption copied.";},fallback);}else{fallback();}}
+var Q=new URLSearchParams(location.search),API=Q.get("api"),K=Q.get("k"),ID=Q.get("id");
+if(API&&K&&ID&&/^https:\/\/script\.google\.com\//.test(API)){document.getElementById("act").style.display="block";call("status").then(function(r){
+if(r.ok)document.getElementById("amsg").innerHTML="Status: "+r.msg;});}
+function call(a){return fetch(API+"?action="+a+"&id="+encodeURIComponent(ID)+"&k="+encodeURIComponent(K),{credentials:"omit",redirect:"follow"})
+.then(function(r){return r.text();}).then(function(t){try{return JSON.parse(t);}catch(e){return {ok:false,error:"Unexpected reply from Apps Script"};}})
+.catch(function(e){return {ok:false,error:String(e)};});}
+function act(a){var m=document.getElementById("amsg"),bs=["b1","b2","b3"].map(function(x){return document.getElementById(x);});
+if(a==="reject"&&!confirm("Reject this reel?"))return;
+bs.forEach(function(b){b.disabled=true;});
+m.innerHTML=a==="approve"?"Uploading to Instagram... 1-3 min, keep this page open.":"Saving...";
+call(a).then(function(r){m.innerHTML=r.ok?r.msg:"Error: "+r.error;if(!r.ok)bs.forEach(function(b){b.disabled=false;});});}
 </script></body></html>

@@ -140,6 +140,9 @@ function sendApprovalEmail_(it, videoUrl, caption) {
   var base = getWebAppUrl_();
   var k = PropertiesService.getScriptProperties().getProperty('APPROVE_SECRET');
   var review = base + '?id=' + encodeURIComponent(it.id) + '&k=' + k;
+  // Button opens the GitHub page (no Google login, so no "unable to open the file" error);
+  // the page calls this web app in the background with the secret key.
+  var ghPage = pageUrl_(videoUrl) + '?id=' + encodeURIComponent(it.id) + '&k=' + k + '&api=' + encodeURIComponent(base);
   var html =
     '<div style="font-family:Arial,sans-serif;max-width:560px;border-top:6px solid #107C41;padding:20px;background:#fff">' +
     '<div style="color:#107C41;font-weight:bold;font-size:13px">EXCEL TIP #' + esc_(it.tip_no) + '</div>' +
@@ -148,7 +151,7 @@ function sendApprovalEmail_(it, videoUrl, caption) {
     '<a href="' + videoUrl + '">Watch video</a> &nbsp;|&nbsp; <a href="' + coverUrl_(videoUrl) + '">Cover (thumbnail)</a></p>' +
     '<div style="background:#f3f7f4;padding:12px;border-radius:8px;white-space:pre-wrap;font-size:13px;color:#333">' + esc_(caption) + '</div>' +
     '<p style="margin:22px 0 8px">' +
-    '<a href="' + (CONFIG.PUBLISH_MODE === 'MANUAL' ? pageUrl_(videoUrl) : review) + '" style="background:#107C41;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:bold">' +
+    '<a href="' + ghPage + '" style="background:#107C41;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:bold">' +
     (CONFIG.PUBLISH_MODE === 'MANUAL' ? 'Open: Download &amp; Post' : 'Review &amp; Approve') + '</a>' +
     '</p>' +
     (CONFIG.PUBLISH_MODE === 'MANUAL' ?
@@ -170,6 +173,7 @@ function sendApprovalEmail_(it, videoUrl, caption) {
 function doGet(e) {
   var id = e && e.parameter ? e.parameter.id : '';
   var k = e && e.parameter ? e.parameter.k : '';
+  if (e && e.parameter && e.parameter.action) return apiAction_(e.parameter.action, id, k, e.parameter.link || '');
   if (!checkSecret_(k)) return HtmlService.createHtmlOutput('<h3>Invalid link.</h3>');
   var row = findRow_(id);
   if (!row) return HtmlService.createHtmlOutput('<h3>Reel not found: ' + esc_(id) + '</h3>');
@@ -265,6 +269,31 @@ function rejectReel(id, k) {
   sh.getRange(row, COL.STATUS).setValue('Rejected');
   sh.getRange(row, COL.ACTION).setValue(new Date());
   return 'Rejected. It will not be posted.';
+}
+
+/** Called by the GitHub page with fetch(): ?action=approve|reject|posted&id=...&k=... Returns JSON. */
+function apiAction_(action, id, k, link) {
+  var out = { ok: false };
+  try {
+    if (!checkSecret_(k)) throw new Error('Invalid link.');
+    if (!findRow_(id)) throw new Error('Reel not found: ' + id);
+    if (action === 'status') {
+      out.msg = getSheet_().getRange(findRow_(id), COL.STATUS).getValue();
+    } else if (action === 'approve') {
+      if (CONFIG.PUBLISH_MODE === 'MANUAL') throw new Error('Auto-upload is off (PUBLISH_MODE is MANUAL).');
+      out.msg = approveReel(id, k);
+    } else if (action === 'reject') {
+      out.msg = rejectReel(id, k);
+    } else if (action === 'posted') {
+      out.msg = markPosted(id, k, link);
+    } else {
+      throw new Error('Unknown action.');
+    }
+    out.ok = true;
+  } catch (err) {
+    out.error = String(err.message || err);
+  }
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
 }
 
 /* ============================== MANUAL MODE ============================== */

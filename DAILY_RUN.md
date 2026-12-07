@@ -38,7 +38,7 @@ Look at `/tmp/prev/preview.png` (first panel = the cover/thumbnail): no cut-off 
 KOKORO_DIR=/home/claude/tts python3 scripts/next_reel.py                # morning
 KOKORO_DIR=/home/claude/tts REEL_SLOT=pm python3 scripts/next_reel.py   # evening
 ```
-This renders the reel (`reel.mp4`, `cover.jpg`, `caption.txt`, and the download page `index.html`) into `reels/<id>/`, adds it to `queue.json` and removes the spec from `bank/`.
+This renders the reel (`reel.mp4`, `cover.jpg`, `caption.txt`, and the download/approve page `index.html`) into `reels/<id>/`, adds it to `queue.json` and removes the spec from `bank/`.
 (If `bank/` holds other specs, make sure `000_today.json` sorts first.)
 
 ## 6. Push
