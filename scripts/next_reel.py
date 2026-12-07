@@ -42,8 +42,10 @@ if r.returncode != 0 or not os.path.exists(os.path.join(out_dir, "reel.mp4")):
     shutil.rmtree(out_dir, ignore_errors=True)
     print("ERROR: render failed for " + src); sys.exit(1)
 
+subprocess.run([sys.executable, "scripts/make_page.py", out_dir], check=True)
+
 items.append({"id": today, "tip_no": tip_no, "tag": spec.get("tag", ""), "topic": spec.get("topic", ""),
-              "video": out_dir + "/reel.mp4", "cover": out_dir + "/cover.jpg", "caption_file": out_dir + "/caption.txt"})
+              "video": out_dir + "/reel.mp4", "cover": out_dir + "/cover.jpg", "page": out_dir + "/", "caption_file": out_dir + "/caption.txt"})
 queue["items"] = items
 json.dump(queue, open("queue.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 os.remove(src)

@@ -7,7 +7,8 @@
    "topic": "Flash Fill (Ctrl+E) se Full Name se First Name nikalna",
    "video": "reels/2026-12-05/reel.mp4",
    "caption_file": "reels/2026-12-05/caption.txt",
-   "cover": "reels/2026-12-05/cover.jpg"
+   "cover": "reels/2026-12-05/cover.jpg",
+   "page": "reels/2026-12-05/"
   },
   {
    "id": "2026-12-06",
@@ -16,7 +17,8 @@
    "topic": "XLOOKUP se price dhoondhna (VLOOKUP ka better option)",
    "video": "reels/2026-12-06/reel.mp4",
    "caption_file": "reels/2026-12-06/caption.txt",
-   "cover": "reels/2026-12-06/cover.jpg"
+   "cover": "reels/2026-12-06/cover.jpg",
+   "page": "reels/2026-12-06/"
   },
   {
    "id": "2026-12-07",
@@ -25,7 +27,8 @@
    "topic": "SUMIFS se Region + Month wise sales total",
    "video": "reels/2026-12-07/reel.mp4",
    "caption_file": "reels/2026-12-07/caption.txt",
-   "cover": "reels/2026-12-07/cover.jpg"
+   "cover": "reels/2026-12-07/cover.jpg",
+   "page": "reels/2026-12-07/"
   }
  ]
 }

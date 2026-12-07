@@ -132,11 +132,12 @@ function sendApprovalEmail_(it, videoUrl, caption) {
     '<a href="' + videoUrl + '">Watch video</a> &nbsp;|&nbsp; <a href="' + coverUrl_(videoUrl) + '">Cover (thumbnail)</a></p>' +
     '<div style="background:#f3f7f4;padding:12px;border-radius:8px;white-space:pre-wrap;font-size:13px;color:#333">' + esc_(caption) + '</div>' +
     '<p style="margin:22px 0 8px">' +
-    '<a href="' + review + '" style="background:#107C41;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:bold">' +
+    '<a href="' + (CONFIG.PUBLISH_MODE === 'MANUAL' ? pageUrl_(videoUrl) : review) + '" style="background:#107C41;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:bold">' +
     (CONFIG.PUBLISH_MODE === 'MANUAL' ? 'Open: Download &amp; Post' : 'Review &amp; Approve') + '</a>' +
     '</p>' +
     (CONFIG.PUBLISH_MODE === 'MANUAL' ?
-      '<p style="font-size:12px;color:#777">The page has the video download, a copy-caption button and a Mark as Posted button.</p>' :
+      '<p style="font-size:12px;color:#777">The page (on GitHub, no Google login needed) has Download video, Download cover and Copy caption.<br>' +
+      'Optional: <a href="' + review + '">Mark as Posted</a> (opens the Apps Script page; needs the devchanderwal Google account).</p>' :
       '<p style="font-size:12px;color:#777">Opening the link does not post anything. The reel is uploaded only when you click Approve on the review page.</p>') +
     '</div>';
   MailApp.sendEmail({
@@ -458,13 +459,18 @@ function igFetch_(url, opt) {
 
 /* ============================== HELPERS ============================== */
 
-/** The /exec link from Deploy > Manage deployments. getService().getUrl() can return a /dev link
- *  when run from the editor, and /dev links don't open on phones. */
+/** reels/<id>/index.html: static download page on GitHub Pages (no Google login involved). */
+function pageUrl_(videoUrl) {
+  return String(videoUrl).replace(/reel\.mp4$/, '');
+}
+
 /** cover.jpg sits next to reel.mp4 in reels/<id>/ */
 function coverUrl_(videoUrl) {
   return String(videoUrl).replace(/reel\.mp4$/, 'cover.jpg');
 }
 
+/** The /exec link from Deploy > Manage deployments. getService().getUrl() can return a /dev link
+ *  when run from the editor, and /dev links don't open on phones. */
 function getWebAppUrl_() {
   var u = String(CONFIG.WEBAPP_URL || '');
   if (u.indexOf('https://') === 0 && u.indexOf('/exec') > -1) return u;
