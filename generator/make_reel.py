@@ -59,12 +59,16 @@ def make_voice(spec, workdir):
     from kokoro_onnx import Kokoro
     kd = os.environ.get("KOKORO_DIR", "/home/claude/tts")
     k = Kokoro(os.path.join(kd, "kokoro.onnx"), os.path.join(kd, "voices-v1.0.bin"))
-    style = k.get_voice_style("hf_alpha") * 0.6 + k.get_voice_style("hf_beta") * 0.4
-    LEAD, TAIL, SR = 0.30, 0.55, 24000
+    # Male Hindi voice, quick and energetic (like popular Excel reels). Override with spec "voice": {"mix": {...}, "speed": x}
+    vcfg = spec.get("voice", {})
+    mix = vcfg.get("mix", {"hm_omega": 0.7, "hm_psi": 0.3})
+    style = sum(k.get_voice_style(n) * w for n, w in mix.items())
+    speed = float(vcfg.get("speed", 1.12))
+    LEAD, TAIL, SR = 0.18, 0.32, 24000
     track = []; timing = []; tg = 0.0
     for sc in spec["scenes"]:
         segs = sc["say"]
-        a, sr = k.create(" ".join(segs), voice=style, speed=0.98, lang="hi")
+        a, sr = k.create(" ".join(segs), voice=style, speed=speed, lang="hi")
         a = np.trim_zeros(np.where(np.abs(a) < 1e-4, 0, a), "fb")
         L = len(a) / sr
         tot = float(sum(len(s) for s in segs)); acc = 0; cues = []
@@ -347,7 +351,7 @@ def make_music_sfx(spec, timing, workdir):
         t = tt(dd); s = sum(a * np.sin(2 * np.pi * f * (k + 1) * t) for k, a in enumerate(harm))
         return s * np.minimum(1, t / att) * np.exp(-t / rel)
     def mf(m): return 440 * 2 ** ((m - 69) / 12.0)
-    beat = 60 / 104.0; bar = beat * 4
+    beat = 60 / 112.0; bar = beat * 4
     chords = [[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]]; bass = [36, 31, 33, 29]
     for b in range(int(DUR / bar) + 1):
         t0 = b * bar; c = chords[b % 4]
@@ -373,7 +377,7 @@ def make_music_sfx(spec, timing, workdir):
     def ding(): return note(1318.5, 1.0, (1, .3, .2), .002, .35) + note(1975.5, 1.0, (1,), .002, .3) * .5
     for i, (sc, T) in enumerate(zip(spec["scenes"], timing)):
         S = T["start"]; ty = sc["type"]
-        if i > 0: add(whoosh(), S - .25, .35)
+        if i > 0: add(whoosh(), S - .25, .5)
         if ty == "hook":
             add(pop(700), S + cue(T, 0) - .1, .4)
             if sc.get("box"): add(pop(700), S + cue(T, 1) - .1, .5)
@@ -445,8 +449,8 @@ def main(spec_path, out_dir, preview=False):
         "-filter_complex",
         "[1:a]aresample=44100,highpass=f=90,lowpass=f=9000,equalizer=f=200:t=q:w=1:g=2,equalizer=f=3500:t=q:w=1.5:g=-2,"
         "deesser=i=0.4,aecho=0.8:0.5:35|60:0.12|0.07,acompressor=threshold=-20dB:ratio=2.5:attack=10:release=150,"
-        "pan=stereo|c0=c0|c1=c0,volume=1.6,asplit=2[v1][v2];[0:a]volume=0.32[m];"
-        "[m][v1]sidechaincompress=threshold=0.04:ratio=6:attack=20:release=300[md];"
+        "pan=stereo|c0=c0|c1=c0,volume=1.6,asplit=2[v1][v2];[0:a]volume=0.5[m];"
+        "[m][v1]sidechaincompress=threshold=0.05:ratio=3:attack=20:release=250[md];"
         "[md][v2]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9[a]",
         "-map", "[a]", "-ar", "44100", mix], check=True)
     final = os.path.join(out_dir, "reel.mp4")
