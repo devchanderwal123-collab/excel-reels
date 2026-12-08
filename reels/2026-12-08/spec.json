@@ -1,0 +1,156 @@
+{
+ "tag": "IFERROR",
+ "topic": "IFERROR se #N/A ki jagah 'Not Found' dikhana",
+ "cover": [
+  "#N/A error se",
+  "report ganda lagta hai?",
+  "IFERROR lagao!"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "VLOOKUP lagaya aur",
+    "report mein #N/A",
+    "bhar gaya?"
+   ],
+   "box": [
+    "IFERROR lagao",
+    "error ki jagah message"
+   ],
+   "say": [
+    "वीलुकअप लगाया, और रिपोर्ट में एन ए एरर भर गया?",
+    "आई एफ़ एरर लगाओ, एरर की जगह अपना मैसेज।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Code P105 ka Stock chahiye",
+   "headers": [
+    "Code",
+    "Product",
+    "Stock"
+   ],
+   "rows": [
+    [
+     "P101",
+     "Shirt",
+     "40"
+    ],
+    [
+     "P102",
+     "Jeans",
+     "25"
+    ],
+    [
+     "P103",
+     "Jacket",
+     "12"
+    ],
+    [
+     "P104",
+     "Cap",
+     "60"
+    ],
+    [
+     "P105",
+     "Stock =",
+     ""
+    ]
+   ],
+   "note": [
+    "P105 list mein nahi hai",
+    "Toh VLOOKUP dega #N/A"
+   ],
+   "say": [
+    "ये है डेटा। कोड पी वन ज़ीरो फ़ाइव का स्टॉक चाहिए।",
+    "पी वन ज़ीरो फ़ाइव लिस्ट में नहीं है, तो वीलुकअप देगा एन ए एरर।"
+   ],
+   "refs": true
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "C6 mein ye likho",
+   "headers": [
+    "Code",
+    "Product",
+    "Stock"
+   ],
+   "rows": [
+    [
+     "P101",
+     "Shirt",
+     "40"
+    ],
+    [
+     "P102",
+     "Jeans",
+     "25"
+    ],
+    [
+     "P103",
+     "Jacket",
+     "12"
+    ],
+    [
+     "P104",
+     "Cap",
+     "60"
+    ],
+    [
+     "P105",
+     "Stock =",
+     ""
+    ]
+   ],
+   "cell": [
+    4,
+    2
+   ],
+   "text": "=IFERROR(VLOOKUP(A6,A2:C5,3,0),\"Not Found\")",
+   "result": "Not Found",
+   "note": "#N/A gaya, message aaya!",
+   "say": [
+    "स्टेप वन। सी सिक्स में ये फ़ॉर्मूला लिखो,",
+    "इक्वल टू आई एफ़ एरर, वीलुकअप, ए सिक्स, ए टू से सी फ़ाइव, थ्री, ज़ीरो, फिर कोट्स में नॉट फ़ाउंड।",
+    "एन ए एरर गया, मैसेज आया!"
+   ],
+   "refs": true
+  },
+  {
+   "type": "list",
+   "big": [
+    "Formula ko wrap karo,",
+    "error ka message do."
+   ],
+   "sub": "IFERROR se ye bhi:",
+   "items": [
+    "Lookup mein Not Found",
+    "Divide by 0 par 0",
+    "Clean MIS report",
+    "Total mein error nahi"
+   ],
+   "say": [
+    "फ़ॉर्मूला को रैप करो,",
+    "एरर का मैसेज दो।",
+    "आई एफ़ एरर से ये भी,",
+    "लुकअप में नॉट फ़ाउंड,",
+    "डिवाइड बाय ज़ीरो पर ज़ीरो,",
+    "क्लीन एम आई एस रिपोर्ट,",
+    "और टोटल में कोई एरर नहीं।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "सेव करो, काम आएगा!",
+    "डेली एक्सेल और एम आई एस टिप्स के लिए, फ़ॉलो करो।"
+   ]
+  }
+ ],
+ "caption": "Report mein #N/A dikhna band karo! 🙅\n\nIFERROR ka formula:\n=IFERROR(value, value_if_error)\n\nExample: =IFERROR(VLOOKUP(A6,A2:C5,3,0),\"Not Found\") → P105 list mein nahi hai, toh #N/A ki jagah \"Not Found\" ✅\n\nYaad rakho: apne formula ko IFERROR ke andar wrap karo, comma ke baad error ka message.\n\nIFERROR se ye bhi:\n👉 Lookup mein \"Not Found\" message\n👉 Divide by 0 par 0: =IFERROR(B2/C2,0)\n👉 Clean MIS report, bina error ke\n👉 Total mein #N/A ki problem khatam\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #iferror #vlookup #msexcel #exceltricks #excelformulas #mis #misexecutive #misreport #dataanalyst #learnexcel #exceltutorial #hinglish #officetips",
+ "id": "2026-12-08",
+ "tip_no": 5
+}

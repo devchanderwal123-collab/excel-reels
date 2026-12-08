@@ -1,0 +1,19 @@
+Report mein #N/A dikhna band karo! 🙅
+
+IFERROR ka formula:
+=IFERROR(value, value_if_error)
+
+Example: =IFERROR(VLOOKUP(A6,A2:C5,3,0),"Not Found") → P105 list mein nahi hai, toh #N/A ki jagah "Not Found" ✅
+
+Yaad rakho: apne formula ko IFERROR ke andar wrap karo, comma ke baad error ka message.
+
+IFERROR se ye bhi:
+👉 Lookup mein "Not Found" message
+👉 Divide by 0 par 0: =IFERROR(B2/C2,0)
+👉 Clean MIS report, bina error ke
+👉 Total mein #N/A ki problem khatam
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #iferror #vlookup #msexcel #exceltricks #excelformulas #mis #misexecutive #misreport #dataanalyst #learnexcel #exceltutorial #hinglish #officetips
