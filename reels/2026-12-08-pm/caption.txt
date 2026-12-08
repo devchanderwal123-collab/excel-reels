@@ -1,0 +1,19 @@
+Amount mein 'Rs' likha hai aur SUM = 0 aa raha hai? 😩
+
+Data cleaning shortcut: Ctrl + H (Find & Replace)
+1️⃣ Amount wala column select karo (B2:B5)
+2️⃣ Ctrl + H dabao
+3️⃣ Find what: "Rs " (Rs + space), Replace with: khali chhodo
+4️⃣ Replace All → 'Rs 500' ban gaya 500 (number)
+✅ Total ab sahi: 500 + 1200 + 850 + 2300 = 4850
+
+Ctrl + H kahan kaam aata hai:
+👉 Rs, ₹, /- jaise extra text hatana
+👉 Text numbers ko real number banana
+👉 Galat spelling ek saath theek karna
+👉 Import data ki safai (MIS reports)
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #excelshortcuts #findandreplace #datacleaning #msexcel #exceltricks #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #hinglish #officetips

@@ -49,6 +49,16 @@
    "cover": "reels/2026-12-08/cover.jpg",
    "page": "reels/2026-12-08/",
    "caption_file": "reels/2026-12-08/caption.txt"
+  },
+  {
+   "id": "2026-12-08-pm",
+   "tip_no": 6,
+   "tag": "Ctrl+H Find & Replace",
+   "topic": "Ctrl + H se Amount ka 'Rs' hatao, text ko number banao (data cleaning)",
+   "video": "reels/2026-12-08-pm/reel.mp4",
+   "cover": "reels/2026-12-08-pm/cover.jpg",
+   "page": "reels/2026-12-08-pm/",
+   "caption_file": "reels/2026-12-08-pm/caption.txt"
   }
  ]
 }
