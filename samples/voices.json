@@ -1,8 +1,0 @@
-[
- {"name": "A_Madhur_Hindi_lipi", "voice": "hi-IN-MadhurNeural", "rate": "+5%",
-  "text": "टोटल निकालने के लिए आप अभी भी सम टाइप करते हो? ये टाइम वेस्ट है! बस बी सिक्स सेलेक्ट करो और दबाओ ऑल्ट प्लस इक्वल। अब एंटर मारो, और टोटल रेडी!"},
- {"name": "B_Madhur_Hinglish_mix", "voice": "hi-IN-MadhurNeural", "rate": "+5%",
-  "text": "टोटल निकालने के लिए आप अभी भी SUM टाइप करते हो? ये time waste है! बस B6 select करो और दबाओ Alt plus equal. अब Enter मारो, और total ready!"},
- {"name": "C_Prabhat_Roman_Hinglish", "voice": "en-IN-PrabhatNeural", "rate": "+5%",
-  "text": "Total nikaalne ke liye aap abhi bhi SUM type karte ho? Ye time waste hai! Bas B6 select karo aur dabao Alt plus equal. Ab Enter maaro, aur total ready!"}
-]

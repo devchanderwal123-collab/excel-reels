@@ -33,16 +33,20 @@ Use `reels/2026-12-05/spec.json` and `reels/2026-12-06/spec.json` as examples.
 ```bash
 KOKORO_DIR=/home/claude/tts python3 generator/make_reel.py bank/000_today.json /tmp/prev --preview
 ```
-Look at `/tmp/prev/preview.png` (first panel = the cover/thumbnail): no cut-off or overlapping text, and the table values and results are correct. Fix the spec if needed, then:
+Look at `/tmp/prev/preview.png` (first panel = the cover/thumbnail): no cut-off or overlapping text, and the table values and results are correct.
+(The preview uses the offline voice only for timing; the real reel uses the Sarvam voice.) Fix the spec if needed, then:
 ```bash
-KOKORO_DIR=/home/claude/tts python3 scripts/next_reel.py                # morning
-KOKORO_DIR=/home/claude/tts REEL_SLOT=pm python3 scripts/next_reel.py   # evening
+RENDER_ON_GITHUB=1 python3 scripts/next_reel.py                # morning
+RENDER_ON_GITHUB=1 REEL_SLOT=pm python3 scripts/next_reel.py   # evening
 ```
-This renders the reel (`reel.mp4`, `cover.jpg`, `caption.txt`, and the download/approve page `index.html`) into `reels/<id>/`, adds it to `queue.json` and removes the spec from `bank/`.
+This moves the spec to `pending/<id>.json` (with id and tip number). After the push, GitHub Actions (`render-reel.yml`)
+renders it with the natural Sarvam voice into `reels/<id>/` (`reel.mp4`, `cover.jpg`, `caption.txt`, page `index.html`),
+adds it to `queue.json` and deletes the pending file. Without `RENDER_ON_GITHUB=1` it renders here with the offline voice (backup).
 (If `bank/` holds other specs, make sure `000_today.json` sorts first.)
 
 ## 6. Push
 ```bash
-git add -A reels queue.json bank && git commit -m "Daily reel <today>: <tag>" && git push origin main
+git add -A pending reels queue.json bank && git commit -m "Daily reel <today>: <tag>" && git push origin main
 ```
-GitHub Pages publishes it within a few minutes, and Apps Script then emails the page to Satyam.
+Then check that the "Render Reel" run for this push succeeds (`gh api "repos/devchanderwal123-collab/excel-reels/actions/runs?per_page=3"`),
+waiting up to ~10 minutes. GitHub Pages publishes it, and Apps Script then emails the approve page to Satyam.
