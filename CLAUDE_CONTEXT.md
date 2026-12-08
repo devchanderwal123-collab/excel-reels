@@ -7,10 +7,11 @@ Owner: Satyam Chauhan (Data Analyst / MIS Automation, New Delhi). Building a **n
 - **Style:** animated text and graphics only (no face, no screen recording). 1080x1920, 30 fps, about 35-50 sec.
   Excel green theme (#107C41), off-white background, white table cards, Poppins font, "EXCEL TIP #N" tag at the top left,
   topic tag at the top right.
-- **Language:** on-screen text in **Hinglish (Roman script)**. The voiceover says the same thing in **Hindi**
-  (spec `say` lines are written in Devanagari).
-- **Voice:** **female only.** Kokoro TTS (free, offline), blend `hf_alpha*0.6 + hf_beta*0.4`, speed 0.98. Each scene is spoken
-  as one flowing sentence (no choppy pieces). Light EQ, de-esser and a small reverb make it less robotic.
+- **Language:** on-screen text in **Hinglish (Roman script)**. The voiceover says the same thing in spoken **Hinglish**
+  (spec `say` lines: Hindi words in Devanagari, English/Excel words in Roman script).
+- **Voice:** **male, Sarvam AI Bulbul** (`bulbul:v4-flash`, speaker `shubh_enhi_companion`, pace 1.1). Rendered in GitHub Actions
+  (`render-reel.yml`, repo secret `SARVAM_API_KEY`); falls back to Microsoft edge-tts Madhur, then offline Kokoro male. No echo on natural voices.
+  Sarvam is pay-as-you-go (~₹125-130/month at 2 reels/day): Satyam recharges at dashboard.sarvam.ai.
 - **Sound:** a royalty-free beat generated in code plus sound effects (typing clicks, key press, pops, ding, whoosh). The music gets quieter while the voice speaks.
 - **Sync:** each text or animation appears exactly when the voice says it (cue timings come from the voice).
 - **Schedule:** daily. The reel is ready around 8:45 AM IST and the approval email arrives around 9 AM.

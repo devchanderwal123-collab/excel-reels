@@ -54,18 +54,100 @@ def ctext(d, y, text, kind, size, fill, alpha=1.0, maxw=960):
     atext(d, ((W - w) / 2, y), text, f, fill, max(0, min(1, alpha)))
 
 # ------------------------------------------------------------------ voice
+EDGE_VOICE = "hi-IN-MadhurNeural"   # natural Microsoft male Hindi voice (needs internet + WebSocket, e.g. GitHub Actions)
+
+def edge_tts_audio(text, out_mp3, rate):
+    import asyncio, edge_tts
+    async def go():
+        await edge_tts.Communicate(text, os.environ.get("EDGE_VOICE", EDGE_VOICE), rate=rate).save(out_mp3)
+    for attempt in range(3):
+        try:
+            asyncio.run(go())
+            if os.path.getsize(out_mp3) > 1000: return
+        except Exception as e:
+            print("edge-tts attempt %d failed: %s" % (attempt + 1, e))
+    raise RuntimeError("edge-tts failed")
+
+SARVAM_URL = "https://api.sarvam.ai/text-to-speech"
+
+def sarvam_tts_audio(text, out_wav, pace):
+    """Sarvam AI Bulbul (natural Indian voice). Needs env SARVAM_API_KEY. Max ~500 chars per request."""
+    import base64, urllib.request, urllib.error
+    key = os.environ.get("SARVAM_API_KEY")
+    if not key: raise RuntimeError("SARVAM_API_KEY not set")
+    model = os.environ.get("SARVAM_MODEL", "bulbul:v4-flash")
+    speaker = os.environ.get("SARVAM_SPEAKER", "shubh_enhi_companion")
+    chunks, cur = [], ""
+    for part in text.replace("\u0964", ".").split(". "):
+        part = part.strip()
+        if not part: continue
+        if cur and len(cur) + len(part) + 2 > 450: chunks.append(cur); cur = part
+        else: cur = (cur + ". " + part) if cur else part
+    if cur: chunks.append(cur)
+    pieces = []
+    for i, ch in enumerate(chunks):
+        body = None; last = ""
+        for lang_field in ("target_language_code", "language_code"):
+            req = {"text": ch, lang_field: "hi-IN", "speaker": speaker, "model": model, "pace": float(pace)}
+            rq = urllib.request.Request(SARVAM_URL, data=json.dumps(req).encode("utf-8"), method="POST",
+                                        headers={"api-subscription-key": key, "Content-Type": "application/json"})
+            try:
+                with urllib.request.urlopen(rq, timeout=60) as resp: body = json.loads(resp.read().decode("utf-8")); break
+            except urllib.error.HTTPError as e:
+                last = "HTTP %d: %s" % (e.code, e.read().decode("utf-8", "replace")[:300])
+                if e.code not in (400, 422): break
+        if body is None: raise RuntimeError("Sarvam failed: " + last)
+        pth = out_wav + ".%d.wav" % i
+        with open(pth, "wb") as f: f.write(base64.b64decode(body["audios"][0]))
+        pieces.append(pth)
+    with open(out_wav + ".txt", "w") as f:
+        for pth in pieces: f.write("file '%s'\n" % os.path.abspath(pth))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", out_wav + ".txt", out_wav], check=True)
+
+def decode_audio(path, sr):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"],
+                         check=True, stdout=subprocess.PIPE).stdout
+    return np.frombuffer(raw, dtype=np.float32).copy()
+
 def make_voice(spec, workdir):
+    """TTS_ENGINE=edge -> Microsoft neural voice (falls back to Kokoro if it fails); default kokoro (offline)."""
+    eng = os.environ.get("TTS_ENGINE", "kokoro").lower()
+    order = {"sarvam": ["sarvam", "edge"], "edge": ["edge"]}.get(eng, [])
+    for e in order:
+        try:
+            return make_voice_any(spec, workdir, e)
+        except Exception as ex:
+            print("WARNING: %s voice failed (%s), trying the next one" % (e, ex))
+    return make_voice_any(spec, workdir, "kokoro")
+
+def make_voice_any(spec, workdir, engine):
     import soundfile as sf
-    from kokoro_onnx import Kokoro
-    kd = os.environ.get("KOKORO_DIR", "/home/claude/tts")
-    k = Kokoro(os.path.join(kd, "kokoro.onnx"), os.path.join(kd, "voices-v1.0.bin"))
-    style = k.get_voice_style("hf_alpha") * 0.6 + k.get_voice_style("hf_beta") * 0.4
-    LEAD, TAIL, SR = 0.30, 0.55, 24000
+    # Male Hindi voice, quick and energetic (like popular Excel reels). Override with spec "voice": {"mix": {...}, "speed": x}
+    vcfg = spec.get("voice", {})
+    if engine == "kokoro":
+        from kokoro_onnx import Kokoro
+        kd = os.environ.get("KOKORO_DIR", "/home/claude/tts")
+        k = Kokoro(os.path.join(kd, "kokoro.onnx"), os.path.join(kd, "voices-v1.0.bin"))
+        mix = vcfg.get("mix", {"hm_omega": 0.7, "hm_psi": 0.3})
+        style = sum(k.get_voice_style(n) * w for n, w in mix.items())
+        speed = float(vcfg.get("speed", 1.12))
+    print("voice engine:", engine)
+    LEAD, TAIL, SR = 0.18, 0.32, 24000
     track = []; timing = []; tg = 0.0
     for sc in spec["scenes"]:
         segs = sc["say"]
-        a, sr = k.create(" ".join(segs), voice=style, speed=0.98, lang="hi")
-        a = np.trim_zeros(np.where(np.abs(a) < 1e-4, 0, a), "fb")
+        if engine == "sarvam":
+            wv = os.path.join(workdir, "tts_%02d.wav" % len(track))
+            sarvam_tts_audio(" ".join(segs), wv, vcfg.get("sarvam_pace", 1.1))
+            sr = SR; a = decode_audio(wv, SR)
+        elif engine == "edge":
+            mp3 = os.path.join(workdir, "tts_%02d.mp3" % len(track))
+            edge_tts_audio(" ".join(segs), mp3, vcfg.get("edge_rate", "+6%"))
+            sr = SR; a = decode_audio(mp3, SR)
+        else:
+            a, sr = k.create(" ".join(segs), voice=style, speed=speed, lang="hi")
+        nz = np.where(np.abs(a) > 0.008)[0]
+        if len(nz): a = a[max(0, nz[0] - int(0.02 * sr)): nz[-1] + int(0.05 * sr)]
         L = len(a) / sr
         tot = float(sum(len(s) for s in segs)); acc = 0; cues = []
         for s in segs:
@@ -80,6 +162,7 @@ def make_voice(spec, workdir):
         tg += dur
     v = np.concatenate(track); v = v / (np.max(np.abs(v)) + 1e-9) * 0.95
     sf.write(os.path.join(workdir, "voice.wav"), v, SR)
+    with open(os.path.join(workdir, "engine.txt"), "w") as f: f.write(engine)
     return timing
 
 # ------------------------------------------------------------------ drawing
@@ -347,7 +430,7 @@ def make_music_sfx(spec, timing, workdir):
         t = tt(dd); s = sum(a * np.sin(2 * np.pi * f * (k + 1) * t) for k, a in enumerate(harm))
         return s * np.minimum(1, t / att) * np.exp(-t / rel)
     def mf(m): return 440 * 2 ** ((m - 69) / 12.0)
-    beat = 60 / 104.0; bar = beat * 4
+    beat = 60 / 112.0; bar = beat * 4
     chords = [[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]]; bass = [36, 31, 33, 29]
     for b in range(int(DUR / bar) + 1):
         t0 = b * bar; c = chords[b % 4]
@@ -373,7 +456,7 @@ def make_music_sfx(spec, timing, workdir):
     def ding(): return note(1318.5, 1.0, (1, .3, .2), .002, .35) + note(1975.5, 1.0, (1,), .002, .3) * .5
     for i, (sc, T) in enumerate(zip(spec["scenes"], timing)):
         S = T["start"]; ty = sc["type"]
-        if i > 0: add(whoosh(), S - .25, .35)
+        if i > 0: add(whoosh(), S - .25, .5)
         if ty == "hook":
             add(pop(700), S + cue(T, 0) - .1, .4)
             if sc.get("box"): add(pop(700), S + cue(T, 1) - .1, .5)
@@ -441,12 +524,16 @@ def main(spec_path, out_dir, preview=False):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i",
                     os.path.join(work, "list.txt"), "-c", "copy", silent], check=True)
     mix = os.path.join(work, "mix.wav")
+    eng = open(os.path.join(work, "engine.txt")).read().strip() if os.path.exists(os.path.join(work, "engine.txt")) else "kokoro"
+    vchain = ("aresample=44100,highpass=f=90,lowpass=f=9000,equalizer=f=200:t=q:w=1:g=2,equalizer=f=3500:t=q:w=1.5:g=-2,"
+              "deesser=i=0.4,aecho=0.8:0.5:35|60:0.12|0.07,acompressor=threshold=-20dB:ratio=2.5:attack=10:release=150,")
+    if eng != "kokoro":  # natural voices: no echo/EQ colouring, only gentle levelling
+        vchain = "aresample=44100,highpass=f=70,acompressor=threshold=-18dB:ratio=2:attack=10:release=150,"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(work, "music.wav"), "-i", os.path.join(work, "voice.wav"),
         "-filter_complex",
-        "[1:a]aresample=44100,highpass=f=90,lowpass=f=9000,equalizer=f=200:t=q:w=1:g=2,equalizer=f=3500:t=q:w=1.5:g=-2,"
-        "deesser=i=0.4,aecho=0.8:0.5:35|60:0.12|0.07,acompressor=threshold=-20dB:ratio=2.5:attack=10:release=150,"
-        "pan=stereo|c0=c0|c1=c0,volume=1.6,asplit=2[v1][v2];[0:a]volume=0.32[m];"
-        "[m][v1]sidechaincompress=threshold=0.04:ratio=6:attack=20:release=300[md];"
+        "[1:a]" + vchain +
+        "pan=stereo|c0=c0|c1=c0,volume=1.6,asplit=2[v1][v2];[0:a]volume=0.5[m];"
+        "[m][v1]sidechaincompress=threshold=0.05:ratio=3:attack=20:release=250[md];"
         "[md][v2]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9[a]",
         "-map", "[a]", "-ar", "44100", mix], check=True)
     final = os.path.join(out_dir, "reel.mp4")

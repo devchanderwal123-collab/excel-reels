@@ -38,16 +38,17 @@ Scenes, in this order: `hook`, `table`, then `type` and/or `keys`, then `list`, 
 | `type` | `step`, `title`, `headers`, `rows`, `cell` [row, col], `text` (what gets typed; formulas start with `=`), `result` (value shown after a formula), `note`, `refs` | [intro, the typed text read aloud, note] |
 | `keys` | `step`, `title`, `headers`, `rows`, `sel` [row, col], `keys` (e.g. `["Ctrl","E"]`), `fill` (`[[row, col, "value"], ...]`, cells that appear after the key press), `done`, `refs` | [intro, the keys, done] |
 | `list` | `big` (1-2 short lines), `sub`, `items` (max 4 short items) | [big 1, big 2, sub, item 1, item 2, item 3, item 4] (one per element shown) |
-| `cta` | nothing else | `["सेव करो, काम आएगा!", "डेली एक्सेल और एम आई एस टिप्स के लिए, फ़ॉलो करो।"]` |
+| `cta` | nothing else | `["इसे save कर लो, काम आएगा!", "ऐसी ही Excel और MIS tips के लिए, follow करो!"]` |
 
 Row and column numbers in `cell`, `sel` and `fill` are 0-based and count **data rows only**:
 row 0 = Excel row 2, because the header row is Excel row 1. Column 0 = A.
 
 ## Rules
 - **On-screen text:** Hinglish in Roman script, short (each line under ~28 characters).
-- **`say`:** the same meaning as the on-screen text, written in **Devanagari**, because the voice is Hindi.
-  Write English words phonetically (एक्सेल, फ़ॉर्मूला, कंट्रोल प्लस ई, एक्स लुकअप). Read formulas aloud naturally:
-  "इक्वल टू सम इफ़्स, सी टू से सी सिक्स, ...".
+- **`say`:** the same meaning as the on-screen text, in **natural spoken Hinglish**: Hindi words in Devanagari,
+  English/Excel words in Roman script, like people talk ("बस B6 select करो और दबाओ Alt plus equal!").
+  The voice (Sarvam AI "Shubh", male, Hindi + English) reads both. Keep it conversational, not formal Hindi.
+  Read formulas aloud naturally: "equal to SUMIFS, C2 से C6, ...". Use few commas (each comma is a pause).
 - **`refs: true`** when a formula uses cell references, so the A/B/C letters and row numbers appear.
 - **Correctness:** every formula, shortcut and result must be right for the table shown. If a function needs Excel 365 or 2021, say so in the caption.
 - **Length:** the whole voiceover should be about 35-50 seconds.

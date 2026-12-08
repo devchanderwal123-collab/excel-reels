@@ -14,7 +14,8 @@ if os.environ.get("REEL_SLOT", "am").lower() == "pm":
 queue = json.load(open("queue.json", encoding="utf-8"))
 items = queue.get("items", [])
 
-if any(it["id"] == today for it in items):
+pending_specs = [json.load(open(p, encoding="utf-8")) for p in sorted(glob.glob("pending/*.json"))]
+if any(it["id"] == today for it in items) or any(p.get("id") == today for p in pending_specs):
     print("SKIP: reel for %s already exists" % today); sys.exit(0)
 
 bank = sorted(glob.glob("bank/*.json"))
@@ -28,9 +29,18 @@ done_tags = set(it.get("tag", "").lower() for it in items)
 if spec.get("tag", "").lower() in done_tags:
     print("WARNING: tag '%s' was already used before; making it anyway." % spec.get("tag"))
 
-tip_no = max([int(it.get("tip_no", 0)) for it in items] + [0]) + 1
+tip_no = max([int(it.get("tip_no", 0)) for it in items] + [int(p.get("tip_no", 0)) for p in pending_specs] + [0]) + 1
 spec["id"] = today
 spec["tip_no"] = tip_no
+
+if os.environ.get("RENDER_ON_GITHUB") == "1":
+    # Natural voice: GitHub Actions (render-reel.yml) renders pending/<id>.json after the push.
+    os.makedirs("pending", exist_ok=True)
+    with open(os.path.join("pending", today + ".json"), "w", encoding="utf-8") as f:
+        json.dump(spec, f, ensure_ascii=False, indent=1)
+    os.remove(src)
+    print("OK: Tip #%d (%s) queued as pending/%s.json; GitHub Actions will render it after the push." % (tip_no, spec.get("tag"), today))
+    sys.exit(0)
 
 out_dir = os.path.join("reels", today)
 os.makedirs(out_dir, exist_ok=True)
