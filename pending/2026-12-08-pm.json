@@ -1,0 +1,173 @@
+{
+ "tag": "Ctrl+H Find & Replace",
+ "topic": "Ctrl + H se Amount ka 'Rs' hatao, text ko number banao (data cleaning)",
+ "cover": [
+  "Amount mein 'Rs'?",
+  "SUM = 0 aata hai?",
+  "Ctrl + H se fix!"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Amount mein 'Rs'",
+    "likha hai?",
+    "SUM = 0 aata hai!"
+   ],
+   "box": [
+    "Ctrl + H se",
+    "2 second mein saaf"
+   ],
+   "say": [
+    "Amount में Rs लिखा है? और SUM zero आता है!",
+    "Ctrl plus H से, दो second में data साफ़ करो।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Amount text ban gaya hai",
+   "headers": [
+    "Item",
+    "Amount"
+   ],
+   "rows": [
+    [
+     "Pen",
+     "Rs 500"
+    ],
+    [
+     "Bag",
+     "Rs 1200"
+    ],
+    [
+     "Book",
+     "Rs 850"
+    ],
+    [
+     "Lamp",
+     "Rs 2300"
+    ],
+    [
+     "Total",
+     "0"
+    ]
+   ],
+   "note": [
+    "SUM = 0 aa raha hai!",
+    "Kyunki 'Rs' wala text hai"
+   ],
+   "say": [
+    "ये है data. Amount में Rs लगा है, तो ये text बन गया है।",
+    "इसलिए SUM zero आ रहा है।"
+   ],
+   "refs": true
+  },
+  {
+   "type": "keys",
+   "step": "Step 1",
+   "title": "Column B select, dabao",
+   "headers": [
+    "Item",
+    "Amount"
+   ],
+   "rows": [
+    [
+     "Pen",
+     "Rs 500"
+    ],
+    [
+     "Bag",
+     "Rs 1200"
+    ],
+    [
+     "Book",
+     "Rs 850"
+    ],
+    [
+     "Lamp",
+     "Rs 2300"
+    ],
+    [
+     "Total",
+     "0"
+    ]
+   ],
+   "sel": [
+    0,
+    1
+   ],
+   "keys": [
+    "Ctrl",
+    "H"
+   ],
+   "fill": [
+    [
+     0,
+     1,
+     "500"
+    ],
+    [
+     1,
+     1,
+     "1200"
+    ],
+    [
+     2,
+     1,
+     "850"
+    ],
+    [
+     3,
+     1,
+     "2300"
+    ],
+    [
+     4,
+     1,
+     "4850"
+    ]
+   ],
+   "done": "Replace All - Total 4850!",
+   "say": [
+    "Step one. Amount वाला column select करो और दबाओ,",
+    "Ctrl plus H.",
+    "Rs हटाओ, Replace All करो, और total आ गया 4850!"
+   ],
+   "refs": true
+  },
+  {
+   "type": "list",
+   "big": [
+    "Rs gayab,",
+    "Total sahi!"
+   ],
+   "sub": "Ctrl + H mein bharo:",
+   "items": [
+    "Find what: 'Rs ' (space)",
+    "Replace with: khali",
+    "Replace All dabao",
+    "Text ban gaya Number"
+   ],
+   "say": [
+    "Rs गायब,",
+    "और total सही!",
+    "Ctrl plus H में ये भरो।",
+    "Find what में, Rs और एक space।",
+    "Replace with, खाली छोड़ दो।",
+    "फिर Replace All दबाओ।",
+    "और text, number बन गया!"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Amount mein 'Rs' likha hai aur SUM = 0 aa raha hai? 😩\n\nData cleaning shortcut: Ctrl + H (Find & Replace)\n1️⃣ Amount wala column select karo (B2:B5)\n2️⃣ Ctrl + H dabao\n3️⃣ Find what: \"Rs \" (Rs + space), Replace with: khali chhodo\n4️⃣ Replace All → 'Rs 500' ban gaya 500 (number)\n✅ Total ab sahi: 500 + 1200 + 850 + 2300 = 4850\n\nCtrl + H kahan kaam aata hai:\n👉 Rs, ₹, /- jaise extra text hatana\n👉 Text numbers ko real number banana\n👉 Galat spelling ek saath theek karna\n👉 Import data ki safai (MIS reports)\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #excelshortcuts #findandreplace #datacleaning #msexcel #exceltricks #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #hinglish #officetips",
+ "id": "2026-12-08-pm",
+ "tip_no": 6
+}
