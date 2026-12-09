@@ -1,0 +1,19 @@
+Region aur Status dekh ke haath se ginna band karo! 🙅
+
+COUNTIFS ka formula:
+=COUNTIFS(range1, condition1, range2, condition2, ...)
+
+Example: =COUNTIFS(A2:A5,A6,B2:B5,B6) → North + Pending wale orders = 2 ✅
+
+Yaad rakho: pehle range, phir uski condition. Jitni chahiye utni conditions jodo.
+
+COUNTIFS se ye bhi:
+👉 Pending tickets ka count
+👉 Month-wise orders count
+👉 Target achieve karne walon ka count
+👉 Amount > 5000 wale orders: =COUNTIFS(C2:C5,">5000")
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #countifs #countif #msexcel #exceltricks #excelformulas #mis #misexecutive #misreport #dataanalyst #learnexcel #exceltutorial #hinglish #officetips
