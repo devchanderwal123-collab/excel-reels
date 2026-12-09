@@ -1,0 +1,231 @@
+{
+ "tag": "% Share of Total",
+ "topic": "Har Region ka % Share of Total: $B$6 lock + Ctrl+Shift+% (MIS report trick)",
+ "cover": [
+  "Kis Region ka",
+  "kitna % share?",
+  "MIS trick 10 sec mein"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Boss ne pucha:",
+    "kis Region ka",
+    "kitna % share?"
+   ],
+   "box": [
+    "$ lock + Ctrl+Shift+%",
+    "10 second ka kaam"
+   ],
+   "say": [
+    "Boss ने पूछा, किस Region का कितना percent share है?",
+    "Dollar lock और Ctrl Shift percent से, दस second का काम।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Region-wise Sales, Total 1,20,000",
+   "headers": [
+    "Region",
+    "Sales",
+    "Share %"
+   ],
+   "rows": [
+    [
+     "North",
+     "30000",
+     ""
+    ],
+    [
+     "South",
+     "18000",
+     ""
+    ],
+    [
+     "East",
+     "24000",
+     ""
+    ],
+    [
+     "West",
+     "48000",
+     ""
+    ],
+    [
+     "Total",
+     "120000",
+     ""
+    ]
+   ],
+   "note": [
+    "Har Region ka % chahiye",
+    "Calculator mat nikalo!"
+   ],
+   "say": [
+    "ये है data. हर Region की sales, और total एक lakh बीस हज़ार।",
+    "हर Region का percent share चाहिए, calculator मत निकालो!"
+   ],
+   "refs": true
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "C2 mein ye likho",
+   "headers": [
+    "Region",
+    "Sales",
+    "Share %"
+   ],
+   "rows": [
+    [
+     "North",
+     "30000",
+     ""
+    ],
+    [
+     "South",
+     "18000",
+     ""
+    ],
+    [
+     "East",
+     "24000",
+     ""
+    ],
+    [
+     "West",
+     "48000",
+     ""
+    ],
+    [
+     "Total",
+     "120000",
+     ""
+    ]
+   ],
+   "cell": [
+    0,
+    2
+   ],
+   "text": "=B2/$B$6",
+   "result": "0.25",
+   "note": "F4 se $B$6 lock karo!",
+   "say": [
+    "Step one. C2 में ये formula लिखो,",
+    "equal to B2, divide by, dollar B dollar 6.",
+    "B6 पे F4 दबाओ ताकि total lock रहे, और नीचे drag करो।"
+   ],
+   "refs": true
+  },
+  {
+   "type": "keys",
+   "step": "Step 2",
+   "title": "C2:C5 select, dabao",
+   "headers": [
+    "Region",
+    "Sales",
+    "Share %"
+   ],
+   "rows": [
+    [
+     "North",
+     "30000",
+     "0.25"
+    ],
+    [
+     "South",
+     "18000",
+     "0.15"
+    ],
+    [
+     "East",
+     "24000",
+     "0.2"
+    ],
+    [
+     "West",
+     "48000",
+     "0.4"
+    ],
+    [
+     "Total",
+     "120000",
+     ""
+    ]
+   ],
+   "sel": [
+    0,
+    2
+   ],
+   "keys": [
+    "Ctrl",
+    "Shift",
+    "%"
+   ],
+   "fill": [
+    [
+     0,
+     2,
+     "25%"
+    ],
+    [
+     1,
+     2,
+     "15%"
+    ],
+    [
+     2,
+     2,
+     "20%"
+    ],
+    [
+     3,
+     2,
+     "40%"
+    ]
+   ],
+   "done": "West ka share sabse zyada 40%!",
+   "say": [
+    "Step two. C2 से C5 select करो और दबाओ,",
+    "Ctrl plus Shift plus percent.",
+    "Share percent ready, West का share सबसे ज़्यादा, चालीस percent!"
+   ],
+   "refs": true
+  },
+  {
+   "type": "list",
+   "big": [
+    "Sales / Total,",
+    "Total ko lock!"
+   ],
+   "sub": "Ye trick yahan bhi:",
+   "items": [
+    "Product-wise share",
+    "Branch contribution",
+    "Expense head % of total",
+    "Pie chart ka data"
+   ],
+   "say": [
+    "बस sales divide by total,",
+    "और total को dollar से lock!",
+    "ये trick यहाँ भी काम आती है,",
+    "Product wise share,",
+    "Branch का contribution,",
+    "हर expense head का percent,",
+    "और pie chart का data।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Boss ne pucha: kis Region ka kitna % share hai? 🤔\n\nMIS report trick: % Share of Total\n1️⃣ C2 mein likho: =B2/$B$6 (B6 = Total)\n2️⃣ B6 par F4 dabao, $B$6 lock ho jayega\n3️⃣ Formula C5 tak drag karo\n4️⃣ C2:C5 select karke Ctrl + Shift + % dabao\n✅ North 25%, South 15%, East 20%, West 40% (total 100%)\n\nYe trick kahan kaam aati hai:\n👉 Product-wise sales share\n👉 Branch / Region contribution report\n👉 Expense head ka % of total\n👉 Pie chart ke liye data\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #mis #misreport #misexecutive #excelshortcuts #percentage #absolutereference #msexcel #exceltricks #dataanalyst #learnexcel #exceltutorial #hinglish #officetips",
+ "id": "2026-12-09-pm",
+ "tip_no": 8
+}
