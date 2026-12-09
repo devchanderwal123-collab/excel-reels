@@ -69,6 +69,16 @@
    "cover": "reels/2026-12-09/cover.jpg",
    "page": "reels/2026-12-09/",
    "caption_file": "reels/2026-12-09/caption.txt"
+  },
+  {
+   "id": "2026-12-09-pm",
+   "tip_no": 8,
+   "tag": "% Share of Total",
+   "topic": "Har Region ka % Share of Total: $B$6 lock + Ctrl+Shift+% (MIS report trick)",
+   "video": "reels/2026-12-09-pm/reel.mp4",
+   "cover": "reels/2026-12-09-pm/cover.jpg",
+   "page": "reels/2026-12-09-pm/",
+   "caption_file": "reels/2026-12-09-pm/caption.txt"
   }
  ]
 }

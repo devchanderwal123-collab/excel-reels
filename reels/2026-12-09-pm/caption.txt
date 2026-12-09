@@ -1,0 +1,19 @@
+Boss ne pucha: kis Region ka kitna % share hai? 🤔
+
+MIS report trick: % Share of Total
+1️⃣ C2 mein likho: =B2/$B$6 (B6 = Total)
+2️⃣ B6 par F4 dabao, $B$6 lock ho jayega
+3️⃣ Formula C5 tak drag karo
+4️⃣ C2:C5 select karke Ctrl + Shift + % dabao
+✅ North 25%, South 15%, East 20%, West 40% (total 100%)
+
+Ye trick kahan kaam aati hai:
+👉 Product-wise sales share
+👉 Branch / Region contribution report
+👉 Expense head ka % of total
+👉 Pie chart ke liye data
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #mis #misreport #misexecutive #excelshortcuts #percentage #absolutereference #msexcel #exceltricks #dataanalyst #learnexcel #exceltutorial #hinglish #officetips
