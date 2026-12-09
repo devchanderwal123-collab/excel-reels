@@ -1,0 +1,156 @@
+{
+ "tag": "COUNTIFS",
+ "topic": "COUNTIFS se Region + Status wise orders ginna",
+ "cover": [
+  "Kitne orders",
+  "pending hain?",
+  "COUNTIFS se 1 sec mein"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Region aur Status",
+    "dono dekh ke",
+    "haath se gin rahe ho?"
+   ],
+   "box": [
+    "COUNTIFS lagao",
+    "multiple condition count"
+   ],
+   "say": [
+    "Region और Status दोनों देख के, हाथ से गिन रहे हो?",
+    "COUNTIFS लगाओ, multiple conditions पे count एक second में।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "North ke Pending orders kitne?",
+   "headers": [
+    "Region",
+    "Status",
+    "Amount"
+   ],
+   "rows": [
+    [
+     "North",
+     "Pending",
+     "5000"
+    ],
+    [
+     "South",
+     "Done",
+     "3200"
+    ],
+    [
+     "North",
+     "Done",
+     "4100"
+    ],
+    [
+     "North",
+     "Pending",
+     "2700"
+    ],
+    [
+     "North",
+     "Pending",
+     ""
+    ]
+   ],
+   "note": [
+    "Do conditions ek saath",
+    "Region bhi, Status bhi"
+   ],
+   "say": [
+    "ये है data। North के Pending orders कितने हैं?",
+    "दो conditions एक साथ, Region भी और Status भी।"
+   ],
+   "refs": true
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "C6 mein ye likho",
+   "headers": [
+    "Region",
+    "Status",
+    "Amount"
+   ],
+   "rows": [
+    [
+     "North",
+     "Pending",
+     "5000"
+    ],
+    [
+     "South",
+     "Done",
+     "3200"
+    ],
+    [
+     "North",
+     "Done",
+     "4100"
+    ],
+    [
+     "North",
+     "Pending",
+     "2700"
+    ],
+    [
+     "North",
+     "Pending",
+     ""
+    ]
+   ],
+   "cell": [
+    4,
+    2
+   ],
+   "text": "=COUNTIFS(A2:A5,A6,B2:B5,B6)",
+   "result": "2",
+   "note": "North ke 2 Pending orders!",
+   "say": [
+    "Step one। C6 में ये formula लिखो,",
+    "equal to COUNTIFS, A2 से A5, A6, फिर B2 से B5, B6।",
+    "Enter दबाओ, North के दो Pending orders!"
+   ],
+   "refs": true
+  },
+  {
+   "type": "list",
+   "big": [
+    "Range, condition,",
+    "range, condition!"
+   ],
+   "sub": "COUNTIFS se ye bhi:",
+   "items": [
+    "Pending tickets count",
+    "Month-wise orders",
+    "Target achievers count",
+    "Amount > 5000 wale"
+   ],
+   "say": [
+    "बस range, फिर condition,",
+    "फिर range, फिर condition!",
+    "COUNTIFS से ये भी कर सकते हो,",
+    "Pending tickets का count,",
+    "Month wise orders,",
+    "Target achieve करने वालों का count,",
+    "और पाँच हज़ार से ज़्यादा amount वाले orders।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Region aur Status dekh ke haath se ginna band karo! 🙅\n\nCOUNTIFS ka formula:\n=COUNTIFS(range1, condition1, range2, condition2, ...)\n\nExample: =COUNTIFS(A2:A5,A6,B2:B5,B6) → North + Pending wale orders = 2 ✅\n\nYaad rakho: pehle range, phir uski condition. Jitni chahiye utni conditions jodo.\n\nCOUNTIFS se ye bhi:\n👉 Pending tickets ka count\n👉 Month-wise orders count\n👉 Target achieve karne walon ka count\n👉 Amount > 5000 wale orders: =COUNTIFS(C2:C5,\">5000\")\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #countifs #countif #msexcel #exceltricks #excelformulas #mis #misexecutive #misreport #dataanalyst #learnexcel #exceltutorial #hinglish #officetips",
+ "id": "2026-12-09",
+ "tip_no": 7
+}
