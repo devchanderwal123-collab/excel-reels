@@ -1,0 +1,161 @@
+{
+ "tag": "NETWORKDAYS",
+ "topic": "NETWORKDAYS se Sat-Sun aur holiday hata ke working days ginna",
+ "cover": [
+  "Working days",
+  "calendar pe ginte ho?",
+  "NETWORKDAYS se 1 sec"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Project ke working",
+    "days calendar pe",
+    "ungli se gin rahe ho?"
+   ],
+   "box": [
+    "NETWORKDAYS lagao",
+    "Sat-Sun khud hatega"
+   ],
+   "say": [
+    "Project के working days, calendar पे उंगली से गिन रहे हो?",
+    "NETWORKDAYS लगाओ, Saturday Sunday खुद हट जाएंगे।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Start se End tak kitne din?",
+   "headers": [
+    "Start",
+    "End",
+    "Work Days"
+   ],
+   "rows": [
+    [
+     "01-Dec-26",
+     "15-Dec-26",
+     ""
+    ],
+    [
+     "14-Dec-26",
+     "25-Dec-26",
+     ""
+    ]
+   ],
+   "note": [
+    "Sirf working days chahiye",
+    "Weekend aur chhutti nahi"
+   ],
+   "say": [
+    "ये है data। Start से End तक, कितने working days हैं?",
+    "सिर्फ working days चाहिए, weekend और छुट्टी नहीं।"
+   ],
+   "refs": true
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "C2 mein ye likho",
+   "headers": [
+    "Start",
+    "End",
+    "Work Days"
+   ],
+   "rows": [
+    [
+     "01-Dec-26",
+     "15-Dec-26",
+     ""
+    ],
+    [
+     "14-Dec-26",
+     "25-Dec-26",
+     ""
+    ]
+   ],
+   "cell": [
+    0,
+    2
+   ],
+   "text": "=NETWORKDAYS(A2,B2)",
+   "result": "11",
+   "note": "15 din mein 11 working days!",
+   "say": [
+    "Step one। C2 में ये formula लिखो,",
+    "equal to NETWORKDAYS, A2 comma B2।",
+    "Enter दबाओ, पंद्रह दिन में ग्यारह working days!"
+   ],
+   "refs": true
+  },
+  {
+   "type": "type",
+   "step": "Step 2",
+   "title": "Holiday bhi hatao",
+   "headers": [
+    "Start",
+    "End",
+    "Work Days"
+   ],
+   "rows": [
+    [
+     "01-Dec-26",
+     "15-Dec-26",
+     "11"
+    ],
+    [
+     "14-Dec-26",
+     "25-Dec-26",
+     ""
+    ]
+   ],
+   "cell": [
+    1,
+    2
+   ],
+   "text": "=NETWORKDAYS(A3,B3,DATE(2026,12,25))",
+   "result": "9",
+   "note": "25 Dec chhutti, to 10 nahi 9!",
+   "say": [
+    "Step two। Holiday भी हटाना है? तीसरे argument में holiday डालो,",
+    "equal to NETWORKDAYS, A3 comma B3 comma DATE 2026, 12, 25।",
+    "पच्चीस December की छुट्टी हटी, तो दस नहीं नौ days!"
+   ],
+   "refs": true
+  },
+  {
+   "type": "list",
+   "big": [
+    "Start, End,",
+    "Holidays. Bas!"
+   ],
+   "sub": "NETWORKDAYS se ye bhi:",
+   "items": [
+    "Project ka TAT",
+    "Leave ke working days",
+    "Payment ageing (work days)",
+    "Salary ke working days"
+   ],
+   "say": [
+    "बस Start, End,",
+    "और Holidays। बस इतना ही!",
+    "NETWORKDAYS से ये भी कर सकते हो,",
+    "Project का TAT निकालना,",
+    "Leave में कितने working days गए,",
+    "Payment की ageing working days में,",
+    "और salary के लिए working days।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Working days calendar pe ginna band karo! 📅🙅\n\nNETWORKDAYS ka formula:\n=NETWORKDAYS(start_date, end_date, [holidays])\n\nExample:\n=NETWORKDAYS(A2,B2) → 01-Dec-26 se 15-Dec-26 = 11 working days ✅ (Sat-Sun automatically hat gaye)\n=NETWORKDAYS(A3,B3,DATE(2026,12,25)) → 14-Dec-26 se 25-Dec-26 = 9 working days ✅ (25 Dec holiday bhi hata diya)\n\nTip: Start aur End dono din count hote hain. Holidays ki list kisi range mein rakho aur use 3rd argument mein do, jaise H2:H10.\n\nNETWORKDAYS se ye bhi:\n👉 Project / ticket ka TAT\n👉 Leave ke working days\n👉 Payment ageing working days mein\n👉 Salary ke liye working days\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #networkdays #exceldates #msexcel #exceltricks #excelformulas #mis #misexecutive #misreport #hrexcel #dataanalyst #learnexcel #exceltutorial #hinglish",
+ "id": "2026-12-10",
+ "tip_no": 9
+}
