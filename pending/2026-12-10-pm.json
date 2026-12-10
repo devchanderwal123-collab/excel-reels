@@ -1,0 +1,210 @@
+{
+ "tag": "Ctrl+D Fill Down",
+ "topic": "Ctrl + D se formula neeche copy karo, bina mouse drag ke (Fill Down shortcut)",
+ "cover": [
+  "Formula drag karte ho?",
+  "Mouse chhodo!",
+  "Ctrl + D se fill"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Formula neeche copy",
+    "ke liye mouse drag?",
+    "Time waste!"
+   ],
+   "box": [
+    "Bas dabao:",
+    "Ctrl + D"
+   ],
+   "say": [
+    "Formula नीचे copy करने के लिए mouse से drag करते हो? Time waste!",
+    "बस दबाओ, Ctrl plus D."
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Qty x Rate = Amount chahiye",
+   "headers": [
+    "Qty",
+    "Rate",
+    "Amount"
+   ],
+   "rows": [
+    [
+     "4",
+     "150",
+     ""
+    ],
+    [
+     "3",
+     "250",
+     ""
+    ],
+    [
+     "6",
+     "90",
+     ""
+    ],
+    [
+     "2",
+     "400",
+     ""
+    ]
+   ],
+   "note": [
+    "Har row ka Amount chahiye",
+    "Drag karne ki zaroorat nahi"
+   ],
+   "say": [
+    "ये है data. हर row का Qty into Rate, यानी Amount चाहिए।",
+    "और mouse से drag करने की ज़रूरत नहीं।"
+   ],
+   "refs": true
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "C2 mein ye likho",
+   "headers": [
+    "Qty",
+    "Rate",
+    "Amount"
+   ],
+   "rows": [
+    [
+     "4",
+     "150",
+     ""
+    ],
+    [
+     "3",
+     "250",
+     ""
+    ],
+    [
+     "6",
+     "90",
+     ""
+    ],
+    [
+     "2",
+     "400",
+     ""
+    ]
+   ],
+   "cell": [
+    0,
+    2
+   ],
+   "text": "=A2*B2",
+   "result": "600",
+   "note": "Pehli row ka Amount ready",
+   "say": [
+    "Step one. C2 में ये formula लिखो,",
+    "equal to A2 into B2.",
+    "पहली row का Amount ready, छह सौ।"
+   ],
+   "refs": true
+  },
+  {
+   "type": "keys",
+   "step": "Step 2",
+   "title": "C2:C5 select, dabao",
+   "headers": [
+    "Qty",
+    "Rate",
+    "Amount"
+   ],
+   "rows": [
+    [
+     "4",
+     "150",
+     "600"
+    ],
+    [
+     "3",
+     "250",
+     ""
+    ],
+    [
+     "6",
+     "90",
+     ""
+    ],
+    [
+     "2",
+     "400",
+     ""
+    ]
+   ],
+   "sel": [
+    0,
+    2
+   ],
+   "keys": [
+    "Ctrl",
+    "D"
+   ],
+   "fill": [
+    [
+     1,
+     2,
+     "750"
+    ],
+    [
+     2,
+     2,
+     "540"
+    ],
+    [
+     3,
+     2,
+     "800"
+    ]
+   ],
+   "done": "Formula poore column mein!",
+   "say": [
+    "Step two. C2 से C5 तक select करो और दबाओ,",
+    "Ctrl plus D.",
+    "Formula पूरे column में copy हो गया!"
+   ],
+   "refs": true
+  },
+  {
+   "type": "list",
+   "big": [
+    "Ctrl + D = Fill Down",
+    "Upar wali cell copy"
+   ],
+   "sub": "Aur kaam ki baatein:",
+   "items": [
+    "Ctrl + R = Fill Right",
+    "Text aur date bhi copy",
+    "Filter mein visible rows",
+    "Badi range mein fast"
+   ],
+   "say": [
+    "Ctrl plus D मतलब Fill Down,",
+    "ऊपर वाली cell नीचे copy हो जाती है।",
+    "और काम की बातें,",
+    "Ctrl plus R से Fill Right,",
+    "Text और date भी copy होते हैं,",
+    "Filter लगा हो तो सिर्फ़ visible rows में,",
+    "और बड़ी range में सबसे fast."
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Formula neeche copy karne ke liye mouse drag karna band karo! ⚡\n\nFill Down shortcut: Ctrl + D\n1️⃣ C2 mein formula likho: =A2*B2 → 4 x 150 = 600\n2️⃣ C2 se C5 tak select karo (formula wali cell sabse upar)\n3️⃣ Ctrl + D dabao → 750, 540, 800 ✅\n\nCtrl + D ke fayde:\n👉 Upar wali cell ka formula/value neeche copy\n👉 Ctrl + R = Fill Right (left wali cell right mein copy)\n👉 Text aur date bhi copy hote hain\n👉 Filter laga ho to sirf visible rows mein fill\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #excelshortcuts #ctrld #filldown #msexcel #exceltricks #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #hinglish #officetips #productivity",
+ "id": "2026-12-10-pm",
+ "tip_no": 10
+}
