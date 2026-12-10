@@ -1,0 +1,21 @@
+Working days calendar pe ginna band karo! 📅🙅
+
+NETWORKDAYS ka formula:
+=NETWORKDAYS(start_date, end_date, [holidays])
+
+Example:
+=NETWORKDAYS(A2,B2) → 01-Dec-26 se 15-Dec-26 = 11 working days ✅ (Sat-Sun automatically hat gaye)
+=NETWORKDAYS(A3,B3,DATE(2026,12,25)) → 14-Dec-26 se 25-Dec-26 = 9 working days ✅ (25 Dec holiday bhi hata diya)
+
+Tip: Start aur End dono din count hote hain. Holidays ki list kisi range mein rakho aur use 3rd argument mein do, jaise H2:H10.
+
+NETWORKDAYS se ye bhi:
+👉 Project / ticket ka TAT
+👉 Leave ke working days
+👉 Payment ageing working days mein
+👉 Salary ke liye working days
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #networkdays #exceldates #msexcel #exceltricks #excelformulas #mis #misexecutive #misreport #hrexcel #dataanalyst #learnexcel #exceltutorial #hinglish
