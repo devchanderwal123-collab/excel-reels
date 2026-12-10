@@ -1,0 +1,17 @@
+Formula neeche copy karne ke liye mouse drag karna band karo! ⚡
+
+Fill Down shortcut: Ctrl + D
+1️⃣ C2 mein formula likho: =A2*B2 → 4 x 150 = 600
+2️⃣ C2 se C5 tak select karo (formula wali cell sabse upar)
+3️⃣ Ctrl + D dabao → 750, 540, 800 ✅
+
+Ctrl + D ke fayde:
+👉 Upar wali cell ka formula/value neeche copy
+👉 Ctrl + R = Fill Right (left wali cell right mein copy)
+👉 Text aur date bhi copy hote hain
+👉 Filter laga ho to sirf visible rows mein fill
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #excelshortcuts #ctrld #filldown #msexcel #exceltricks #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #hinglish #officetips #productivity

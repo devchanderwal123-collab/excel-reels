@@ -89,6 +89,16 @@
    "cover": "reels/2026-12-10/cover.jpg",
    "page": "reels/2026-12-10/",
    "caption_file": "reels/2026-12-10/caption.txt"
+  },
+  {
+   "id": "2026-12-10-pm",
+   "tip_no": 10,
+   "tag": "Ctrl+D Fill Down",
+   "topic": "Ctrl + D se formula neeche copy karo, bina mouse drag ke (Fill Down shortcut)",
+   "video": "reels/2026-12-10-pm/reel.mp4",
+   "cover": "reels/2026-12-10-pm/cover.jpg",
+   "page": "reels/2026-12-10-pm/",
+   "caption_file": "reels/2026-12-10-pm/caption.txt"
   }
  ]
 }
