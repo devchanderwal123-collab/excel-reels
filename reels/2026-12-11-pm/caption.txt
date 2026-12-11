@@ -1,0 +1,21 @@
+Region column mein khali cells hain? Ek-ek karke mat bharo! 😩
+
+Data cleaning trick: Go To Special + Ctrl + Enter
+1️⃣ A2:A6 select karo
+2️⃣ Ctrl + G (ya F5) → Special → Blanks → OK (sirf khali cells select)
+3️⃣ Active cell A3 mein likho: =A2 (upar wali cell)
+4️⃣ Enter nahi, Ctrl + Enter dabao ✅
+Result: A3, A4 = North, A6 = South
+
+Tip: baad mein column copy karke Paste Values kar lo, taaki formula fix value ban jaye.
+
+Kahan kaam aata hai:
+👉 Pivot/report se export hua data jisme blanks hain
+👉 Merged cells unmerge karne ke baad
+👉 Filter aur SUMIFS sahi chalane ke liye
+👉 MIS data ki safai, 1000 rows bhi seconds mein
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #excelshortcuts #ctrlenter #gotospecial #datacleaning #msexcel #exceltricks #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #hinglish #officetips

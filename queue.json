@@ -109,6 +109,16 @@
    "cover": "reels/2026-12-11/cover.jpg",
    "page": "reels/2026-12-11/",
    "caption_file": "reels/2026-12-11/caption.txt"
+  },
+  {
+   "id": "2026-12-11-pm",
+   "tip_no": 12,
+   "tag": "Fill Blank Cells",
+   "topic": "Ctrl + G (Go To Special > Blanks) + Ctrl + Enter se khali cells upar wali value se bharna (data cleaning)",
+   "video": "reels/2026-12-11-pm/reel.mp4",
+   "cover": "reels/2026-12-11-pm/cover.jpg",
+   "page": "reels/2026-12-11-pm/",
+   "caption_file": "reels/2026-12-11-pm/caption.txt"
   }
  ]
 }
