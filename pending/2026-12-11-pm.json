@@ -1,0 +1,277 @@
+{
+ "tag": "Fill Blank Cells",
+ "topic": "Ctrl + G (Go To Special > Blanks) + Ctrl + Enter se khali cells upar wali value se bharna (data cleaning)",
+ "cover": [
+  "Khali cells hain?",
+  "Ek-ek mat bharo!",
+  "Ctrl + Enter trick"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Region column mein",
+    "khali cells hain?",
+    "Ek-ek mat bharo!"
+   ],
+   "box": [
+    "Sab blanks ek saath",
+    "Ctrl + Enter se"
+   ],
+   "say": [
+    "Region column में खाली cells हैं? एक-एक करके मत भरो!",
+    "सारे blanks एक साथ भरो, Ctrl plus Enter से।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Region sirf pehli row mein",
+   "headers": [
+    "Region",
+    "Month",
+    "Sales"
+   ],
+   "rows": [
+    [
+     "North",
+     "Jan",
+     "500"
+    ],
+    [
+     "",
+     "Feb",
+     "300"
+    ],
+    [
+     "",
+     "Mar",
+     "450"
+    ],
+    [
+     "South",
+     "Jan",
+     "600"
+    ],
+    [
+     "",
+     "Feb",
+     "250"
+    ]
+   ],
+   "note": [
+    "Blanks = Filter/Pivot galat",
+    "Upar wali value bharni hai"
+   ],
+   "say": [
+    "ये है data. Region सिर्फ़ पहली row में लिखा है, नीचे खाली है।",
+    "खाली cells से filter और pivot गलत आते हैं, तो ऊपर वाली value भरनी है।"
+   ],
+   "refs": true
+  },
+  {
+   "type": "keys",
+   "step": "Step 1",
+   "title": "A2:A6 select, dabao",
+   "headers": [
+    "Region",
+    "Month",
+    "Sales"
+   ],
+   "rows": [
+    [
+     "North",
+     "Jan",
+     "500"
+    ],
+    [
+     "",
+     "Feb",
+     "300"
+    ],
+    [
+     "",
+     "Mar",
+     "450"
+    ],
+    [
+     "South",
+     "Jan",
+     "600"
+    ],
+    [
+     "",
+     "Feb",
+     "250"
+    ]
+   ],
+   "sel": [
+    0,
+    0
+   ],
+   "keys": [
+    "Ctrl",
+    "G"
+   ],
+   "fill": [],
+   "done": "Special > Blanks > OK",
+   "say": [
+    "Step one. A2 से A6 तक select करो और दबाओ,",
+    "Ctrl plus G.",
+    "फिर Special, Blanks, और OK. सिर्फ़ खाली cells select हो गए!"
+   ],
+   "refs": true
+  },
+  {
+   "type": "type",
+   "step": "Step 2",
+   "title": "A3 mein ye likho",
+   "headers": [
+    "Region",
+    "Month",
+    "Sales"
+   ],
+   "rows": [
+    [
+     "North",
+     "Jan",
+     "500"
+    ],
+    [
+     "",
+     "Feb",
+     "300"
+    ],
+    [
+     "",
+     "Mar",
+     "450"
+    ],
+    [
+     "South",
+     "Jan",
+     "600"
+    ],
+    [
+     "",
+     "Feb",
+     "250"
+    ]
+   ],
+   "cell": [
+    1,
+    0
+   ],
+   "text": "=A2",
+   "note": "Abhi Enter mat dabana!",
+   "say": [
+    "Step two. Active cell A3 है, उसमें लिखो,",
+    "equal to A2, यानी ऊपर वाली cell.",
+    "अभी सिर्फ़ Enter मत दबाना!"
+   ],
+   "refs": true
+  },
+  {
+   "type": "keys",
+   "step": "Step 3",
+   "title": "Ab dabao",
+   "headers": [
+    "Region",
+    "Month",
+    "Sales"
+   ],
+   "rows": [
+    [
+     "North",
+     "Jan",
+     "500"
+    ],
+    [
+     "",
+     "Feb",
+     "300"
+    ],
+    [
+     "",
+     "Mar",
+     "450"
+    ],
+    [
+     "South",
+     "Jan",
+     "600"
+    ],
+    [
+     "",
+     "Feb",
+     "250"
+    ]
+   ],
+   "sel": [
+    1,
+    0
+   ],
+   "keys": [
+    "Ctrl",
+    "Enter"
+   ],
+   "fill": [
+    [
+     1,
+     0,
+     "North"
+    ],
+    [
+     2,
+     0,
+     "North"
+    ],
+    [
+     4,
+     0,
+     "South"
+    ]
+   ],
+   "done": "Saare blanks bhar gaye!",
+   "say": [
+    "Step three. अब दबाओ,",
+    "Ctrl plus Enter.",
+    "सारे blanks एक साथ भर गए!"
+   ],
+   "refs": true
+  },
+  {
+   "type": "list",
+   "big": [
+    "Ctrl + Enter =",
+    "Sab selected cells"
+   ],
+   "sub": "Yaad rakho:",
+   "items": [
+    "F5 bhi = Go To",
+    "Phir Paste Values karo",
+    "Pivot se pehle safai",
+    "1000 rows bhi 5 sec"
+   ],
+   "say": [
+    "Ctrl plus Enter,",
+    "सारी selected cells में एक साथ entry करता है।",
+    "याद रखो,",
+    "F5 भी Go To खोलता है,",
+    "बाद में Copy करके Paste Values कर लो,",
+    "Pivot बनाने से पहले ये सफ़ाई ज़रूरी है,",
+    "और हज़ार rows भी पांच second में!"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Region column mein khali cells hain? Ek-ek karke mat bharo! 😩\n\nData cleaning trick: Go To Special + Ctrl + Enter\n1️⃣ A2:A6 select karo\n2️⃣ Ctrl + G (ya F5) → Special → Blanks → OK (sirf khali cells select)\n3️⃣ Active cell A3 mein likho: =A2 (upar wali cell)\n4️⃣ Enter nahi, Ctrl + Enter dabao ✅\nResult: A3, A4 = North, A6 = South\n\nTip: baad mein column copy karke Paste Values kar lo, taaki formula fix value ban jaye.\n\nKahan kaam aata hai:\n👉 Pivot/report se export hua data jisme blanks hain\n👉 Merged cells unmerge karne ke baad\n👉 Filter aur SUMIFS sahi chalane ke liye\n👉 MIS data ki safai, 1000 rows bhi seconds mein\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #excelshortcuts #ctrlenter #gotospecial #datacleaning #msexcel #exceltricks #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #hinglish #officetips",
+ "id": "2026-12-11-pm",
+ "tip_no": 12
+}
