@@ -1,0 +1,191 @@
+{
+ "tag": "IFS",
+ "topic": "IFS se Achievement % ke hisaab se Grade (A/B/C/D) dena, bina nested IF",
+ "cover": [
+  "Nested IF mein",
+  "bracket gin rahe ho?",
+  "IFS se 1 line mein"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Grade ke liye",
+    "IF ke andar IF ke andar IF?",
+    "Bracket hi bracket!"
+   ],
+   "box": [
+    "Use karo IFS",
+    "ek hi formula, clean"
+   ],
+   "say": [
+    "Grade देने के लिए IF के अंदर IF के अंदर IF? Bracket ही bracket!",
+    "Use करो IFS, एक ही formula, एकदम clean।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Achv % se Grade chahiye",
+   "headers": [
+    "Name",
+    "Achv %",
+    "Grade"
+   ],
+   "rows": [
+    [
+     "Amit",
+     "92",
+     ""
+    ],
+    [
+     "Neha",
+     "76",
+     ""
+    ],
+    [
+     "Ravi",
+     "58",
+     ""
+    ],
+    [
+     "Pooja",
+     "41",
+     ""
+    ]
+   ],
+   "note": [
+    "90+ A, 75+ B, 50+ C",
+    "Baaki sab D"
+   ],
+   "say": [
+    "ये है data। Achievement percent के हिसाब से Grade चाहिए।",
+    "नब्बे से ऊपर A, पचहत्तर से ऊपर B, पचास से ऊपर C, बाकी सब D।"
+   ],
+   "refs": true
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "C2 mein ye likho",
+   "headers": [
+    "Name",
+    "Achv %",
+    "Grade"
+   ],
+   "rows": [
+    [
+     "Amit",
+     "92",
+     ""
+    ],
+    [
+     "Neha",
+     "76",
+     ""
+    ],
+    [
+     "Ravi",
+     "58",
+     ""
+    ],
+    [
+     "Pooja",
+     "41",
+     ""
+    ]
+   ],
+   "cell": [
+    0,
+    2
+   ],
+   "text": "=IFS(B2>=90,\"A\",B2>=75,\"B\",B2>=50,\"C\",TRUE,\"D\")",
+   "result": "A",
+   "note": "92 hai, to Grade A!",
+   "say": [
+    "Step one। C2 में ये formula लिखो,",
+    "equal to IFS, B2 greater than equal 90 तो A, 75 तो B, 50 तो C, और TRUE तो D।",
+    "Amit का बानवे है, तो Grade A!"
+   ],
+   "refs": true
+  },
+  {
+   "type": "type",
+   "step": "Step 2",
+   "title": "Koi condition match nahi?",
+   "headers": [
+    "Name",
+    "Achv %",
+    "Grade"
+   ],
+   "rows": [
+    [
+     "Amit",
+     "92",
+     "A"
+    ],
+    [
+     "Neha",
+     "76",
+     "B"
+    ],
+    [
+     "Ravi",
+     "58",
+     "C"
+    ],
+    [
+     "Pooja",
+     "41",
+     ""
+    ]
+   ],
+   "cell": [
+    3,
+    2
+   ],
+   "text": "=IFS(B5>=90,\"A\",B5>=75,\"B\",B5>=50,\"C\",TRUE,\"D\")",
+   "result": "D",
+   "note": "TRUE = baaki sab ka D",
+   "say": [
+    "Step two। Formula नीचे copy करो। Pooja का इकतालीस है, कोई condition match नहीं,",
+    "तो last वाला TRUE चलेगा,",
+    "और Grade आएगा D। TRUE मतलब बाकी सब।"
+   ],
+   "refs": true
+  },
+  {
+   "type": "list",
+   "big": [
+    "Condition, Result.",
+    "Bas pairs likho!"
+   ],
+   "sub": "IFS se ye bhi:",
+   "items": [
+    "Incentive slab",
+    "Ageing bucket",
+    "Performance rating",
+    "Pass / Fail"
+   ],
+   "say": [
+    "Condition, फिर Result।",
+    "बस pairs में लिखते जाओ!",
+    "IFS से ये भी कर सकते हो,",
+    "Incentive का slab,",
+    "Payment का ageing bucket,",
+    "Performance rating,",
+    "और Pass या Fail।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Nested IF mein bracket ginna band karo! 🙅\n\nIFS ka simple formula:\n=IFS(condition1, result1, condition2, result2, ..., TRUE, default)\n\nExample: =IFS(B2>=90,\"A\",B2>=75,\"B\",B2>=50,\"C\",TRUE,\"D\")\n✅ 92 → A, 76 → B, 58 → C, 41 → D\n\nConditions upar se neeche check hoti hain, pehli TRUE wali ka result milta hai. Last mein TRUE lagao taaki baaki sab ko default mile (warna #N/A aayega).\n\nIFS se ye bhi:\n👉 Sales incentive slab\n👉 Payment ageing bucket (0-30, 31-60, 60+)\n👉 Performance rating\n👉 Pass / Fail result\n\n(IFS Excel 2019, 2021 aur Microsoft 365 mein available hai)\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #ifs #iffunction #msexcel #exceltricks #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #hinglish #officetips #excelformulas",
+ "id": "2026-12-11",
+ "tip_no": 11
+}
