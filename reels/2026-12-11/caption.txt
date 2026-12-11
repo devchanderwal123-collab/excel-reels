@@ -1,0 +1,22 @@
+Nested IF mein bracket ginna band karo! 🙅
+
+IFS ka simple formula:
+=IFS(condition1, result1, condition2, result2, ..., TRUE, default)
+
+Example: =IFS(B2>=90,"A",B2>=75,"B",B2>=50,"C",TRUE,"D")
+✅ 92 → A, 76 → B, 58 → C, 41 → D
+
+Conditions upar se neeche check hoti hain, pehli TRUE wali ka result milta hai. Last mein TRUE lagao taaki baaki sab ko default mile (warna #N/A aayega).
+
+IFS se ye bhi:
+👉 Sales incentive slab
+👉 Payment ageing bucket (0-30, 31-60, 60+)
+👉 Performance rating
+👉 Pass / Fail result
+
+(IFS Excel 2019, 2021 aur Microsoft 365 mein available hai)
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #ifs #iffunction #msexcel #exceltricks #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #hinglish #officetips #excelformulas

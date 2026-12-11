@@ -99,6 +99,16 @@
    "cover": "reels/2026-12-10-pm/cover.jpg",
    "page": "reels/2026-12-10-pm/",
    "caption_file": "reels/2026-12-10-pm/caption.txt"
+  },
+  {
+   "id": "2026-12-11",
+   "tip_no": 11,
+   "tag": "IFS",
+   "topic": "IFS se Achievement % ke hisaab se Grade (A/B/C/D) dena, bina nested IF",
+   "video": "reels/2026-12-11/reel.mp4",
+   "cover": "reels/2026-12-11/cover.jpg",
+   "page": "reels/2026-12-11/",
+   "caption_file": "reels/2026-12-11/caption.txt"
   }
  ]
 }
