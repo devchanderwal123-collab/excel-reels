@@ -1,0 +1,191 @@
+{
+ "tag": "TEXT",
+ "topic": "TEXT se Date ka Month aur Day naam nikalna (month-wise MIS ke liye)",
+ "cover": [
+  "Date se Month naam",
+  "manually likh rahe ho?",
+  "TEXT se 1 second mein"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Date se Month naam",
+    "haath se likh rahe ho?",
+    "Band karo ye!"
+   ],
+   "box": [
+    "Use karo TEXT formula",
+    "Jan, Feb khud aayega"
+   ],
+   "say": [
+    "Date से Month का नाम अभी भी हाथ से लिख रहे हो? बंद करो ये!",
+    "Use करो TEXT formula, Jan, Feb अपने आप आ जाएगा।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Sales ki dates",
+   "headers": [
+    "Date",
+    "Sales",
+    "Month"
+   ],
+   "rows": [
+    [
+     "15-01-2026",
+     "4500",
+     ""
+    ],
+    [
+     "03-02-2026",
+     "3200",
+     ""
+    ],
+    [
+     "21-03-2026",
+     "5100",
+     ""
+    ],
+    [
+     "10-04-2026",
+     "2800",
+     ""
+    ]
+   ],
+   "note": [
+    "Month column khali hai",
+    "Pivot ke liye chahiye"
+   ],
+   "say": [
+    "ये है data। Sales की dates हैं।",
+    "Month वाला column खाली है, और month-wise pivot के लिए यही चाहिए।"
+   ],
+   "refs": true
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "C2 mein ye likho",
+   "headers": [
+    "Date",
+    "Sales",
+    "Month"
+   ],
+   "rows": [
+    [
+     "15-01-2026",
+     "4500",
+     ""
+    ],
+    [
+     "03-02-2026",
+     "3200",
+     ""
+    ],
+    [
+     "21-03-2026",
+     "5100",
+     ""
+    ],
+    [
+     "10-04-2026",
+     "2800",
+     ""
+    ]
+   ],
+   "cell": [
+    0,
+    2
+   ],
+   "text": "=TEXT(A2,\"mmm\")",
+   "result": "Jan",
+   "note": "mmm = Month ka short naam",
+   "say": [
+    "Step one। C2 में ये formula लिखो,",
+    "equal to TEXT, A2, और quotes में triple m।",
+    "Enter दबाओ, आ गया Jan! Triple m मतलब month का short नाम।"
+   ],
+   "refs": true
+  },
+  {
+   "type": "type",
+   "step": "Step 2",
+   "title": "Din ka naam chahiye?",
+   "headers": [
+    "Date",
+    "Sales",
+    "Day"
+   ],
+   "rows": [
+    [
+     "15-01-2026",
+     "4500",
+     "Thursday"
+    ],
+    [
+     "03-02-2026",
+     "3200",
+     "Tuesday"
+    ],
+    [
+     "21-03-2026",
+     "5100",
+     ""
+    ],
+    [
+     "10-04-2026",
+     "2800",
+     ""
+    ]
+   ],
+   "cell": [
+    2,
+    2
+   ],
+   "text": "=TEXT(A4,\"dddd\")",
+   "result": "Saturday",
+   "note": "dddd = Din ka poora naam",
+   "say": [
+    "Step two। दिन का नाम चाहिए? तो format बदल दो,",
+    "equal to TEXT, A4, और quotes में चार d।",
+    "इक्कीस March को था Saturday! चार d मतलब दिन का पूरा नाम।"
+   ],
+   "refs": true
+  },
+  {
+   "type": "list",
+   "big": [
+    "Format badlo,",
+    "naam badlega!"
+   ],
+   "sub": "Aur formats:",
+   "items": [
+    "mmmm = January",
+    "mmm-yy = Jan-26",
+    "ddd = Thu",
+    "yyyy = 2026"
+   ],
+   "say": [
+    "बस format बदलो,",
+    "और नाम बदल जाएगा!",
+    "और भी formats हैं,",
+    "चार m से पूरा January,",
+    "m m m dash y y से Jan dash 26,",
+    "तीन d से Thu,",
+    "और चार y से पूरा साल, 2026।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Date se Month ka naam ab haath se mat likho! 🙅\n\nTEXT formula:\n=TEXT(date, \"format\")\n\nExample:\n✅ =TEXT(A2,\"mmm\") → Jan (15-01-2026)\n✅ =TEXT(A4,\"dddd\") → Saturday (21-03-2026)\n\nAur formats:\nmmmm → January | mmm-yy → Jan-26 | ddd → Thu | yyyy → 2026\n\nTEXT se ye bhi:\n👉 Month-wise Pivot / MIS report\n👉 Weekend vs Weekday sales check\n👉 Invoice date ko \"Jan-26\" style mein dikhana\n👉 Report title mein month ka naam\n\nNote: TEXT ka result text hota hai, number nahi. A column mein asli date (text nahi) honi chahiye.\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #textfunction #exceldates #msexcel #exceltricks #mis #misexecutive #misreport #dataanalyst #learnexcel #exceltutorial #hinglish #officetips #excelformulas",
+ "id": "2026-12-12",
+ "tip_no": 13
+}
