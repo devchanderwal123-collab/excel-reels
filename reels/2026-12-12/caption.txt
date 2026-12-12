@@ -1,0 +1,24 @@
+Date se Month ka naam ab haath se mat likho! 🙅
+
+TEXT formula:
+=TEXT(date, "format")
+
+Example:
+✅ =TEXT(A2,"mmm") → Jan (15-01-2026)
+✅ =TEXT(A4,"dddd") → Saturday (21-03-2026)
+
+Aur formats:
+mmmm → January | mmm-yy → Jan-26 | ddd → Thu | yyyy → 2026
+
+TEXT se ye bhi:
+👉 Month-wise Pivot / MIS report
+👉 Weekend vs Weekday sales check
+👉 Invoice date ko "Jan-26" style mein dikhana
+👉 Report title mein month ka naam
+
+Note: TEXT ka result text hota hai, number nahi. A column mein asli date (text nahi) honi chahiye.
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #textfunction #exceldates #msexcel #exceltricks #mis #misexecutive #misreport #dataanalyst #learnexcel #exceltutorial #hinglish #officetips #excelformulas

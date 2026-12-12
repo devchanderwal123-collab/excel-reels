@@ -119,6 +119,16 @@
    "cover": "reels/2026-12-11-pm/cover.jpg",
    "page": "reels/2026-12-11-pm/",
    "caption_file": "reels/2026-12-11-pm/caption.txt"
+  },
+  {
+   "id": "2026-12-12",
+   "tip_no": 13,
+   "tag": "TEXT",
+   "topic": "TEXT se Date ka Month aur Day naam nikalna (month-wise MIS ke liye)",
+   "video": "reels/2026-12-12/reel.mp4",
+   "cover": "reels/2026-12-12/cover.jpg",
+   "page": "reels/2026-12-12/",
+   "caption_file": "reels/2026-12-12/caption.txt"
   }
  ]
 }
