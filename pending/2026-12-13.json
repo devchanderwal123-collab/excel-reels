@@ -1,0 +1,191 @@
+{
+ "tag": "TEXTJOIN",
+ "topic": "TEXTJOIN se names ko comma ke saath ek cell mein jodna (Team-wise list bhi)",
+ "cover": [
+  "Names ko ek cell mein",
+  "copy-paste kar rahe ho?",
+  "TEXTJOIN se 1 second mein"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Names ko comma laga ke",
+    "ek-ek karke jod rahe ho?",
+    "Band karo ye!"
+   ],
+   "box": [
+    "Use karo TEXTJOIN",
+    "Poori list ek cell mein"
+   ],
+   "say": [
+    "Names को comma लगा के, एक-एक करके जोड़ रहे हो? बंद करो ये!",
+    "Use करो TEXTJOIN, पूरी list एक ही cell में आ जाएगी।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Team ke members",
+   "headers": [
+    "Name",
+    "Team",
+    "Sab names ek cell mein"
+   ],
+   "rows": [
+    [
+     "Amit",
+     "Sales",
+     ""
+    ],
+    [
+     "Neha",
+     "HR",
+     ""
+    ],
+    [
+     "Ravi",
+     "Sales",
+     ""
+    ],
+    [
+     "Pooja",
+     "HR",
+     ""
+    ]
+   ],
+   "note": [
+    "Sab names ek cell mein chahiye",
+    "Mail ya report ke liye"
+   ],
+   "say": [
+    "ये है data। Team के members हैं।",
+    "सारे names एक cell में चाहिए, mail या report के लिए।"
+   ],
+   "refs": true
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "C2 mein ye likho",
+   "headers": [
+    "Name",
+    "Team",
+    "Sab names ek cell mein"
+   ],
+   "rows": [
+    [
+     "Amit",
+     "Sales",
+     ""
+    ],
+    [
+     "Neha",
+     "HR",
+     ""
+    ],
+    [
+     "Ravi",
+     "Sales",
+     ""
+    ],
+    [
+     "Pooja",
+     "HR",
+     ""
+    ]
+   ],
+   "cell": [
+    0,
+    2
+   ],
+   "text": "=TEXTJOIN(\", \",TRUE,A2:A5)",
+   "result": "Amit, Neha, Ravi, Pooja",
+   "note": "TRUE = khali cells skip",
+   "say": [
+    "Step one। C2 में ये formula लिखो,",
+    "equal to TEXTJOIN, quotes में comma space, TRUE, और A2 से A5।",
+    "Enter दबाओ, सारे names एक cell में! TRUE मतलब खाली cells skip हो जाएँगे।"
+   ],
+   "refs": true
+  },
+  {
+   "type": "type",
+   "step": "Step 2",
+   "title": "Sirf Sales team chahiye?",
+   "headers": [
+    "Name",
+    "Team",
+    "Sab names ek cell mein"
+   ],
+   "rows": [
+    [
+     "Amit",
+     "Sales",
+     "Amit, Neha, Ravi, Pooja"
+    ],
+    [
+     "Neha",
+     "HR",
+     ""
+    ],
+    [
+     "Ravi",
+     "Sales",
+     ""
+    ],
+    [
+     "Pooja",
+     "HR",
+     ""
+    ]
+   ],
+   "cell": [
+    1,
+    2
+   ],
+   "text": "=TEXTJOIN(\", \",TRUE,IF(B2:B5=\"Sales\",A2:A5,\"\"))",
+   "result": "Amit, Ravi",
+   "note": "IF se sirf Sales wale naam",
+   "say": [
+    "Step two। सिर्फ Sales team चाहिए? तो अंदर IF लगा दो,",
+    "equal to TEXTJOIN, comma space, TRUE, फिर IF, B2 से B5 equal to Sales, तो A2 से A5।",
+    "आ गए Amit और Ravi! IF सिर्फ Sales वाले names देता है।"
+   ],
+   "refs": true
+  },
+  {
+   "type": "list",
+   "big": [
+    "Ek formula,",
+    "poori list!"
+   ],
+   "sub": "Kahan use karein:",
+   "items": [
+    "Mail ke liye names",
+    "Team-wise list",
+    "Pending orders IDs",
+    "Skills ek cell mein"
+   ],
+   "say": [
+    "एक formula,",
+    "और पूरी list तैयार!",
+    "कहाँ use करें?",
+    "Mail के लिए names की list,",
+    "Team-wise members,",
+    "Pending orders की IDs,",
+    "और skills एक cell में।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Names ko comma laga ke ek-ek karke mat jodo! 🙅\n\nTEXTJOIN formula:\n=TEXTJOIN(delimiter, ignore_empty, range)\n\nExample:\n✅ =TEXTJOIN(\", \",TRUE,A2:A5) → Amit, Neha, Ravi, Pooja\n✅ =TEXTJOIN(\", \",TRUE,IF(B2:B5=\"Sales\",A2:A5,\"\")) → Amit, Ravi\n\nTRUE = khali cells skip ho jaate hain, isliye IF ke \"\" wale naam list mein nahi aate.\n\nTEXTJOIN se ye bhi:\n👉 Mail ke \"To\" ke liye names / email IDs ek cell mein\n👉 Team-wise ya Region-wise member list\n👉 Pending orders ki IDs ek line mein\n👉 Employee ki saari skills ek cell mein\n\nNote: TEXTJOIN Excel 2019 / 2021 / 365 mein hai. Step 2 (IF wala) Excel 365 / 2021 mein seedha chalta hai; Excel 2019 mein Ctrl+Shift+Enter dabao.\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #textjoin #excelformulas #msexcel #exceltricks #mis #misexecutive #misreport #dataanalyst #learnexcel #exceltutorial #hinglish #officetips #excel365",
+ "id": "2026-12-13",
+ "tip_no": 14
+}
