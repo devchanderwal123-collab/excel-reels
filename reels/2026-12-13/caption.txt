@@ -1,0 +1,23 @@
+Names ko comma laga ke ek-ek karke mat jodo! 🙅
+
+TEXTJOIN formula:
+=TEXTJOIN(delimiter, ignore_empty, range)
+
+Example:
+✅ =TEXTJOIN(", ",TRUE,A2:A5) → Amit, Neha, Ravi, Pooja
+✅ =TEXTJOIN(", ",TRUE,IF(B2:B5="Sales",A2:A5,"")) → Amit, Ravi
+
+TRUE = khali cells skip ho jaate hain, isliye IF ke "" wale naam list mein nahi aate.
+
+TEXTJOIN se ye bhi:
+👉 Mail ke "To" ke liye names / email IDs ek cell mein
+👉 Team-wise ya Region-wise member list
+👉 Pending orders ki IDs ek line mein
+👉 Employee ki saari skills ek cell mein
+
+Note: TEXTJOIN Excel 2019 / 2021 / 365 mein hai. Step 2 (IF wala) Excel 365 / 2021 mein seedha chalta hai; Excel 2019 mein Ctrl+Shift+Enter dabao.
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #textjoin #excelformulas #msexcel #exceltricks #mis #misexecutive #misreport #dataanalyst #learnexcel #exceltutorial #hinglish #officetips #excel365
