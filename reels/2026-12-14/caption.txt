@@ -1,0 +1,23 @@
+Tenure nikalne ke liye calendar mat gino! 🙅
+
+DATEDIF formula:
+=DATEDIF(start_date, end_date, "unit")
+"Y" = poore saal, "M" = poore months, "D" = din, "YM" = saal ke baad bache months
+
+Example (aaj = 14-Dec-2026):
+✅ =DATEDIF(B2,TODAY(),"Y") → 5 (Amit, join 15-Mar-2021)
+✅ =DATEDIF(B4,TODAY(),"Y")&"Y "&DATEDIF(B4,TODAY(),"YM")&"M" → 2Y 11M (Ravi, join 20-Dec-2023)
+
+TODAY() har din update hota hai, to Tenure apne aap badhta rahega.
+Note: DATEDIF ek hidden function hai, type karte waqt suggestion nahi aata, par har Excel version mein chalta hai. Start date hamesha end date se pehle honi chahiye, warna #NUM! aayega.
+
+DATEDIF se ye bhi:
+👉 Employee ki Age (Date of Birth se)
+👉 Gratuity ke liye 5 saal pure hue ya nahi
+👉 Loan / EMI ke kitne months ho gaye
+👉 Probation period complete check
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #datedif #excelformulas #msexcel #exceltricks #mis #misexecutive #hrmis #dataanalyst #learnexcel #exceltutorial #hinglish #officetips #excel365

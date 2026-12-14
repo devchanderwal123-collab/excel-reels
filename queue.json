@@ -139,6 +139,16 @@
    "cover": "reels/2026-12-13/cover.jpg",
    "page": "reels/2026-12-13/",
    "caption_file": "reels/2026-12-13/caption.txt"
+  },
+  {
+   "id": "2026-12-14",
+   "tip_no": 15,
+   "tag": "DATEDIF",
+   "topic": "DATEDIF se Joining Date se employee ka Tenure (Years + Months) nikalna",
+   "video": "reels/2026-12-14/reel.mp4",
+   "cover": "reels/2026-12-14/cover.jpg",
+   "page": "reels/2026-12-14/",
+   "caption_file": "reels/2026-12-14/caption.txt"
   }
  ]
 }
