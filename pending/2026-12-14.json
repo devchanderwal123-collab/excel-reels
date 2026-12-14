@@ -1,0 +1,191 @@
+{
+ "tag": "DATEDIF",
+ "topic": "DATEDIF se Joining Date se employee ka Tenure (Years + Months) nikalna",
+ "cover": [
+  "Tenure calculator pe",
+  "din gin rahe ho?",
+  "DATEDIF se 1 formula mein"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Kisne kitne saal",
+    "company mein kaam kiya?",
+    "Calendar mat gino!"
+   ],
+   "box": [
+    "Use karo DATEDIF",
+    "Years + Months turant"
+   ],
+   "say": [
+    "किसने कितने साल company में काम किया? Calendar मत गिनो!",
+    "Use करो DATEDIF, years और months तुरंत आ जाएँगे।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Employees ki Join Date",
+   "headers": [
+    "Name",
+    "Join Date",
+    "Tenure"
+   ],
+   "rows": [
+    [
+     "Amit",
+     "15-Mar-2021",
+     ""
+    ],
+    [
+     "Neha",
+     "01-Jul-2019",
+     ""
+    ],
+    [
+     "Ravi",
+     "20-Dec-2023",
+     ""
+    ],
+    [
+     "Pooja",
+     "10-Aug-2024",
+     ""
+    ]
+   ],
+   "note": [
+    "Aaj tak ka Tenure chahiye",
+    "Aaj = 14-Dec-2026"
+   ],
+   "say": [
+    "ये है data। Employees की joining date है।",
+    "आज तक का tenure चाहिए। आज है चौदह December, 2026।"
+   ],
+   "refs": true
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "C2 mein ye likho",
+   "headers": [
+    "Name",
+    "Join Date",
+    "Tenure"
+   ],
+   "rows": [
+    [
+     "Amit",
+     "15-Mar-2021",
+     ""
+    ],
+    [
+     "Neha",
+     "01-Jul-2019",
+     ""
+    ],
+    [
+     "Ravi",
+     "20-Dec-2023",
+     ""
+    ],
+    [
+     "Pooja",
+     "10-Aug-2024",
+     ""
+    ]
+   ],
+   "cell": [
+    0,
+    2
+   ],
+   "text": "=DATEDIF(B2,TODAY(),\"Y\")",
+   "result": "5",
+   "note": "\"Y\" = poore saal",
+   "say": [
+    "Step one। C2 में ये formula लिखो,",
+    "equal to DATEDIF, B2, TODAY, और quotes में Y।",
+    "Amit के पूरे पाँच साल! Y मतलब पूरे years।"
+   ],
+   "refs": true
+  },
+  {
+   "type": "type",
+   "step": "Step 2",
+   "title": "Months bhi chahiye?",
+   "headers": [
+    "Name",
+    "Join Date",
+    "Tenure"
+   ],
+   "rows": [
+    [
+     "Amit",
+     "15-Mar-2021",
+     "5Y 8M"
+    ],
+    [
+     "Neha",
+     "01-Jul-2019",
+     "7Y 5M"
+    ],
+    [
+     "Ravi",
+     "20-Dec-2023",
+     ""
+    ],
+    [
+     "Pooja",
+     "10-Aug-2024",
+     ""
+    ]
+   ],
+   "cell": [
+    2,
+    2
+   ],
+   "text": "=DATEDIF(B4,TODAY(),\"Y\")&\"Y \"&DATEDIF(B4,TODAY(),\"YM\")&\"M\"",
+   "result": "2Y 11M",
+   "note": "\"YM\" = bache hue months",
+   "say": [
+    "Step two। Months भी चाहिए? तो दो DATEDIF को जोड़ दो,",
+    "पहला Y वाला, फिर ampersand, और दूसरा YM वाला।",
+    "Ravi के सिर्फ दो नहीं, दो साल ग्यारह महीने! YM मतलब बचे हुए months।"
+   ],
+   "refs": true
+  },
+  {
+   "type": "list",
+   "big": [
+    "Ek formula,",
+    "poora Tenure!"
+   ],
+   "sub": "DATEDIF se ye bhi:",
+   "items": [
+    "Employee ki Age",
+    "Gratuity ke 5 saal",
+    "Loan / EMI months",
+    "Probation check"
+   ],
+   "say": [
+    "एक formula,",
+    "और पूरा tenure तैयार!",
+    "DATEDIF से ये भी कर सकते हो,",
+    "Employee की age,",
+    "Gratuity के पाँच साल check,",
+    "Loan या EMI के months,",
+    "और probation पूरा हुआ या नहीं।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Tenure nikalne ke liye calendar mat gino! 🙅\n\nDATEDIF formula:\n=DATEDIF(start_date, end_date, \"unit\")\n\"Y\" = poore saal, \"M\" = poore months, \"D\" = din, \"YM\" = saal ke baad bache months\n\nExample (aaj = 14-Dec-2026):\n✅ =DATEDIF(B2,TODAY(),\"Y\") → 5 (Amit, join 15-Mar-2021)\n✅ =DATEDIF(B4,TODAY(),\"Y\")&\"Y \"&DATEDIF(B4,TODAY(),\"YM\")&\"M\" → 2Y 11M (Ravi, join 20-Dec-2023)\n\nTODAY() har din update hota hai, to Tenure apne aap badhta rahega.\nNote: DATEDIF ek hidden function hai, type karte waqt suggestion nahi aata, par har Excel version mein chalta hai. Start date hamesha end date se pehle honi chahiye, warna #NUM! aayega.\n\nDATEDIF se ye bhi:\n👉 Employee ki Age (Date of Birth se)\n👉 Gratuity ke liye 5 saal pure hue ya nahi\n👉 Loan / EMI ke kitne months ho gaye\n👉 Probation period complete check\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #datedif #excelformulas #msexcel #exceltricks #mis #misexecutive #hrmis #dataanalyst #learnexcel #exceltutorial #hinglish #officetips #excel365",
+ "id": "2026-12-14",
+ "tip_no": 15
+}
