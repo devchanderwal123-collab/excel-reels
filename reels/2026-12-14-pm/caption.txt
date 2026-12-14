@@ -1,0 +1,20 @@
+Aaj ki date aur time haath se type karna band karo! ⚡
+
+Date & Time shortcuts:
+1️⃣ Cell select karo → Ctrl + ; → aaj ki date (14-12-2026) ✅
+2️⃣ Agli cell select karo → Ctrl + Shift + ; → current time (4:45 PM) ✅
+
+Ye value fix (static) rehti hai, TODAY() / NOW() ki tarah kal badalti nahi. Isliye log aur records ke liye perfect!
+
+Kahan kaam aata hai:
+👉 Visitor / entry register
+👉 Payment received date
+👉 Task complete hone ka time
+👉 Daily MIS update ka timestamp
+
+Tip: Date ka format aapke system ki date setting se aata hai.
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #excelshortcuts #ctrlsemicolon #datetime #msexcel #exceltricks #mis #misexecutive #dataentry #learnexcel #exceltutorial #hinglish #officetips #productivity
