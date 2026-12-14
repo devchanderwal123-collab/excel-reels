@@ -1,0 +1,195 @@
+{
+ "tag": "Ctrl+; Date & Time",
+ "topic": "Ctrl + ; se aaj ki Date aur Ctrl + Shift + ; se current Time daalo (static entry shortcut)",
+ "cover": [
+  "Date type karte ho?",
+  "1 second mein daalo!",
+  "Ctrl + ; trick"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Aaj ki date aur time",
+    "haath se type karte ho?",
+    "Galti ka chance!"
+   ],
+   "box": [
+    "Bas dabao:",
+    "Ctrl + ;"
+   ],
+   "say": [
+    "आज की date और time हाथ से type करते हो? Galti का chance है!",
+    "बस दबाओ, Ctrl plus semicolon."
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai Visitor Log:",
+   "subtitle": "Nayi entry ki Date, Time",
+   "headers": [
+    "Visitor",
+    "Date",
+    "Time"
+   ],
+   "rows": [
+    [
+     "Ramesh",
+     "12-12-2026",
+     "10:15 AM"
+    ],
+    [
+     "Priya",
+     "13-12-2026",
+     "2:30 PM"
+    ],
+    [
+     "Aman",
+     "",
+     ""
+    ]
+   ],
+   "note": [
+    "Aman ki entry abhi aayi",
+    "Date aur Time bharna hai"
+   ],
+   "say": [
+    "ये है Visitor Log. नई entry की date और time डालना है।",
+    "Aman की entry अभी आई है, उसकी date और time भरना है।"
+   ],
+   "refs": true
+  },
+  {
+   "type": "keys",
+   "step": "Step 1",
+   "title": "B4 select, dabao",
+   "headers": [
+    "Visitor",
+    "Date",
+    "Time"
+   ],
+   "rows": [
+    [
+     "Ramesh",
+     "12-12-2026",
+     "10:15 AM"
+    ],
+    [
+     "Priya",
+     "13-12-2026",
+     "2:30 PM"
+    ],
+    [
+     "Aman",
+     "",
+     ""
+    ]
+   ],
+   "sel": [
+    2,
+    1
+   ],
+   "keys": [
+    "Ctrl",
+    ";"
+   ],
+   "fill": [
+    [
+     2,
+     1,
+     "14-12-2026"
+    ]
+   ],
+   "done": "Aaj ki date aa gayi!",
+   "say": [
+    "Step one. B4 select करो और दबाओ,",
+    "Ctrl plus semicolon.",
+    "आज की date आ गई!"
+   ],
+   "refs": true
+  },
+  {
+   "type": "keys",
+   "step": "Step 2",
+   "title": "C4 select, dabao",
+   "headers": [
+    "Visitor",
+    "Date",
+    "Time"
+   ],
+   "rows": [
+    [
+     "Ramesh",
+     "12-12-2026",
+     "10:15 AM"
+    ],
+    [
+     "Priya",
+     "13-12-2026",
+     "2:30 PM"
+    ],
+    [
+     "Aman",
+     "14-12-2026",
+     ""
+    ]
+   ],
+   "sel": [
+    2,
+    2
+   ],
+   "keys": [
+    "Ctrl",
+    "Shift",
+    ";"
+   ],
+   "fill": [
+    [
+     2,
+     2,
+     "4:45 PM"
+    ]
+   ],
+   "done": "Current time aa gaya!",
+   "say": [
+    "Step two. C4 select करो और दबाओ,",
+    "Ctrl plus Shift plus semicolon.",
+    "Current time आ गया!"
+   ],
+   "refs": true
+  },
+  {
+   "type": "list",
+   "big": [
+    "Value fix rehti hai",
+    "TODAY() jaisi badalti nahi"
+   ],
+   "sub": "Kahan kaam aata hai:",
+   "items": [
+    "Visitor / entry log",
+    "Payment received date",
+    "Task done time",
+    "Daily MIS update"
+   ],
+   "say": [
+    "ये value fix रहती है,",
+    "TODAY formula की तरह कल बदलती नहीं।",
+    "कहाँ काम आता है?",
+    "Visitor या entry log में,",
+    "Payment received date में,",
+    "Task done time लिखने में,",
+    "और daily MIS update में."
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Aaj ki date aur time haath se type karna band karo! ⚡\n\nDate & Time shortcuts:\n1️⃣ Cell select karo → Ctrl + ; → aaj ki date (14-12-2026) ✅\n2️⃣ Agli cell select karo → Ctrl + Shift + ; → current time (4:45 PM) ✅\n\nYe value fix (static) rehti hai, TODAY() / NOW() ki tarah kal badalti nahi. Isliye log aur records ke liye perfect!\n\nKahan kaam aata hai:\n👉 Visitor / entry register\n👉 Payment received date\n👉 Task complete hone ka time\n👉 Daily MIS update ka timestamp\n\nTip: Date ka format aapke system ki date setting se aata hai.\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #excelshortcuts #ctrlsemicolon #datetime #msexcel #exceltricks #mis #misexecutive #dataentry #learnexcel #exceltutorial #hinglish #officetips #productivity",
+ "id": "2026-12-14-pm",
+ "tip_no": 16
+}
