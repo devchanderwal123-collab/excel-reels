@@ -1,0 +1,23 @@
+MIS report mein 245000, 182500... itne lambe numbers? Boss padhega kaise! 😅
+
+MIS trick: numbers ko K (thousands) mein dikhao, bina formula ke
+1️⃣ B2:B6 select karo
+2️⃣ Ctrl + 1 dabao → Number tab → Custom
+3️⃣ Type box mein likho: 0.0,"K"
+4️⃣ Enter / OK ✅
+Result: 245000 → 245.0K, 182500 → 182.5K, Total 833900 → 833.9K
+
+Comma ka matlab: number 1000 se divide hokar dikhta hai. Sirf look badalta hai, cell ki asli value same rehti hai, isliye SUM aur formulas sahi chalte hain.
+Million ke liye: 0.0,,"M"
+Wapas General format: Ctrl + Shift + ~
+
+Kahan kaam aata hai:
+👉 Monthly MIS aur sales reports
+👉 Dashboard aur chart ke labels
+👉 Management presentation
+👉 Budget vs Actual summary
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #excelshortcuts #customformat #numberformat #misreport #msexcel #exceltricks #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #hinglish #officetips

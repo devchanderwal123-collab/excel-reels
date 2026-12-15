@@ -169,6 +169,16 @@
    "cover": "reels/2026-12-15/cover.jpg",
    "page": "reels/2026-12-15/",
    "caption_file": "reels/2026-12-15/caption.txt"
+  },
+  {
+   "id": "2026-12-15-pm",
+   "tip_no": 18,
+   "tag": "Numbers in K",
+   "topic": "Ctrl + 1 custom format 0.0,\"K\" se bade numbers ko K (thousands) mein dikhana, value same (MIS report trick)",
+   "video": "reels/2026-12-15-pm/reel.mp4",
+   "cover": "reels/2026-12-15-pm/cover.jpg",
+   "page": "reels/2026-12-15-pm/",
+   "caption_file": "reels/2026-12-15-pm/caption.txt"
   }
  ]
 }
