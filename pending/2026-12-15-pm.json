@@ -1,0 +1,243 @@
+{
+ "tag": "Numbers in K",
+ "topic": "Ctrl + 1 custom format 0.0,\"K\" se bade numbers ko K (thousands) mein dikhana, value same (MIS report trick)",
+ "cover": [
+  "245000 nahi,",
+  "245.0K dikhao!",
+  "Bina formula ke"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "MIS report mein",
+    "itne lambe numbers?",
+    "Boss padhega kaise!"
+   ],
+   "box": [
+    "245000 ko 245.0K dikhao",
+    "bina formula ke"
+   ],
+   "say": [
+    "MIS report में इतने लंबे numbers? Boss पढ़ेगा कैसे!",
+    "दो लाख पैंतालीस हज़ार को 245 K दिखाओ, वो भी बिना formula के।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Region wise Sales",
+   "headers": [
+    "Region",
+    "Sales"
+   ],
+   "rows": [
+    [
+     "North",
+     "245000"
+    ],
+    [
+     "South",
+     "182500"
+    ],
+    [
+     "East",
+     "96400"
+    ],
+    [
+     "West",
+     "310000"
+    ],
+    [
+     "Total",
+     "833900"
+    ]
+   ],
+   "note": [
+    "Zero ginte raho...",
+    "Ise K mein dikhana hai"
+   ],
+   "refs": true,
+   "say": [
+    "ये है data, region wise sales.",
+    "Zero गिनते रहो! इसे K, यानी thousands में दिखाना है।"
+   ]
+  },
+  {
+   "type": "keys",
+   "step": "Step 1",
+   "title": "B2:B6 select, dabao",
+   "headers": [
+    "Region",
+    "Sales"
+   ],
+   "rows": [
+    [
+     "North",
+     "245000"
+    ],
+    [
+     "South",
+     "182500"
+    ],
+    [
+     "East",
+     "96400"
+    ],
+    [
+     "West",
+     "310000"
+    ],
+    [
+     "Total",
+     "833900"
+    ]
+   ],
+   "sel": [
+    0,
+    1
+   ],
+   "keys": [
+    "Ctrl",
+    "1"
+   ],
+   "fill": [],
+   "done": "Number tab > Custom",
+   "refs": true,
+   "say": [
+    "Step one. B2 से B6 तक select करो और दबाओ,",
+    "Ctrl plus one.",
+    "Format Cells खुलेगा, उसमें Custom चुनो।"
+   ]
+  },
+  {
+   "type": "type",
+   "step": "Step 2",
+   "title": "Type box mein likho",
+   "headers": [
+    "Type:"
+   ],
+   "rows": [
+    [
+     ""
+    ]
+   ],
+   "cell": [
+    0,
+    0
+   ],
+   "text": "0.0,\"K\"",
+   "note": "Comma = 1000 se divide",
+   "say": [
+    "Step two. Type वाले box में लिखो,",
+    "zero point zero, comma, और quotes में K.",
+    "ये comma number को हज़ार से divide करके दिखाता है।"
+   ]
+  },
+  {
+   "type": "keys",
+   "step": "Step 3",
+   "title": "Ab OK karo",
+   "headers": [
+    "Region",
+    "Sales"
+   ],
+   "rows": [
+    [
+     "North",
+     "245000"
+    ],
+    [
+     "South",
+     "182500"
+    ],
+    [
+     "East",
+     "96400"
+    ],
+    [
+     "West",
+     "310000"
+    ],
+    [
+     "Total",
+     "833900"
+    ]
+   ],
+   "sel": [
+    0,
+    1
+   ],
+   "keys": [
+    "Enter"
+   ],
+   "fill": [
+    [
+     0,
+     1,
+     "245.0K"
+    ],
+    [
+     1,
+     1,
+     "182.5K"
+    ],
+    [
+     2,
+     1,
+     "96.4K"
+    ],
+    [
+     3,
+     1,
+     "310.0K"
+    ],
+    [
+     4,
+     1,
+     "833.9K"
+    ]
+   ],
+   "done": "Report ekdum clean!",
+   "refs": true,
+   "say": [
+    "Step three. अब बस दबाओ,",
+    "Enter.",
+    "सारे numbers K में आ गए, report एकदम clean!"
+   ]
+  },
+  {
+   "type": "list",
+   "big": [
+    "Sirf look badla,",
+    "value wahi hai!"
+   ],
+   "sub": "Yaad rakho:",
+   "items": [
+    "SUM bhi sahi aayega",
+    "Million: 0.0,,\"M\"",
+    "Header mein unit likho",
+    "Wapas: Ctrl + Shift + ~"
+   ],
+   "say": [
+    "सिर्फ़ look बदला है,",
+    "असली value वही है!",
+    "याद रखो,",
+    "SUM भी सही आएगा,",
+    "Million के लिए दो comma और M,",
+    "header में unit ज़रूर लिखो,",
+    "और वापस normal करना हो, तो Ctrl Shift और tilde."
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "MIS report mein 245000, 182500... itne lambe numbers? Boss padhega kaise! 😅\n\nMIS trick: numbers ko K (thousands) mein dikhao, bina formula ke\n1️⃣ B2:B6 select karo\n2️⃣ Ctrl + 1 dabao → Number tab → Custom\n3️⃣ Type box mein likho: 0.0,\"K\"\n4️⃣ Enter / OK ✅\nResult: 245000 → 245.0K, 182500 → 182.5K, Total 833900 → 833.9K\n\nComma ka matlab: number 1000 se divide hokar dikhta hai. Sirf look badalta hai, cell ki asli value same rehti hai, isliye SUM aur formulas sahi chalte hain.\nMillion ke liye: 0.0,,\"M\"\nWapas General format: Ctrl + Shift + ~\n\nKahan kaam aata hai:\n👉 Monthly MIS aur sales reports\n👉 Dashboard aur chart ke labels\n👉 Management presentation\n👉 Budget vs Actual summary\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #excelshortcuts #customformat #numberformat #misreport #msexcel #exceltricks #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #hinglish #officetips",
+ "id": "2026-12-15-pm",
+ "tip_no": 18
+}
