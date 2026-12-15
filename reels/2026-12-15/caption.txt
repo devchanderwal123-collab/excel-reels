@@ -1,0 +1,23 @@
+Month 30 ka hai ya 31 ka? Calendar mat kholo! 📅
+
+EOMONTH formula:
+=EOMONTH(start_date, months)
+0 = isi month ka end, 1 = agle month ka end, -1 = pichle month ka end
+
+Example (Bill Date = 12-Jan-26):
+✅ =EOMONTH(A2,0) → 31-Jan-26 (month end)
+✅ =EOMONTH(A2,1) → 28-Feb-26 (due date = agle month ka end)
+
+Leap year ho to 29 Feb bhi apne aap aa jayega.
+Note: Result 46053 jaisa number dikhe to ghabrao mat, wo date hi hai. Ctrl + Shift + # dabao, Date format lag jayega.
+
+EOMONTH se ye bhi:
+👉 Vendor / customer payment ki Due Date
+👉 Salary aur month closing ki date
+👉 Month ke total din: =DAY(EOMONTH(A2,0)) → 31
+👉 Month ki pehli date: =EOMONTH(A2,-1)+1 → 01-Jan-26
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #eomonth #excelformulas #msexcel #exceltricks #mis #misexecutive #accounts #dataanalyst #learnexcel #exceltutorial #hinglish #officetips #excel365
