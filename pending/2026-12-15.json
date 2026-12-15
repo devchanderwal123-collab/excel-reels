@@ -1,0 +1,191 @@
+{
+ "tag": "EOMONTH",
+ "topic": "EOMONTH se month ki last date aur payment Due Date nikalna",
+ "cover": [
+  "Month 30 ka ya 31 ka?",
+  "Calendar mat kholo!",
+  "EOMONTH se 1 formula"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Month 30 ka hai",
+    "ya 31 ka?",
+    "Calendar mat kholo!"
+   ],
+   "box": [
+    "Use karo EOMONTH",
+    "Last date turant"
+   ],
+   "say": [
+    "Month तीस का है या इकतीस का? Calendar मत खोलो!",
+    "Use करो EOMONTH, month की last date तुरंत मिल जाएगी।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Bills ki dates",
+   "headers": [
+    "Bill Date",
+    "Month End",
+    "Due Date"
+   ],
+   "rows": [
+    [
+     "12-Jan-26",
+     "",
+     ""
+    ],
+    [
+     "08-Feb-26",
+     "",
+     ""
+    ],
+    [
+     "05-Apr-26",
+     "",
+     ""
+    ],
+    [
+     "20-Nov-26",
+     "",
+     ""
+    ]
+   ],
+   "note": [
+    "Month End aur Due Date chahiye",
+    "Due = agle month ka end"
+   ],
+   "refs": true,
+   "say": [
+    "ये है data। हर bill की date है।",
+    "हमें month end और due date चाहिए। Payment due है अगले month के end में।"
+   ]
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "B2 mein ye likho",
+   "headers": [
+    "Bill Date",
+    "Month End",
+    "Due Date"
+   ],
+   "rows": [
+    [
+     "12-Jan-26",
+     "",
+     ""
+    ],
+    [
+     "08-Feb-26",
+     "",
+     ""
+    ],
+    [
+     "05-Apr-26",
+     "",
+     ""
+    ],
+    [
+     "20-Nov-26",
+     "",
+     ""
+    ]
+   ],
+   "cell": [
+    0,
+    1
+   ],
+   "text": "=EOMONTH(A2,0)",
+   "result": "31-Jan-26",
+   "note": "Number dikhe? Ctrl+Shift+#",
+   "refs": true,
+   "say": [
+    "Step one। B2 में ये formula लिखो,",
+    "equal to EOMONTH, A2, zero।",
+    "Zero मतलब यही month, तो इकतीस January! अगर number दिखे, तो Control Shift hash दबाओ, date बन जाएगी।"
+   ]
+  },
+  {
+   "type": "type",
+   "step": "Step 2",
+   "title": "Ab Due Date nikalo",
+   "headers": [
+    "Bill Date",
+    "Month End",
+    "Due Date"
+   ],
+   "rows": [
+    [
+     "12-Jan-26",
+     "31-Jan-26",
+     ""
+    ],
+    [
+     "08-Feb-26",
+     "28-Feb-26",
+     ""
+    ],
+    [
+     "05-Apr-26",
+     "30-Apr-26",
+     ""
+    ],
+    [
+     "20-Nov-26",
+     "30-Nov-26",
+     ""
+    ]
+   ],
+   "cell": [
+    0,
+    2
+   ],
+   "text": "=EOMONTH(A2,1)",
+   "result": "28-Feb-26",
+   "note": "1 = agle month ka end",
+   "refs": true,
+   "say": [
+    "Step two। अब C2 में due date निकालो,",
+    "equal to EOMONTH, A2, one।",
+    "One मतलब अगला month। देखो, February के अट्ठाईस दिन भी खुद समझ गया!"
+   ]
+  },
+  {
+   "type": "list",
+   "big": [
+    "0, 1 ya -1",
+    "bas number badlo!"
+   ],
+   "sub": "EOMONTH se ye bhi:",
+   "items": [
+    "Payment Due Date",
+    "Salary / closing date",
+    "Month ke total din",
+    "Month ki pehli date"
+   ],
+   "say": [
+    "Zero, one या minus one,",
+    "बस number बदलो!",
+    "EOMONTH से ये भी कर सकते हो,",
+    "Payment की due date,",
+    "Salary या closing date,",
+    "Month के total दिन,",
+    "और month की पहली date।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Month 30 ka hai ya 31 ka? Calendar mat kholo! 📅\n\nEOMONTH formula:\n=EOMONTH(start_date, months)\n0 = isi month ka end, 1 = agle month ka end, -1 = pichle month ka end\n\nExample (Bill Date = 12-Jan-26):\n✅ =EOMONTH(A2,0) → 31-Jan-26 (month end)\n✅ =EOMONTH(A2,1) → 28-Feb-26 (due date = agle month ka end)\n\nLeap year ho to 29 Feb bhi apne aap aa jayega.\nNote: Result 46053 jaisa number dikhe to ghabrao mat, wo date hi hai. Ctrl + Shift + # dabao, Date format lag jayega.\n\nEOMONTH se ye bhi:\n👉 Vendor / customer payment ki Due Date\n👉 Salary aur month closing ki date\n👉 Month ke total din: =DAY(EOMONTH(A2,0)) → 31\n👉 Month ki pehli date: =EOMONTH(A2,-1)+1 → 01-Jan-26\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #eomonth #excelformulas #msexcel #exceltricks #mis #misexecutive #accounts #dataanalyst #learnexcel #exceltutorial #hinglish #officetips #excel365",
+ "id": "2026-12-15",
+ "tip_no": 17
+}
