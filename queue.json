@@ -179,6 +179,16 @@
    "cover": "reels/2026-12-15-pm/cover.jpg",
    "page": "reels/2026-12-15-pm/",
    "caption_file": "reels/2026-12-15-pm/caption.txt"
+  },
+  {
+   "id": "2026-12-16",
+   "tip_no": 19,
+   "tag": "SUMPRODUCT",
+   "topic": "SUMPRODUCT se Qty x Rate ka total bill, bina Amount column banaye",
+   "video": "reels/2026-12-16/reel.mp4",
+   "cover": "reels/2026-12-16/cover.jpg",
+   "page": "reels/2026-12-16/",
+   "caption_file": "reels/2026-12-16/caption.txt"
   }
  ]
 }

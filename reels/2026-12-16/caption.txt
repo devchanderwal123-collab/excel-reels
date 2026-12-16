@@ -1,0 +1,24 @@
+Qty x Rate ka total nikalne ke liye alag Amount column mat banao! 🙅
+
+SUMPRODUCT formula:
+=SUMPRODUCT(range1, range2)
+Har row mein multiply karta hai, phir sabka total deta hai.
+
+Example:
+✅ =SUMPRODUCT(B2:B4,C2:C4) → 1000 (total bill)
+✅ =SUMPRODUCT((A2:A4="Pen")*B2:B4*C2:C4) → 700 (sirf Pen)
+
+Dhyan rakho: saari ranges same size ki honi chahiye, warna #VALUE! error aayega.
+
+SUMPRODUCT se ye bhi:
+👉 Invoice ya purchase ka total bill
+👉 Stock ki total value (Qty x Rate)
+👉 Item-wise ya Region-wise sales
+👉 Weighted average rate: =SUMPRODUCT(B2:B4,C2:C4)/SUM(B2:B4)
+
+Ye Excel ke sabhi versions mein chalta hai.
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #sumproduct #excelformulas #msexcel #exceltricks #mis #misexecutive #misreport #accounts #dataanalyst #learnexcel #exceltutorial #hinglish #officetips
