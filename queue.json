@@ -189,6 +189,16 @@
    "cover": "reels/2026-12-16/cover.jpg",
    "page": "reels/2026-12-16/",
    "caption_file": "reels/2026-12-16/caption.txt"
+  },
+  {
+   "id": "2026-12-16-pm",
+   "tip_no": 20,
+   "tag": "Remove Duplicates",
+   "topic": "Alt > A > M (Remove Duplicates) se repeat entries hatana, total sahi karna (data cleaning)",
+   "video": "reels/2026-12-16-pm/reel.mp4",
+   "cover": "reels/2026-12-16-pm/cover.jpg",
+   "page": "reels/2026-12-16-pm/",
+   "caption_file": "reels/2026-12-16-pm/caption.txt"
   }
  ]
 }

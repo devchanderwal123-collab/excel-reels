@@ -1,0 +1,24 @@
+Data mein same entry do baar? Total galat aa raha hai! 😩
+
+Data cleaning trick: Remove Duplicates (Alt > A > M)
+1️⃣ Data ke kisi bhi cell par click karo
+2️⃣ Alt, phir A, phir M dabao (ek-ek karke, saath mein nahi)
+3️⃣ "My data has headers" aur saare columns tick rakho → OK ✅
+Result: 5 rows mein se 2 duplicate hate, 3 unique bache. Total 2050 se sahi 1250 ho gaya!
+
+Dhyan rakho:
+⚠️ Pehle data ki copy bana lo, kyunki rows sach mein delete hoti hain
+⚠️ Saare columns tick = poori row same ho tabhi hategi
+⚠️ Sirf Order ID tick = same ID ki pehli row bachegi, baaki hat jayengi
+
+Kahan kaam aata hai:
+👉 Do files jodne ke baad repeat entries hatane mein
+👉 Customer ya vendor ki unique list banane mein
+👉 Pivot aur MIS report banane se pehle safai mein
+
+Shortcut Windows Excel ka hai. Mac par: Data tab → Remove Duplicates.
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #excelshortcuts #removeduplicates #datacleaning #msexcel #exceltricks #mis #misexecutive #misreport #dataanalyst #learnexcel #exceltutorial #hinglish #officetips
