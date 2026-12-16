@@ -1,0 +1,252 @@
+{
+ "tag": "Remove Duplicates",
+ "topic": "Alt > A > M (Remove Duplicates) se repeat entries hatana, total sahi karna (data cleaning)",
+ "cover": [
+  "Entry do baar?",
+  "Total galat aayega!",
+  "Alt > A > M trick"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Same entry",
+    "do baar aa gayi?",
+    "Total galat hai!"
+   ],
+   "box": [
+    "Duplicates hatao",
+    "3 keys se"
+   ],
+   "say": [
+    "Data में same entry दो बार आ गई? तो तुम्हारा total गलत है!",
+    "सारे duplicates हटाओ, सिर्फ़ तीन keys से।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Order 101 aur 102 do baar",
+   "headers": [
+    "Order ID",
+    "Name",
+    "Amount"
+   ],
+   "rows": [
+    [
+     "101",
+     "Amit",
+     "500"
+    ],
+    [
+     "102",
+     "Neha",
+     "300"
+    ],
+    [
+     "101",
+     "Amit",
+     "500"
+    ],
+    [
+     "103",
+     "Ravi",
+     "450"
+    ],
+    [
+     "102",
+     "Neha",
+     "300"
+    ]
+   ],
+   "refs": true,
+   "note": [
+    "Total 2050 = galat",
+    "Sahi total 1250 hai"
+   ],
+   "say": [
+    "ये है data. Order 101 और 102 दो-दो बार लिखे हैं।",
+    "इसलिए total 2050 आ रहा है, जबकि सही total 1250 है।"
+   ]
+  },
+  {
+   "type": "keys",
+   "step": "Step 1",
+   "title": "Data mein click, ek-ek dabao",
+   "headers": [
+    "Order ID",
+    "Name",
+    "Amount"
+   ],
+   "rows": [
+    [
+     "101",
+     "Amit",
+     "500"
+    ],
+    [
+     "102",
+     "Neha",
+     "300"
+    ],
+    [
+     "101",
+     "Amit",
+     "500"
+    ],
+    [
+     "103",
+     "Ravi",
+     "450"
+    ],
+    [
+     "102",
+     "Neha",
+     "300"
+    ]
+   ],
+   "refs": true,
+   "sel": [
+    0,
+    0
+   ],
+   "keys": [
+    "Alt  >  A  >  M"
+   ],
+   "fill": [],
+   "done": "Remove Duplicates khula!",
+   "say": [
+    "Step one. Data के किसी भी cell पर click करो और एक-एक करके दबाओ,",
+    "Alt, फिर A, फिर M.",
+    "Remove Duplicates का box खुल गया!"
+   ]
+  },
+  {
+   "type": "keys",
+   "step": "Step 2",
+   "title": "Saare columns tick rakho",
+   "headers": [
+    "Order ID",
+    "Name",
+    "Amount"
+   ],
+   "rows": [
+    [
+     "101",
+     "Amit",
+     "500"
+    ],
+    [
+     "102",
+     "Neha",
+     "300"
+    ],
+    [
+     "101",
+     "Amit",
+     "500"
+    ],
+    [
+     "103",
+     "Ravi",
+     "450"
+    ],
+    [
+     "102",
+     "Neha",
+     "300"
+    ]
+   ],
+   "refs": true,
+   "keys": [
+    "OK"
+   ],
+   "fill": [
+    [
+     2,
+     0,
+     "103"
+    ],
+    [
+     2,
+     1,
+     "Ravi"
+    ],
+    [
+     2,
+     2,
+     "450"
+    ],
+    [
+     3,
+     0,
+     ""
+    ],
+    [
+     3,
+     1,
+     ""
+    ],
+    [
+     3,
+     2,
+     ""
+    ],
+    [
+     4,
+     0,
+     ""
+    ],
+    [
+     4,
+     1,
+     ""
+    ],
+    [
+     4,
+     2,
+     ""
+    ]
+   ],
+   "done": "2 hate, 3 unique bache!",
+   "say": [
+    "Step two. Headers वाला option और सारे columns tick रखो, और दबाओ,",
+    "OK.",
+    "दो duplicate rows हट गईं, तीन unique बचीं!"
+   ]
+  },
+  {
+   "type": "list",
+   "big": [
+    "Alt > A > M =",
+    "Remove Duplicates"
+   ],
+   "sub": "Yaad rakho:",
+   "items": [
+    "Pehle data ki copy banao",
+    "Pehli entry bachti hai",
+    "Galti hui? Ctrl + Z",
+    "Pivot se pehle safai"
+   ],
+   "say": [
+    "Alt, A, M,",
+    "मतलब Remove Duplicates.",
+    "याद रखो,",
+    "पहले data की copy बना लो,",
+    "हर duplicate की पहली entry बचती है,",
+    "गलती हो जाए तो Ctrl plus Z,",
+    "और Pivot बनाने से पहले ये सफ़ाई ज़रूर करो!"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Data mein same entry do baar? Total galat aa raha hai! 😩\n\nData cleaning trick: Remove Duplicates (Alt > A > M)\n1️⃣ Data ke kisi bhi cell par click karo\n2️⃣ Alt, phir A, phir M dabao (ek-ek karke, saath mein nahi)\n3️⃣ \"My data has headers\" aur saare columns tick rakho → OK ✅\nResult: 5 rows mein se 2 duplicate hate, 3 unique bache. Total 2050 se sahi 1250 ho gaya!\n\nDhyan rakho:\n⚠️ Pehle data ki copy bana lo, kyunki rows sach mein delete hoti hain\n⚠️ Saare columns tick = poori row same ho tabhi hategi\n⚠️ Sirf Order ID tick = same ID ki pehli row bachegi, baaki hat jayengi\n\nKahan kaam aata hai:\n👉 Do files jodne ke baad repeat entries hatane mein\n👉 Customer ya vendor ki unique list banane mein\n👉 Pivot aur MIS report banane se pehle safai mein\n\nShortcut Windows Excel ka hai. Mac par: Data tab → Remove Duplicates.\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #excelshortcuts #removeduplicates #datacleaning #msexcel #exceltricks #mis #misexecutive #misreport #dataanalyst #learnexcel #exceltutorial #hinglish #officetips",
+ "id": "2026-12-16-pm",
+ "tip_no": 20
+}
