@@ -1,0 +1,206 @@
+{
+ "tag": "SUMPRODUCT",
+ "topic": "SUMPRODUCT se Qty x Rate ka total bill, bina Amount column banaye",
+ "cover": [
+  "Qty x Rate ka total?",
+  "Extra column mat banao!",
+  "SUMPRODUCT lagao"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Qty x Rate ke liye",
+    "alag column bana rahe ho?",
+    "Zaroorat hi nahi!"
+   ],
+   "box": [
+    "Use karo SUMPRODUCT",
+    "Seedha total bill"
+   ],
+   "say": [
+    "Quantity into rate के लिए अलग column बना रहे हो? ज़रूरत ही नहीं!",
+    "Use करो SUMPRODUCT, सीधा total bill मिल जाएगा।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Office ka saamaan",
+   "headers": [
+    "Item",
+    "Qty",
+    "Rate"
+   ],
+   "rows": [
+    [
+     "Pen",
+     "10",
+     "20"
+    ],
+    [
+     "File",
+     "5",
+     "60"
+    ],
+    [
+     "Pen",
+     "20",
+     "25"
+    ],
+    [
+     "Total Bill",
+     "",
+     ""
+    ],
+    [
+     "Pen ka Total",
+     "",
+     ""
+    ]
+   ],
+   "note": [
+    "Total Bill chahiye",
+    "Bina Amount column ke"
+   ],
+   "refs": true,
+   "say": [
+    "ये है data। Office का सामान, quantity और rate के साथ।",
+    "हमें total bill चाहिए, वो भी बिना amount column के।"
+   ]
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "C5 mein ye likho",
+   "headers": [
+    "Item",
+    "Qty",
+    "Rate"
+   ],
+   "rows": [
+    [
+     "Pen",
+     "10",
+     "20"
+    ],
+    [
+     "File",
+     "5",
+     "60"
+    ],
+    [
+     "Pen",
+     "20",
+     "25"
+    ],
+    [
+     "Total Bill",
+     "",
+     ""
+    ],
+    [
+     "Pen ka Total",
+     "",
+     ""
+    ]
+   ],
+   "cell": [
+    3,
+    2
+   ],
+   "text": "=SUMPRODUCT(B2:B4,C2:C4)",
+   "result": "1000",
+   "note": "200 + 300 + 500 = 1000",
+   "refs": true,
+   "say": [
+    "Step one। C5 में ये formula लिखो,",
+    "equal to SUMPRODUCT, B2 से B4, C2 से C4।",
+    "Enter दबाओ, total एक हज़ार! हर row में quantity into rate किया, और सब जोड़ दिया।"
+   ]
+  },
+  {
+   "type": "type",
+   "step": "Step 2",
+   "title": "Sirf Pen ka total?",
+   "headers": [
+    "Item",
+    "Qty",
+    "Rate"
+   ],
+   "rows": [
+    [
+     "Pen",
+     "10",
+     "20"
+    ],
+    [
+     "File",
+     "5",
+     "60"
+    ],
+    [
+     "Pen",
+     "20",
+     "25"
+    ],
+    [
+     "Total Bill",
+     "",
+     "1000"
+    ],
+    [
+     "Pen ka Total",
+     "",
+     ""
+    ]
+   ],
+   "cell": [
+    4,
+    2
+   ],
+   "text": "=SUMPRODUCT((A2:A4=\"Pen\")*B2:B4*C2:C4)",
+   "result": "700",
+   "note": "200 + 500 = 700",
+   "refs": true,
+   "say": [
+    "Step two। सिर्फ Pen का total चाहिए? तो condition लगा दो,",
+    "equal to SUMPRODUCT, bracket में A2 से A4 equal to Pen, into B2 से B4, into C2 से C4।",
+    "आ गया सात सौ! File वाली row अपने आप हट गई।"
+   ]
+  },
+  {
+   "type": "list",
+   "big": [
+    "Ek formula,",
+    "no extra column!"
+   ],
+   "sub": "Kahan use karein:",
+   "items": [
+    "Total bill / invoice",
+    "Stock ki total value",
+    "Item-wise sales",
+    "Weighted average"
+   ],
+   "say": [
+    "एक formula,",
+    "और कोई extra column नहीं!",
+    "कहाँ use करें?",
+    "Total bill या invoice,",
+    "Stock की total value,",
+    "Item-wise sales,",
+    "और weighted average।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Qty x Rate ka total nikalne ke liye alag Amount column mat banao! 🙅\n\nSUMPRODUCT formula:\n=SUMPRODUCT(range1, range2)\nHar row mein multiply karta hai, phir sabka total deta hai.\n\nExample:\n✅ =SUMPRODUCT(B2:B4,C2:C4) → 1000 (total bill)\n✅ =SUMPRODUCT((A2:A4=\"Pen\")*B2:B4*C2:C4) → 700 (sirf Pen)\n\nDhyan rakho: saari ranges same size ki honi chahiye, warna #VALUE! error aayega.\n\nSUMPRODUCT se ye bhi:\n👉 Invoice ya purchase ka total bill\n👉 Stock ki total value (Qty x Rate)\n👉 Item-wise ya Region-wise sales\n👉 Weighted average rate: =SUMPRODUCT(B2:B4,C2:C4)/SUM(B2:B4)\n\nYe Excel ke sabhi versions mein chalta hai.\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #sumproduct #excelformulas #msexcel #exceltricks #mis #misexecutive #misreport #accounts #dataanalyst #learnexcel #exceltutorial #hinglish #officetips",
+ "id": "2026-12-16",
+ "tip_no": 19
+}
