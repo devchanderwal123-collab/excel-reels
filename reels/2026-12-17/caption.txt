@@ -1,0 +1,29 @@
+Team mein No. 1 kaun hai? Ranking haath se mat likho! 🏆
+
+RANK formula:
+=RANK(number, range)
+Sabse badi value ko Rank 1 milta hai, aur data sort karne ki zaroorat nahi.
+
+Steps:
+✅ C2 mein likho: =RANK(B2,$B$2:$B$6) → 4
+✅ C2 se C6 select karo aur Ctrl + D dabao → sabka rank ready
+
+Dhyan rakho: $ lagana zaroori hai, warna copy karne par range khisak jayegi aur rank galat aayega.
+
+Extra tips:
+💡 Sabse chhoti value ko Rank 1 dena ho: =RANK(B2,$B$2:$B$6,1)
+💡 Do logon ki sales same ho toh dono ko same rank milega, aur agla rank skip hoga.
+💡 RANK.EQ bhi bilkul yahi kaam karta hai (Excel 2010 se).
+
+Kahan use karein:
+👉 Sales team ki ranking
+👉 Branch ya Region performance
+👉 Top 3 products
+👉 Students ke marks
+
+RANK Excel ke sabhi versions mein chalta hai.
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #rank #excelformulas #msexcel #exceltricks #mis #misexecutive #misreport #salesreport #dataanalyst #learnexcel #exceltutorial #hinglish #officetips

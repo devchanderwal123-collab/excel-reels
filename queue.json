@@ -199,6 +199,16 @@
    "cover": "reels/2026-12-16-pm/cover.jpg",
    "page": "reels/2026-12-16-pm/",
    "caption_file": "reels/2026-12-16-pm/caption.txt"
+  },
+  {
+   "id": "2026-12-17",
+   "tip_no": 21,
+   "tag": "RANK",
+   "topic": "RANK se Sales team ki ranking (1st, 2nd, 3rd) nikalna, bina data sort kiye",
+   "video": "reels/2026-12-17/reel.mp4",
+   "cover": "reels/2026-12-17/cover.jpg",
+   "page": "reels/2026-12-17/",
+   "caption_file": "reels/2026-12-17/caption.txt"
   }
  ]
 }
