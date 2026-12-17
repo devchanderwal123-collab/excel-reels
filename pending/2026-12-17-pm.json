@@ -1,0 +1,289 @@
+{
+ "tag": "Ctrl+T Table",
+ "topic": "Ctrl + T se data ko Excel Table banao: formula poore column mein aur nayi row mein khud aaye (shortcut)",
+ "cover": [
+  "Nayi row mein",
+  "formula khud aayega!",
+  "Ctrl + T trick"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Nayi row add ki?",
+    "Formula phir se",
+    "copy karte ho?"
+   ],
+   "box": [
+    "Bas ek baar dabao:",
+    "Ctrl + T"
+   ],
+   "say": [
+    "नई row add की, और formula फिर से copy करते हो?",
+    "बस दबाओ Ctrl plus T."
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai item list:",
+   "subtitle": "Har item ka GST chahiye",
+   "headers": [
+    "Item",
+    "Price",
+    "GST 18%"
+   ],
+   "rows": [
+    [
+     "Pen",
+     "100",
+     ""
+    ],
+    [
+     "Bag",
+     "500",
+     ""
+    ],
+    [
+     "Shoes",
+     "2000",
+     ""
+    ]
+   ],
+   "refs": true,
+   "note": [
+    "GST column khali hai",
+    "Roz naye items aate hain"
+   ],
+   "say": [
+    "इस list में हर item का GST चाहिए।",
+    "Column खाली है और रोज़ नए items आते हैं।"
+   ]
+  },
+  {
+   "type": "keys",
+   "step": "Step 1",
+   "title": "Data mein click, dabao",
+   "headers": [
+    "Item",
+    "Price",
+    "GST 18%"
+   ],
+   "rows": [
+    [
+     "Pen",
+     "100",
+     ""
+    ],
+    [
+     "Bag",
+     "500",
+     ""
+    ],
+    [
+     "Shoes",
+     "2000",
+     ""
+    ]
+   ],
+   "refs": true,
+   "sel": [
+    0,
+    0
+   ],
+   "keys": [
+    "Ctrl",
+    "T"
+   ],
+   "fill": [],
+   "done": "OK karo, Table ban gaya!",
+   "say": [
+    "Data में click करो और दबाओ,",
+    "Ctrl plus T.",
+    "Headers tick रखो, OK करो, Table बन गया!"
+   ]
+  },
+  {
+   "type": "type",
+   "step": "Step 2",
+   "title": "C2 mein formula likho",
+   "headers": [
+    "Item",
+    "Price",
+    "GST 18%"
+   ],
+   "rows": [
+    [
+     "Pen",
+     "100",
+     ""
+    ],
+    [
+     "Bag",
+     "500",
+     ""
+    ],
+    [
+     "Shoes",
+     "2000",
+     ""
+    ]
+   ],
+   "refs": true,
+   "cell": [
+    0,
+    2
+   ],
+   "text": "=B2*18%",
+   "note": "Sirf ek hi baar likhna hai",
+   "say": [
+    "C2 में formula लिखो,",
+    "equal to B2 into 18 percent.",
+    "बस एक ही बार।"
+   ]
+  },
+  {
+   "type": "keys",
+   "step": "Step 3",
+   "title": "Ab dabao Enter",
+   "headers": [
+    "Item",
+    "Price",
+    "GST 18%"
+   ],
+   "rows": [
+    [
+     "Pen",
+     "100",
+     ""
+    ],
+    [
+     "Bag",
+     "500",
+     ""
+    ],
+    [
+     "Shoes",
+     "2000",
+     ""
+    ]
+   ],
+   "refs": true,
+   "sel": [
+    0,
+    2
+   ],
+   "keys": [
+    "Enter"
+   ],
+   "fill": [
+    [
+     0,
+     2,
+     "18"
+    ],
+    [
+     1,
+     2,
+     "90"
+    ],
+    [
+     2,
+     2,
+     "360"
+    ]
+   ],
+   "done": "Poora column bhar gaya!",
+   "say": [
+    "अब दबाओ,",
+    "Enter.",
+    "पूरा column भर गया!"
+   ]
+  },
+  {
+   "type": "keys",
+   "step": "Step 4",
+   "title": "Neeche naya item likho",
+   "headers": [
+    "Item",
+    "Price",
+    "GST 18%"
+   ],
+   "rows": [
+    [
+     "Pen",
+     "100",
+     "18"
+    ],
+    [
+     "Bag",
+     "500",
+     "90"
+    ],
+    [
+     "Shoes",
+     "2000",
+     "360"
+    ],
+    [
+     "Watch",
+     "1500",
+     ""
+    ]
+   ],
+   "refs": true,
+   "sel": [
+    3,
+    1
+   ],
+   "keys": [
+    "Enter"
+   ],
+   "fill": [
+    [
+     3,
+     2,
+     "270"
+    ]
+   ],
+   "done": "GST 270 khud aa gaya!",
+   "say": [
+    "ठीक नीचे नया item लिखो, Watch 1500, और दबाओ,",
+    "Enter.",
+    "GST 270 खुद आ गया!"
+   ]
+  },
+  {
+   "type": "list",
+   "big": [
+    "Ctrl + T =",
+    "Smart Table"
+   ],
+   "sub": "Aur kya milta hai:",
+   "items": [
+    "Filter buttons khud",
+    "Rows mein colour",
+    "Nayi row khud judti hai",
+    "Pivot Refresh = naya data"
+   ],
+   "say": [
+    "Ctrl plus T,",
+    "मतलब smart Table.",
+    "और क्या मिलता है?",
+    "Filter buttons अपने आप,",
+    "rows में colour,",
+    "नई row खुद जुड़ती है,",
+    "और Pivot Refresh करते ही नया data!"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Nayi row add karte hi formula phir se copy karte ho? Ab nahi! 😎\n\nShortcut: Ctrl + T (Excel Table)\n1️⃣ Data ke kisi bhi cell par click karo → Ctrl + T\n2️⃣ \"My table has headers\" tick rakho → OK\n3️⃣ C2 mein likho: =B2*18% → Enter ✅ poora column khud bhar jayega\n4️⃣ Table ke theek neeche naya item likho (Watch, 1500) → GST 270 khud aa jayega!\n\nDhyan rakho:\n⚠️ Table aur nayi row ke beech khali row mat chhodo\n⚠️ Pivot ka source Table rakho, phir naya data aane par bas Refresh karo\n⚠️ Wapas normal range chahiye? Table Design → Convert to Range\n\nKahan kaam aata hai:\n👉 Daily sales aur order entry sheet mein\n👉 GST, commission ya discount column mein\n👉 Stock register mein\n👉 Pivot aur MIS report ke source data mein\n\n(GST 18% sirf example hai, apna rate lagao.)\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #excelshortcuts #exceltable #ctrlt #msexcel #exceltricks #mis #misexecutive #misreport #dataentry #learnexcel #exceltutorial #hinglish #officetips",
+ "id": "2026-12-17-pm",
+ "tip_no": 22
+}
