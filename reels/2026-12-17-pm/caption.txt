@@ -1,0 +1,25 @@
+Nayi row add karte hi formula phir se copy karte ho? Ab nahi! 😎
+
+Shortcut: Ctrl + T (Excel Table)
+1️⃣ Data ke kisi bhi cell par click karo → Ctrl + T
+2️⃣ "My table has headers" tick rakho → OK
+3️⃣ C2 mein likho: =B2*18% → Enter ✅ poora column khud bhar jayega
+4️⃣ Table ke theek neeche naya item likho (Watch, 1500) → GST 270 khud aa jayega!
+
+Dhyan rakho:
+⚠️ Table aur nayi row ke beech khali row mat chhodo
+⚠️ Pivot ka source Table rakho, phir naya data aane par bas Refresh karo
+⚠️ Wapas normal range chahiye? Table Design → Convert to Range
+
+Kahan kaam aata hai:
+👉 Daily sales aur order entry sheet mein
+👉 GST, commission ya discount column mein
+👉 Stock register mein
+👉 Pivot aur MIS report ke source data mein
+
+(GST 18% sirf example hai, apna rate lagao.)
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #excelshortcuts #exceltable #ctrlt #msexcel #exceltricks #mis #misexecutive #misreport #dataentry #learnexcel #exceltutorial #hinglish #officetips
