@@ -1,0 +1,230 @@
+{
+ "tag": "RANK",
+ "topic": "RANK se Sales team ki ranking (1st, 2nd, 3rd) nikalna, bina data sort kiye",
+ "cover": [
+  "Team mein No. 1 kaun?",
+  "Sort mat karo!",
+  "RANK lagao"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Sales team ki ranking",
+    "haath se likh rahe ho?",
+    "Galti pakki hai!"
+   ],
+   "box": [
+    "Use karo RANK",
+    "Bina sort kiye"
+   ],
+   "say": [
+    "Sales team की ranking हाथ से लिख रहे हो? गलती पक्की है!",
+    "Use करो RANK, वो भी बिना data sort किए।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Is month ki sales",
+   "headers": [
+    "Name",
+    "Sales",
+    "Rank"
+   ],
+   "rows": [
+    [
+     "Amit",
+     "45000",
+     ""
+    ],
+    [
+     "Neha",
+     "62000",
+     ""
+    ],
+    [
+     "Ravi",
+     "38000",
+     ""
+    ],
+    [
+     "Pooja",
+     "71000",
+     ""
+    ],
+    [
+     "Karan",
+     "54000",
+     ""
+    ]
+   ],
+   "note": [
+    "Sabka Rank chahiye",
+    "Sabse zyada sales = Rank 1"
+   ],
+   "refs": true,
+   "say": [
+    "ये है data। पाँच लोगों की इस month की sales।",
+    "हमें सबका rank चाहिए। जिसकी sales सबसे ज़्यादा, उसका rank one।"
+   ]
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "C2 mein ye likho",
+   "headers": [
+    "Name",
+    "Sales",
+    "Rank"
+   ],
+   "rows": [
+    [
+     "Amit",
+     "45000",
+     ""
+    ],
+    [
+     "Neha",
+     "62000",
+     ""
+    ],
+    [
+     "Ravi",
+     "38000",
+     ""
+    ],
+    [
+     "Pooja",
+     "71000",
+     ""
+    ],
+    [
+     "Karan",
+     "54000",
+     ""
+    ]
+   ],
+   "cell": [
+    0,
+    2
+   ],
+   "text": "=RANK(B2,$B$2:$B$6)",
+   "result": "4",
+   "note": "$ se range lock rahegi",
+   "refs": true,
+   "say": [
+    "Step one। C2 में ये formula लिखो,",
+    "equal to RANK, B2, फिर B2 से B6, dollar लगाके।",
+    "Enter दबाओ, Amit का rank आया चार! Dollar इसलिए, ताकि copy करने पर range ना खिसके।"
+   ]
+  },
+  {
+   "type": "keys",
+   "step": "Step 2",
+   "title": "C2 se C6 select karo",
+   "headers": [
+    "Name",
+    "Sales",
+    "Rank"
+   ],
+   "rows": [
+    [
+     "Amit",
+     "45000",
+     "4"
+    ],
+    [
+     "Neha",
+     "62000",
+     ""
+    ],
+    [
+     "Ravi",
+     "38000",
+     ""
+    ],
+    [
+     "Pooja",
+     "71000",
+     ""
+    ],
+    [
+     "Karan",
+     "54000",
+     ""
+    ]
+   ],
+   "sel": [
+    0,
+    2
+   ],
+   "keys": [
+    "Ctrl",
+    "D"
+   ],
+   "fill": [
+    [
+     1,
+     2,
+     "2"
+    ],
+    [
+     2,
+     2,
+     "5"
+    ],
+    [
+     3,
+     2,
+     "1"
+    ],
+    [
+     4,
+     2,
+     "3"
+    ]
+   ],
+   "done": "Pooja No. 1!",
+   "refs": true,
+   "say": [
+    "Step two। C2 से C6 तक select करो,",
+    "और दबाओ Control plus D।",
+    "सबका rank आ गया! Pooja number one, Neha number two।"
+   ]
+  },
+  {
+   "type": "list",
+   "big": [
+    "Sales badli?",
+    "Rank khud badlega!"
+   ],
+   "sub": "Kahan use karein:",
+   "items": [
+    "Sales team ranking",
+    "Branch performance",
+    "Top 3 products",
+    "Students ke marks"
+   ],
+   "say": [
+    "Sales बदली?",
+    "तो rank भी खुद बदल जाएगा!",
+    "कहाँ use करें?",
+    "Sales team की ranking,",
+    "Branch की performance,",
+    "Top three products,",
+    "और students के marks।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Team mein No. 1 kaun hai? Ranking haath se mat likho! 🏆\n\nRANK formula:\n=RANK(number, range)\nSabse badi value ko Rank 1 milta hai, aur data sort karne ki zaroorat nahi.\n\nSteps:\n✅ C2 mein likho: =RANK(B2,$B$2:$B$6) → 4\n✅ C2 se C6 select karo aur Ctrl + D dabao → sabka rank ready\n\nDhyan rakho: $ lagana zaroori hai, warna copy karne par range khisak jayegi aur rank galat aayega.\n\nExtra tips:\n💡 Sabse chhoti value ko Rank 1 dena ho: =RANK(B2,$B$2:$B$6,1)\n💡 Do logon ki sales same ho toh dono ko same rank milega, aur agla rank skip hoga.\n💡 RANK.EQ bhi bilkul yahi kaam karta hai (Excel 2010 se).\n\nKahan use karein:\n👉 Sales team ki ranking\n👉 Branch ya Region performance\n👉 Top 3 products\n👉 Students ke marks\n\nRANK Excel ke sabhi versions mein chalta hai.\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #rank #excelformulas #msexcel #exceltricks #mis #misexecutive #misreport #salesreport #dataanalyst #learnexcel #exceltutorial #hinglish #officetips",
+ "id": "2026-12-17",
+ "tip_no": 21
+}
