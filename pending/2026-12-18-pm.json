@@ -1,0 +1,243 @@
+{
+ "tag": "Text to Columns Date",
+ "topic": "Alt > A > E (Text to Columns > Date: DMY) se 15.12.2026 jaisi text date ko asli Excel date banana (data cleaning)",
+ "cover": [
+  "15.12.2026",
+  "date nahi, TEXT hai!",
+  "Aise theek karo"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "15.12.2026",
+    "Excel ke liye ye",
+    "date hai hi nahi!"
+   ],
+   "box": [
+    "Text ko asli date banao",
+    "bina formula ke"
+   ],
+   "say": [
+    "ये date Excel के लिए date है ही नहीं!",
+    "Text को असली date बनाओ, बिना formula के।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Date mein dot laga hai",
+   "headers": [
+    "Order ID",
+    "Order Date"
+   ],
+   "rows": [
+    [
+     "101",
+     "15.12.2026"
+    ],
+    [
+     "102",
+     "03.12.2026"
+    ],
+    [
+     "103",
+     "28.11.2026"
+    ],
+    [
+     "104",
+     "07.12.2026"
+    ]
+   ],
+   "note": [
+    "Ye text hai, date nahi",
+    "Month filter nahi chalega"
+   ],
+   "refs": true,
+   "say": [
+    "ये है data, date में dot लगा है।",
+    "ये text है, month filter नहीं चलेगा।"
+   ]
+  },
+  {
+   "type": "keys",
+   "step": "Step 1",
+   "title": "B2:B5 select, ek-ek dabao",
+   "headers": [
+    "Order ID",
+    "Order Date"
+   ],
+   "rows": [
+    [
+     "101",
+     "15.12.2026"
+    ],
+    [
+     "102",
+     "03.12.2026"
+    ],
+    [
+     "103",
+     "28.11.2026"
+    ],
+    [
+     "104",
+     "07.12.2026"
+    ]
+   ],
+   "sel": [
+    0,
+    1
+   ],
+   "keys": [
+    "Alt  >  A  >  E"
+   ],
+   "fill": [],
+   "done": "Text to Columns khula!",
+   "refs": true,
+   "say": [
+    "Step one. B2 से B5 select करो, और एक-एक करके दबाओ",
+    "Alt, फिर A, फिर E.",
+    "Text to Columns खुल गया!"
+   ]
+  },
+  {
+   "type": "keys",
+   "step": "Step 2",
+   "title": "Box mein do baar dabao",
+   "headers": [
+    "Order ID",
+    "Order Date"
+   ],
+   "rows": [
+    [
+     "101",
+     "15.12.2026"
+    ],
+    [
+     "102",
+     "03.12.2026"
+    ],
+    [
+     "103",
+     "28.11.2026"
+    ],
+    [
+     "104",
+     "07.12.2026"
+    ]
+   ],
+   "sel": [
+    0,
+    1
+   ],
+   "keys": [
+    "Next  >  Next"
+   ],
+   "fill": [],
+   "done": "Ab Date: DMY chuno",
+   "refs": true,
+   "say": [
+    "Step two. Box में दो बार दबाओ",
+    "Next, और फिर Next.",
+    "अब Date में D M Y चुनो, यानी day, month, year."
+   ]
+  },
+  {
+   "type": "keys",
+   "step": "Step 3",
+   "title": "Ab bas dabao",
+   "headers": [
+    "Order ID",
+    "Order Date"
+   ],
+   "rows": [
+    [
+     "101",
+     "15.12.2026"
+    ],
+    [
+     "102",
+     "03.12.2026"
+    ],
+    [
+     "103",
+     "28.11.2026"
+    ],
+    [
+     "104",
+     "07.12.2026"
+    ]
+   ],
+   "sel": [
+    0,
+    1
+   ],
+   "keys": [
+    "Finish"
+   ],
+   "fill": [
+    [
+     0,
+     1,
+     "15-12-2026"
+    ],
+    [
+     1,
+     1,
+     "03-12-2026"
+    ],
+    [
+     2,
+     1,
+     "28-11-2026"
+    ],
+    [
+     3,
+     1,
+     "07-12-2026"
+    ]
+   ],
+   "done": "Ab ye asli date hai!",
+   "refs": true,
+   "say": [
+    "Step three. अब बस दबाओ",
+    "Finish.",
+    "सारी dates असली date बन गईं!"
+   ]
+  },
+  {
+   "type": "list",
+   "big": [
+    "Alt > A > E",
+    "Text se asli Date"
+   ],
+   "sub": "Yaad rakho:",
+   "items": [
+    "Check: =ISNUMBER(B2)",
+    "TRUE = asli date",
+    "Month pehle? MDY chuno",
+    "Ek baar mein ek column"
+   ],
+   "say": [
+    "Alt, A, E,",
+    "text से असली date.",
+    "याद रखो,",
+    "check के लिए ISNUMBER लगाओ,",
+    "TRUE मतलब असली date,",
+    "month पहले हो तो M D Y चुनो,",
+    "और एक बार में एक ही column."
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "15.12.2026 dikhne mein date hai, par Excel ke liye ye sirf TEXT hai! 😅 Isliye sort, month filter aur Pivot grouping sahi nahi chalte.\n\nData cleaning trick: text ko asli date banao, bina formula ke\n1️⃣ B2:B5 select karo\n2️⃣ Alt > A > E ek-ek karke dabao (Text to Columns)\n3️⃣ Delimited rehne do, Next > Next (delimiter mein sirf Tab tick ho)\n4️⃣ Column data format mein Date: DMY chuno\n5️⃣ Finish ✅\nResult: 15.12.2026 (text) → 15-12-2026 (asli date)\n\nCheck karo: =ISNUMBER(B2) → TRUE matlab asli date.\nDMY ka matlab hai data mein day pehle likha hai. Month pehle ho to MDY chuno.\nDate kaise dikhegi (15-12-2026 ya 15/12/2026), ye aapke computer ki region setting par depend karta hai. Shortcut Windows Excel ke liye hai.\n\nKahan kaam aata hai:\n👉 SAP, Tally ya ERP se export kiya data\n👉 Month-wise MIS report aur Pivot Table\n👉 Payment ageing aur due date\n👉 Attendance aur dispatch data\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #excelshortcuts #texttocolumns #datacleaning #exceldates #misreport #msexcel #exceltricks #mis #misexecutive #dataanalyst #learnexcel #hinglish #officetips",
+ "id": "2026-12-18-pm",
+ "tip_no": 24
+}
