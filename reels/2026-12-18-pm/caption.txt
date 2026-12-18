@@ -1,0 +1,24 @@
+15.12.2026 dikhne mein date hai, par Excel ke liye ye sirf TEXT hai! 😅 Isliye sort, month filter aur Pivot grouping sahi nahi chalte.
+
+Data cleaning trick: text ko asli date banao, bina formula ke
+1️⃣ B2:B5 select karo
+2️⃣ Alt > A > E ek-ek karke dabao (Text to Columns)
+3️⃣ Delimited rehne do, Next > Next (delimiter mein sirf Tab tick ho)
+4️⃣ Column data format mein Date: DMY chuno
+5️⃣ Finish ✅
+Result: 15.12.2026 (text) → 15-12-2026 (asli date)
+
+Check karo: =ISNUMBER(B2) → TRUE matlab asli date.
+DMY ka matlab hai data mein day pehle likha hai. Month pehle ho to MDY chuno.
+Date kaise dikhegi (15-12-2026 ya 15/12/2026), ye aapke computer ki region setting par depend karta hai. Shortcut Windows Excel ke liye hai.
+
+Kahan kaam aata hai:
+👉 SAP, Tally ya ERP se export kiya data
+👉 Month-wise MIS report aur Pivot Table
+👉 Payment ageing aur due date
+👉 Attendance aur dispatch data
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #excelshortcuts #texttocolumns #datacleaning #exceldates #misreport #msexcel #exceltricks #mis #misexecutive #dataanalyst #learnexcel #hinglish #officetips

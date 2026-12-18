@@ -229,6 +229,16 @@
    "cover": "reels/2026-12-18/cover.jpg",
    "page": "reels/2026-12-18/",
    "caption_file": "reels/2026-12-18/caption.txt"
+  },
+  {
+   "id": "2026-12-18-pm",
+   "tip_no": 24,
+   "tag": "Text to Columns Date",
+   "topic": "Alt > A > E (Text to Columns > Date: DMY) se 15.12.2026 jaisi text date ko asli Excel date banana (data cleaning)",
+   "video": "reels/2026-12-18-pm/reel.mp4",
+   "cover": "reels/2026-12-18-pm/cover.jpg",
+   "page": "reels/2026-12-18-pm/",
+   "caption_file": "reels/2026-12-18-pm/caption.txt"
   }
  ]
 }
