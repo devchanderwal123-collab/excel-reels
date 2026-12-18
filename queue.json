@@ -219,6 +219,16 @@
    "cover": "reels/2026-12-17-pm/cover.jpg",
    "page": "reels/2026-12-17-pm/",
    "caption_file": "reels/2026-12-17-pm/caption.txt"
+  },
+  {
+   "id": "2026-12-18",
+   "tip_no": 23,
+   "tag": "ROUND",
+   "topic": "ROUND se GST amount ke decimals hata ke poore rupaye mein lana (decimal chhupana vs sach mein round karna)",
+   "video": "reels/2026-12-18/reel.mp4",
+   "cover": "reels/2026-12-18/cover.jpg",
+   "page": "reels/2026-12-18/",
+   "caption_file": "reels/2026-12-18/caption.txt"
   }
  ]
 }

@@ -1,0 +1,31 @@
+Decimal chhupa diye, phir bhi total mein farak aa raha hai? 🤔
+
+Wajah: Decrease Decimal button sirf dikhna badalta hai. Cell ke andar value 224.82 hi rehti hai, aur total usi se banta hai.
+
+ROUND formula:
+=ROUND(number, kitne decimal chahiye)
+
+Steps:
+✅ C2 mein likho: =ROUND(B2,0) → 225
+✅ C2 se C6 select karo aur Ctrl + D dabao → sab poore rupaye mein
+
+Extra tips:
+💡 2 decimal chahiye: =ROUND(B2,2)
+💡 Seedha Amount se: =ROUND(A2*18%,0)
+💡 Hamesha upar round karna ho: =ROUNDUP(B2,0)
+💡 Hamesha neeche round karna ho: =ROUNDDOWN(B2,0)
+
+Dhyan rakho: Round kitne decimal tak karna hai, ye apni company ke rule ke hisaab se rakho.
+
+Kahan use karein:
+👉 GST aur invoice
+👉 Salary sheet
+👉 Average aur percentage
+👉 Discount ka amount
+
+ROUND Excel ke sabhi versions mein chalta hai.
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #round #excelformulas #msexcel #exceltricks #mis #misexecutive #misreport #gst #accounting #learnexcel #exceltutorial #hinglish #officetips
