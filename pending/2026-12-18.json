@@ -1,0 +1,230 @@
+{
+ "tag": "ROUND",
+ "topic": "ROUND se GST amount ke decimals hata ke poore rupaye mein lana (decimal chhupana vs sach mein round karna)",
+ "cover": [
+  "GST mein 224.82?",
+  "Paise hatao!",
+  "ROUND lagao"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Decimal chhupa diye,",
+    "phir bhi total mein",
+    "farak aa raha hai?"
+   ],
+   "box": [
+    "Use karo ROUND",
+    "Value sach mein badlegi"
+   ],
+   "say": [
+    "Decimal छुपा दिए, फिर भी total में फ़र्क आ रहा है?",
+    "Use करो ROUND, इससे value सच में बदलेगी।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Bill Amount aur GST",
+   "headers": [
+    "Amount",
+    "GST 18%",
+    "Round GST"
+   ],
+   "rows": [
+    [
+     "1249",
+     "224.82",
+     ""
+    ],
+    [
+     "860",
+     "154.80",
+     ""
+    ],
+    [
+     "2130",
+     "383.40",
+     ""
+    ],
+    [
+     "640",
+     "115.20",
+     ""
+    ],
+    [
+     "1365",
+     "245.70",
+     ""
+    ]
+   ],
+   "note": [
+    "GST poore rupaye mein chahiye",
+    "224.82 nahi, 225"
+   ],
+   "refs": true,
+   "say": [
+    "ये है data। Bill का amount और उसका GST।",
+    "हमें GST पूरे रुपये में चाहिए, पैसे नहीं।"
+   ]
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "C2 mein ye likho",
+   "headers": [
+    "Amount",
+    "GST 18%",
+    "Round GST"
+   ],
+   "rows": [
+    [
+     "1249",
+     "224.82",
+     ""
+    ],
+    [
+     "860",
+     "154.80",
+     ""
+    ],
+    [
+     "2130",
+     "383.40",
+     ""
+    ],
+    [
+     "640",
+     "115.20",
+     ""
+    ],
+    [
+     "1365",
+     "245.70",
+     ""
+    ]
+   ],
+   "cell": [
+    0,
+    2
+   ],
+   "text": "=ROUND(B2,0)",
+   "result": "225",
+   "note": "0 = koi decimal nahi",
+   "refs": true,
+   "say": [
+    "Step one। C2 में ये formula लिखो,",
+    "equal to ROUND, B2, zero।",
+    "Enter दबाओ, और आ गया दो सौ पच्चीस! Zero का मतलब, कोई decimal नहीं।"
+   ]
+  },
+  {
+   "type": "keys",
+   "step": "Step 2",
+   "title": "C2 se C6 select karo",
+   "headers": [
+    "Amount",
+    "GST 18%",
+    "Round GST"
+   ],
+   "rows": [
+    [
+     "1249",
+     "224.82",
+     "225"
+    ],
+    [
+     "860",
+     "154.80",
+     ""
+    ],
+    [
+     "2130",
+     "383.40",
+     ""
+    ],
+    [
+     "640",
+     "115.20",
+     ""
+    ],
+    [
+     "1365",
+     "245.70",
+     ""
+    ]
+   ],
+   "sel": [
+    0,
+    2
+   ],
+   "keys": [
+    "Ctrl",
+    "D"
+   ],
+   "fill": [
+    [
+     1,
+     2,
+     "155"
+    ],
+    [
+     2,
+     2,
+     "383"
+    ],
+    [
+     3,
+     2,
+     "115"
+    ],
+    [
+     4,
+     2,
+     "246"
+    ]
+   ],
+   "done": "Sab poore rupaye mein!",
+   "refs": true,
+   "say": [
+    "Step two। C2 से C6 तक select करो,",
+    "और दबाओ Control plus D।",
+    "सारे GST पूरे रुपये में आ गए!"
+   ]
+  },
+  {
+   "type": "list",
+   "big": [
+    "Format sirf chhupata hai",
+    "ROUND value badalta hai"
+   ],
+   "sub": "Kahan use karein:",
+   "items": [
+    "GST aur invoice",
+    "Salary sheet",
+    "Average aur %",
+    "Discount ka amount"
+   ],
+   "say": [
+    "याद रखो, cell format decimal को सिर्फ़ छुपाता है,",
+    "लेकिन ROUND value को ही बदल देता है!",
+    "कहाँ use करें?",
+    "GST और invoice में,",
+    "Salary sheet में,",
+    "Average और percentage में,",
+    "और discount के amount में।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Decimal chhupa diye, phir bhi total mein farak aa raha hai? 🤔\n\nWajah: Decrease Decimal button sirf dikhna badalta hai. Cell ke andar value 224.82 hi rehti hai, aur total usi se banta hai.\n\nROUND formula:\n=ROUND(number, kitne decimal chahiye)\n\nSteps:\n✅ C2 mein likho: =ROUND(B2,0) → 225\n✅ C2 se C6 select karo aur Ctrl + D dabao → sab poore rupaye mein\n\nExtra tips:\n💡 2 decimal chahiye: =ROUND(B2,2)\n💡 Seedha Amount se: =ROUND(A2*18%,0)\n💡 Hamesha upar round karna ho: =ROUNDUP(B2,0)\n💡 Hamesha neeche round karna ho: =ROUNDDOWN(B2,0)\n\nDhyan rakho: Round kitne decimal tak karna hai, ye apni company ke rule ke hisaab se rakho.\n\nKahan use karein:\n👉 GST aur invoice\n👉 Salary sheet\n👉 Average aur percentage\n👉 Discount ka amount\n\nROUND Excel ke sabhi versions mein chalta hai.\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #round #excelformulas #msexcel #exceltricks #mis #misexecutive #misreport #gst #accounting #learnexcel #exceltutorial #hinglish #officetips",
+ "id": "2026-12-18",
+ "tip_no": 23
+}
