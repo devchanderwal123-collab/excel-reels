@@ -1,0 +1,230 @@
+{
+ "tag": "MAXIFS",
+ "topic": "MAXIFS se har customer ki last (latest) payment date nikalna",
+ "cover": [
+  "Last payment kab aayi?",
+  "Scroll mat karo!",
+  "MAXIFS lagao"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Customer ne last",
+    "payment kab ki?",
+    "Scroll mat karo!"
+   ],
+   "box": [
+    "Use karo MAXIFS",
+    "Latest date turant"
+   ],
+   "say": [
+    "Customer ने last payment कब की? Scroll करके मत ढूँढो!",
+    "Use करो MAXIFS, latest date तुरंत मिल जाएगी।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Customer aur Payment Date",
+   "headers": [
+    "Customer",
+    "Pay Date",
+    "Last Pay"
+   ],
+   "rows": [
+    [
+     "Raj",
+     "12-Oct-26",
+     ""
+    ],
+    [
+     "Neha",
+     "15-Oct-26",
+     ""
+    ],
+    [
+     "Raj",
+     "18-Nov-26",
+     ""
+    ],
+    [
+     "Neha",
+     "24-Nov-26",
+     ""
+    ],
+    [
+     "Raj",
+     "10-Nov-26",
+     ""
+    ]
+   ],
+   "note": [
+    "Har customer ki last date chahiye",
+    "Raj ki 3 entries hain"
+   ],
+   "refs": true,
+   "say": [
+    "ये है data। Customer का नाम और payment की date।",
+    "हमें हर customer की last payment date चाहिए। Raj की तो तीन entries हैं!"
+   ]
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "C2 mein ye likho",
+   "headers": [
+    "Customer",
+    "Pay Date",
+    "Last Pay"
+   ],
+   "rows": [
+    [
+     "Raj",
+     "12-Oct-26",
+     ""
+    ],
+    [
+     "Neha",
+     "15-Oct-26",
+     ""
+    ],
+    [
+     "Raj",
+     "18-Nov-26",
+     ""
+    ],
+    [
+     "Neha",
+     "24-Nov-26",
+     ""
+    ],
+    [
+     "Raj",
+     "10-Nov-26",
+     ""
+    ]
+   ],
+   "cell": [
+    0,
+    2
+   ],
+   "text": "=MAXIFS(B:B,A:A,A2)",
+   "result": "18-Nov-26",
+   "note": "Number dikhe? Ctrl+Shift+#",
+   "refs": true,
+   "say": [
+    "Step one। C2 में ये formula लिखो,",
+    "equal to MAXIFS, B column, A column, A2।",
+    "Enter दबाओ, और Raj की latest date आ गई, अठारह November! अगर number दिखे, तो Control Shift hash दबाओ।"
+   ]
+  },
+  {
+   "type": "keys",
+   "step": "Step 2",
+   "title": "C2 se C6 select karo",
+   "headers": [
+    "Customer",
+    "Pay Date",
+    "Last Pay"
+   ],
+   "rows": [
+    [
+     "Raj",
+     "12-Oct-26",
+     "18-Nov-26"
+    ],
+    [
+     "Neha",
+     "15-Oct-26",
+     ""
+    ],
+    [
+     "Raj",
+     "18-Nov-26",
+     ""
+    ],
+    [
+     "Neha",
+     "24-Nov-26",
+     ""
+    ],
+    [
+     "Raj",
+     "10-Nov-26",
+     ""
+    ]
+   ],
+   "sel": [
+    0,
+    2
+   ],
+   "keys": [
+    "Ctrl",
+    "D"
+   ],
+   "fill": [
+    [
+     1,
+     2,
+     "24-Nov-26"
+    ],
+    [
+     2,
+     2,
+     "18-Nov-26"
+    ],
+    [
+     3,
+     2,
+     "24-Nov-26"
+    ],
+    [
+     4,
+     2,
+     "18-Nov-26"
+    ]
+   ],
+   "done": "Sabki last date aa gayi!",
+   "refs": true,
+   "say": [
+    "Step two। C2 से C6 तक select करो,",
+    "और दबाओ Control plus D।",
+    "हर customer की last payment date आ गई!"
+   ]
+  },
+  {
+   "type": "list",
+   "big": [
+    "MAXIFS = sabse latest",
+    "MINIFS = sabse pehli"
+   ],
+   "sub": "Kahan use karein:",
+   "items": [
+    "Last payment date",
+    "Last order date",
+    "Region ki top sale",
+    "Latest stock entry"
+   ],
+   "say": [
+    "MAXIFS देता है सबसे latest date,",
+    "और MINIFS देता है सबसे पहली!",
+    "कहाँ use करें?",
+    "Last payment date में,",
+    "Last order date में,",
+    "Region की सबसे बड़ी sale में,",
+    "और latest stock entry में।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Customer ne last payment kab ki? Scroll karke mat dhoondho! 🔍\n\nMAXIFS formula:\n=MAXIFS(kiska max chahiye, kahan check karna hai, kya match karna hai)\n\nSteps:\n✅ C2 mein likho: =MAXIFS(B:B,A:A,A2) → Raj ki last date 18-Nov-26\n✅ C2 se C6 select karo aur Ctrl + D dabao → sabki last payment date\n\nNote: Result 46344 jaisa number dikhe to wo date hi hai. Ctrl + Shift + # dabao, Date format lag jayega.\n\nExtra tips:\n💡 Pehli payment date chahiye: =MINIFS(B:B,A:A,A2)\n💡 Date asli date honi chahiye, text nahi. Match na mile to result 0 aata hai.\n\nKahan use karein:\n👉 Customer ki last payment / last order date\n👉 Region ki sabse badi sale\n👉 Item ki latest stock entry\n👉 Employee ki last attendance date\n\nMAXIFS aur MINIFS Excel 2019, 2021 aur Microsoft 365 mein chalte hain.\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #maxifs #excelformulas #msexcel #exceltricks #mis #misexecutive #misreport #accounts #learnexcel #exceltutorial #hinglish #officetips #excel365",
+ "id": "2026-12-19",
+ "tip_no": 25
+}
