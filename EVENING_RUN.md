@@ -35,14 +35,34 @@ visitor entry, quotation maker, salary slip, delivery tracking, QR asset registe
 - Adapt `test.py` to the new app: it runs the real Code.gs + Index.html against a mocked Google, including the missing-tab error. It must pass.
 
 ## 4. Film it: `stage.html`, `audio.py`
-Keep the look (tag pill, big headline with a coloured italic part, browser window with 3D tilt and zooms, moving cursor with clicks,
-black caption pills, blur between scenes, phone view, comment ending with `mis_tips_hindi`). 20-28 seconds. Roman-script Hinglish, short lines.
-1. 0-3 s: the finished app, already on screen in the very first frame
-2. the plain Google Sheet, then the Apps Script code and Deploy (about 6 s; the code shown must match Code.gs)
-3. the app being used: 2-3 clicks with visible results and one "wow" moment that suits this app
-4. phone view, then "Comment karo KEYWORD" (one keyword that fits the app)
-Vary the headlines, the wow moment and the order from day to day. Match the sound times in `audio.py` to the clicks and scene changes,
-change its tempo and chords a little each day, and keep its `D` equal to `END` in stage.html. Music and effects only, no voice.
+Three video formats, taken from reference videos Satyam chose. **Never the same format two evenings in a row** (the publish script checks).
+Take the style of movement only: never the references' brands, layouts, pictures or text.
+
+**A. Launch** (studio/ is the finished example, 20-28 s)
+Headline with a coloured italic part, browser window with 3D tilt and zooms, cursor clicks, black caption pills, blur between scenes.
+Finished app, plain Sheet, code and Deploy, app in use with a wow moment, phone view, comment ending.
+
+**B. Build-up** (20-28 s, calm and premium)
+- One big app window; the camera never cuts, it glides from area to area, closer than in A (one or two cards fill the frame).
+- Open on the finished app for the first second, then it dissolves into pale empty placeholder blocks. Each area fills in as the camera reaches it:
+  placeholder, card fades in, label, then the number counts up or the text types itself.
+- One **hero object** that belongs to the app fills the centre: a delivery truck, a shirt on a hanger, a storage rack, a paper bill, an ID card.
+  Draw it well as SVG/CSS with light and shade; it is the picture people remember. Real data sits on it (number, name, status).
+- Light neutral ground, one strong accent colour, two or three soft tints. End: the search box types a query, then pull back to the whole app.
+- Short headline band above the window all the time, so it makes sense without sound.
+
+**C. Code + app** (12-20 s, fast, made to loop)
+- Nearly black background. Small spaced-out line and a bold app name on top, the app in the middle (full width), a code window below. Everything stays in place.
+- The code types itself line by line (current line lit up, scrolls when full) **while the app above comes alive**: when the line that does a thing is typed,
+  that thing happens above (bars grow, count goes up, badge appears). The code shown is real code from this app's Code.gs or Index.html.
+- The app has depth: see-through panels over a moody colour scene made in CSS/SVG, one glowing accent, the newest bar brightest.
+- The cursor opens two or three menu items and the chart rebuilds each time; the side menu folds and unfolds once.
+- Code text at least 26 px in the 1080 px frame. Last second: the comment line; the last frame should lead back to the first.
+
+All formats: 1080x1920, Roman-script Hinglish, short lines, the app visible in the very first frame, `mis_tips_hindi` and
+"Comment karo KEYWORD" at the end (one keyword that fits the app). Keep text out of the top 200 px and bottom 320 px.
+Match the sound times in `audio.py` to the clicks and scene changes, change its tempo and chords each day, and keep its `D` equal to `END` in stage.html.
+Music and effects only, no voice.
 
 ## 5. Check, then render
 ```bash
@@ -58,7 +78,7 @@ Hinglish. Hook line, 3 steps, 3-4 features with ✅ (only things the app really 
 
 ## 7. Publish
 ```bash
-cd <repo> && git pull --rebase && python3 scripts/add_evening.py /home/claude/ev "<tag>" "<topic>" "<layout> | <palette> | <main visual> | <wow moment>"
+cd <repo> && git pull --rebase && python3 scripts/add_evening.py /home/claude/ev "<tag>" "<topic>" "<layout> | <palette> | <main visual> | <wow moment>" <A|B|C>
 git add reels queue.json && git commit -m "Evening reel <id>: <tag>" && git push origin HEAD:main
 ```
 Wait until the "pages build and deployment" run for this commit succeeds. Apps Script then emails Satyam.
