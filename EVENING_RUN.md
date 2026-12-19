@@ -4,6 +4,9 @@ One reel a day, id = `YYYY-MM-DD-pm` (IST). Style: product-launch video of a rea
 `studio/` holds a complete finished example (the sales dashboard reel). Copy it, never edit it in place.
 If the id is already in `queue.json`, stop.
 
+**Ready-made reel:** if the folder `ready/<today's id>/` exists, Satyam has already approved that reel for today. Do not make a new one:
+run `sh ready/<id>/publish.sh && git rm -rq ready/<id>` from the repo root, then commit, push and check as in step 7, and finish.
+
 ## 1. Set up
 ```bash
 cp -r studio /home/claude/ev && cd /home/claude/ev && npm install --silent
@@ -11,7 +14,7 @@ python3 -c "import playwright, numpy"   # if missing: pip install --break-system
 ```
 
 ## 2. Pick the app
-Not in `queue.json`, and a different kind of app from the last few evenings. The stock/inventory app in `studio/format_c/` is taken too: Satyam decides when it is posted. Ideas: attendance, invoice maker,
+Not in `queue.json`, and a different kind of app from the last few evenings. The stock/inventory app in `studio/format_c/` is taken too (posted 20 Dec 2026). Ideas: attendance, invoice maker,
 leave approval, expense tracker, task board, customer follow-up (CRM), payment reminder, order tracking, production tracker,
 visitor entry, quotation maker, salary slip, delivery tracking, QR asset register, feedback form with live results.
 

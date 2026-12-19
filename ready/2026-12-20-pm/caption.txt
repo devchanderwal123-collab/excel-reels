@@ -1,0 +1,18 @@
+Godown mein kya kam hai, ek nazar mein dikhega! 📦
+
+Google Sheet + Apps Script se bana Stock app:
+1️⃣ Sheet mein data: Item, Category, Qty, Min, Max
+2️⃣ Extensions > Apps Script mein code paste karo
+3️⃣ Deploy > New deployment > Web app
+
+✅ Har rack mein stock ke hisaab se box
+✅ Min se kam hote hi item laal
+✅ Kitna order karna hai, khud nikalta hai
+✅ Ek click mein low stock list email par
+
+Code chahiye? Comment mein "STOCK" likho 👇 DM mein bhej dunga.
+
+Save karo, kaam aayega 📌
+Google Sheets, Apps Script aur automation ke liye Follow karo!
+
+#googlesheets #appsscript #googleappsscript #inventorymanagement #stockmanagement #automation #misreport #misexecutive #webapp #hinglish
