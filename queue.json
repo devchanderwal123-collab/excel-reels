@@ -249,6 +249,16 @@
    "cover": "reels/2026-12-19/cover.jpg",
    "page": "reels/2026-12-19/",
    "caption_file": "reels/2026-12-19/caption.txt"
+  },
+  {
+   "id": "2026-12-19-pm",
+   "tip_no": 26,
+   "tag": "Apps Script Dashboard",
+   "topic": "Google Sheet + Apps Script se live sales dashboard (3 looks)",
+   "video": "reels/2026-12-19-pm/reel.mp4",
+   "cover": "reels/2026-12-19-pm/cover.jpg",
+   "page": "reels/2026-12-19-pm/",
+   "caption_file": "reels/2026-12-19-pm/caption.txt"
   }
  ]
 }

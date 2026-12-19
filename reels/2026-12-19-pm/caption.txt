@@ -1,0 +1,20 @@
+Ye poora dashboard ek simple Google Sheet se bana hai! 🤯
+
+Kaise banta hai:
+1️⃣ Google Sheet mein data: Date, Region, Product, Qty, Amount
+2️⃣ Extensions > Apps Script mein code paste karo
+3️⃣ Deploy > New deployment > Web app
+
+Bas! Link laptop aur mobile dono par khulta hai.
+
+✅ Region par click karo, poora data badal jata hai
+✅ 3 alag looks, ek click mein
+✅ Target meter, heatmap, top products, latest orders
+✅ Sheet mein entry karo, page refresh karo, naya data aa jata hai
+
+Code chahiye? Comment mein "DASHBOARD" likho 👇 DM mein bhej dunga.
+
+Save karo, kaam aayega 📌
+Google Sheets, Apps Script aur automation ke liye Follow karo!
+
+#googlesheets #appsscript #googleappsscript #dashboard #automation #misreport #misexecutive #webapp #dataanalyst #hinglish
