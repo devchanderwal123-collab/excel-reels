@@ -1,0 +1,63 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource-variable/red-hat-display/index.css"><link rel="stylesheet" href="node_modules/@fontsource/jetbrains-mono/500.css"><link rel="stylesheet" href="node_modules/@fontsource/jetbrains-mono/700.css">
+<style>
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#040a12;color:#fff;font-family:'Red Hat Display Variable',sans-serif}body>*{position:absolute}
+#glow{left:-200px;top:300px;width:1480px;height:900px;background:radial-gradient(closest-side,#1c6a8a55,transparent)}
+#eye{top:214px;width:1080px;text-align:center;font:700 25px 'JetBrains Mono',monospace;letter-spacing:7px;color:#ffc861}
+#ttl{top:258px;width:1080px;text-align:center;font-weight:800;font-size:84px;letter-spacing:-2.6px}#ttl b{color:#4fe3b0;font-weight:900}
+#app{left:0;top:404px;width:1080px;height:690px;box-shadow:0 0 120px #1c6a8a66}iframe{border:0;width:1080px;height:690px;display:block}
+#code{left:40px;top:1114px;width:1000px;height:490px;background:#0a1420;border:1px solid #22384c;border-radius:26px;overflow:hidden}
+#bar{height:58px;border-bottom:1px solid #1a2c3d;position:relative;font:500 23px/57px 'JetBrains Mono',monospace;color:#8ba4bb;padding-left:118px}#bar i{position:absolute;top:22px;width:15px;height:15px;border-radius:9px}
+#view{position:relative;height:431px;overflow:hidden}#lines{position:absolute;left:0;right:0;top:14px;font:500 27px/41px 'JetBrains Mono',monospace;white-space:pre}
+#lines div{height:41px;padding-left:82px;position:relative}#lines div:before{content:attr(n);position:absolute;left:0;width:56px;text-align:right;color:#3c546a}#lines div.on{background:linear-gradient(90deg,#4fe3b02e,transparent 80%);box-shadow:inset 5px 0 #4fe3b0}
+s{text-decoration:none;color:#b69bff}q{quotes:none;color:#ffc861}u{text-decoration:none;color:#58b6ff}
+#end{left:40px;top:1100px;width:1000px;height:500px;text-align:center}#end h2{font-size:78px;font-weight:800;letter-spacing:-2px;margin-top:36px}#end h2 b{color:#ffc861;font-weight:900}
+#cm{margin:40px auto 0;width:860px;background:#fff;color:#0a1420;border-radius:70px;display:flex;justify-content:space-between;align-items:center;padding:20px 22px 20px 42px;font-size:46px;font-weight:700}#cm b{background:#0a1420;color:#fff;border-radius:50px;padding:17px 44px;font-size:36px}
+#end p{font-size:38px;font-weight:600;color:#a9c0d6;margin-top:40px}
+#cur{width:62px;height:74px;left:0;top:0;z-index:9}#ring{width:110px;height:110px;border:5px solid #fff;border-radius:80px;left:0;top:0;z-index:8}
+</style></head><body>
+<div id="glow"></div><div id="eye">GOOGLE SHEET + APPS SCRIPT</div><div id="ttl">Godown ka <b>live app</b></div>
+<div id="app"><iframe id="fa" src="film_index.html"></iframe></div>
+<div id="code"><div id="bar"><i style="left:26px;background:#f2655c"></i><i style="left:52px;background:#f3bd3e"></i><i style="left:78px;background:#35c04f"></i>Code.gs</div><div id="view"><div id="lines"></div></div></div>
+<div id="end"><h2>Comment karo <b>STOCK</b></h2><div id="cm"><span></span><b>Post</b></div><p>Poora code DM mein. Follow mis_tips_hindi</p></div>
+<div id="ring"></div><svg id="cur" viewBox="0 0 31 37"><path d="M2 2v27l7-6 5 12 6-3-5-11h10z" fill="#fff" stroke="#0a1420" stroke-width="2.4"/></svg>
+<script>
+var $=function(i){return document.getElementById(i)},cl=function(x){return Math.max(0,Math.min(1,x))},out=function(x){return 1-Math.pow(1-cl(x),3)},io=function(x){x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+var END=16.5;
+var D=[['Formal','Shirts',420,150,500],['Linen Shirt','Shirts',45,120,400],['Denim Shirt','Shirts',260,100,300],['Chino','Trousers',310,100,400],['Cargo','Trousers',190,80,300],['Jogger','Trousers',38,90,300],
+['Cotton Roll','Fabric',64,20,80],['Linen Roll','Fabric',9,15,60],['Denim Roll','Fabric',42,15,60],['Carton','Packing',880,300,1000],['Poly Bag','Packing',240,500,2000],['Hang Tag','Packing',1500,400,2000]].map(function(r){return{name:r[0],cat:r[1],qty:r[2],min:r[3],max:r[4]}});
+// the same code as app/Code.gs (test: every line below is in that file)
+var CODE=["function getStock() {","  var sh = SpreadsheetApp.openById(SHEET_ID)","    .getSheetByName('Stock');","  var rows = sh.getDataRange().getValues();","  rows.shift();","  return rows.filter(hasName).map(toItem);","}","","function toItem(r) {","  return {","    name: String(r[0]), cat: String(r[1]),","    qty: Number(r[2]) || 0,","    min: Number(r[3]) || 0, max: Number(r[4]) || 0","  };","}","","function isLow(it) {","  return it.qty < it.min;","}","","function emailLowStock() {","  var low = getStock().filter(isLow);","  MailApp.sendEmail(EMAIL, 'Stock kam hai',","    low.map(toLine).join('\\n'));","}"];
+var T0=.25,T1=11.4,LEN=CODE.join('\n').length;
+function at(line){var n=0;for(var i=0;i<=line;i++)n+=CODE[i].length+1;return T0+(T1-T0)*n/LEN}
+var E={boot:at(1),fill:at(3),low:at(17),list:at(21),mail:12.1},C1=at(9),C2=at(11)+.25,C3=at(13)+.75,CK=[C1,C2,C3,E.mail,14.65];
+window.EVENTS=function(){return{e:E,ck:CK,t0:T0,t1:T1}};
+var ST=[['All',0],['Shirts',C1+.05],['Fabric',C2+.05],['All',C3+.05]];
+function hi(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/('[^']*'?)|\b(function|var|return)\b|\b(SpreadsheetApp|MailApp|getStock|toItem|isLow|emailLowStock|Number|String)\b/g,function(a,q,k){return q?'<q>'+q+'</q>':k?'<s>'+k+'</s>':'<u>'+a+'</u>'})}
+function spot(q,n){var e=$('fa').contentDocument.querySelectorAll(q)[n].getBoundingClientRect(),k=1;return[(e.left+e.width*.6)*k,404+(e.top+e.height/2)*k]}
+function seek(t){
+ var w=$('fa').contentWindow,i,off=cl((t-.75)/.35),a=function(x,d){return t<.75?1:t<1.1?1-off:out((t-x)/d)};
+ // finished app first, switched off at 0.75 s, then every code line brings a part back
+ w.show.boot=a(E.boot,.5);w.show.fill=t<.75?1:t<1.1?1-off:cl((t-E.fill)/1.5);w.show.low=a(E.low,.45);w.show.list=a(E.list,.6);
+ for(i=ST.length-1;i>0;i--)if(t>=ST[i][1])break;
+ var s=ST[i];if(w._s!==s[0]){w.cat=s[0];w.buttons();w._s=s[0]}
+ w.draw(w.calc(i?ST[i-1][0]:'All'),w.calc(s[0]),i?out((t-s[1])/.6):1);
+ var ps=w.document.querySelectorAll('.gl');for(var p=0;p<ps.length;p++)ps[p].style.opacity=.12+.88*w.show.boot;
+ var L=w.calc('All').low.length;w.toast('Email gaya: '+L+' items',Math.min(out((t-E.mail-.1)/.4),cl((14.4-t)/.3)));
+ // code
+ var n=t<T0?0:Math.floor(LEN*cl((t-T0)/(T1-T0))),h='',ln=0,c=n;
+ for(i=0;i<CODE.length;i++){if(c<0)break;ln=i;var cur=c<=CODE[i].length||i==CODE.length-1;h+='<div n="'+(i+1)+'"'+(cur?' class="on"':'')+'>'+hi(CODE[i].slice(0,c))+(cur&&Math.floor(t*4)%2==0?'<span style="color:#4fe3b0">|</span>':'')+'</div>';c-=CODE[i].length+1}
+ $('lines').innerHTML=h;var f=T0+(T1-T0)*((n-Math.max(0,n))/LEN);
+ var sc=Math.max(0,ln+Math.min(1,(CODE[ln].length?Math.min(1,(c+CODE[ln].length+1)/8):1))-9.15);$('lines').style.transform='translateY('+(-41*sc)+'px)';
+ var e=out((t-13.1)/.45),b=cl((t-END+.3)/.3);
+ $('code').style.opacity=1-e+b;$('code').style.transform='translateY('+(-40*e*(1-b))+'px)';if(b>0)$('lines').innerHTML='<div n="1" class="on"></div>',$('lines').style.transform='none';
+ $('end').style.opacity=e*(1-b);$('end').style.transform='translateY('+60*(1-e)+'px)';
+ $('cm').querySelector('span').textContent='STOCK'.slice(0,Math.floor(5*cl((t-13.6)/.6)))||'\u00a0';
+ var A=null,go=function(a,b,p,q){var k=io((t-a)/(b-a));return[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k]},nv='#nav button';
+ if(t>C1-.8&&t<C1+.3)A=go(C1-.8,C1-.05,[560,900],spot(nv,1));else if(t>=C1+.3&&t<C2+.3)A=go(C1+.3,C2-.05,spot(nv,1),spot(nv,3));
+ else if(t>=C2+.3&&t<C3+.35)A=go(C2+.3,C3-.05,spot(nv,3),spot(nv,0));else if(t>E.mail-.9&&t<E.mail+.6)A=go(E.mail-.9,E.mail-.05,[620,960],spot('#em',0));
+ else if(t>14&&t<END-.3){var r=$('cm').querySelector('b').getBoundingClientRect();A=go(14,14.6,[620,1300],[r.left+r.width/2,r.top+r.height/2])}
+ var rg=$('ring');rg.style.opacity=0;if(A){var pr=0;CK.forEach(function(c){var d=t-c;if(d>=-.08&&d<.12)pr=1;if(d>=0&&d<.5){rg.style.opacity=.8*(1-d/.5);rg.style.transform='translate('+(A[0]-55)+'px,'+(A[1]-55)+'px) scale('+(.3+d*1.8)+')'}});$('cur').style.transform='translate('+(A[0]-4)+'px,'+(A[1]-4)+'px) scale('+(pr?.85:1)+')'}$('cur').style.display=A?'':'none';
+}
+window.ready=function(){$('fa').contentWindow.setRows(D);return document.fonts.ready.then(function(){seek(0)})};
+</script></body></html>

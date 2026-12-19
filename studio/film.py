@@ -6,9 +6,11 @@ from playwright.sync_api import sync_playwright
 
 def build():
     s = open("app/Index.html", encoding="utf-8").read()
-    f = "".join('<link rel="stylesheet" href="node_modules/@fontsource-variable/%s">' % x for x in ("instrument-sans/standard.css", "bricolage-grotesque/index.css"))
+    # Google Fonts link -> the same families from npm @fontsource-variable (add them to package.json)
+    fams = [x.replace("+", " ") for x in re.findall(r"family=([^:&\"]+)", s)]
+    f = "".join('<link rel="stylesheet" href="node_modules/@fontsource-variable/%s/index.css">' % n.lower().replace(" ", "-") for n in fams)
     s = re.sub(r'<link href="https://fonts[^>]*>', f + "<style>::-webkit-scrollbar{display:none}</style>", s)
-    for n in ("Instrument Sans", "Bricolage Grotesque"): s = s.replace("'%s'" % n, "'%s Variable'" % n)
+    for n in fams: s = s.replace("'%s'" % n, "'%s Variable'" % n)
     open("film_index.html", "w", encoding="utf-8").write(s)
 
 class Quiet(http.server.SimpleHTTPRequestHandler):

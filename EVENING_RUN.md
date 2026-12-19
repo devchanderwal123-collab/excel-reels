@@ -11,7 +11,7 @@ python3 -c "import playwright, numpy"   # if missing: pip install --break-system
 ```
 
 ## 2. Pick the app
-Not in `queue.json`, and a different kind of app from the last few evenings. Ideas: attendance, stock/inventory, invoice maker,
+Not in `queue.json`, and a different kind of app from the last few evenings. The stock/inventory app in `studio/format_c/` is taken too: Satyam decides when it is posted. Ideas: attendance, invoice maker,
 leave approval, expense tracker, task board, customer follow-up (CRM), payment reminder, order tracking, production tracker,
 visitor entry, quotation maker, salary slip, delivery tracking, QR asset register, feedback form with live results.
 
@@ -21,7 +21,7 @@ visitor entry, quotation maker, salary slip, delivery tracking, QR asset registe
 - Layouts to draw from: bento grid, kanban lanes, calendar wall, timeline, map or floor plan, split screen, card stack, receipt or ticket,
   ID-card wall, radial centrepiece, chat feed, control-room wall, magazine page, shelf or warehouse view, game-style scoreboard, phone-first.
 - The layout should come from the app itself (attendance = wall of faces, stock = shelves, invoice = paper bill), so a viewer can tell two reels apart with the text hidden.
-- Also change the fonts, card shapes and the video's background colours. Add new fonts from npm `@fontsource` in the work folder and in `film.py` there.
+- Also change the fonts, card shapes and the video's background colours. Put new fonts in the Google Fonts link of Index.html and `npm install @fontsource-variable/<name>` in the work folder; film.py swaps them in.
 - Before rendering, put the new still next to the last 10 covers. If it looks like any of them, redesign it.
 
 ## 3. Build it: `app/Code.gs` + `app/Index.html`
@@ -51,12 +51,12 @@ Finished app, plain Sheet, code and Deploy, app in use with a wow moment, phone 
 - Light neutral ground, one strong accent colour, two or three soft tints. End: the search box types a query, then pull back to the whole app.
 - Short headline band above the window all the time, so it makes sense without sound.
 
-**C. Code + app** (12-20 s, fast, made to loop)
+**C. Code + app** (12-20 s, fast, made to loop). Finished example: the stock app in `studio/format_c/` (after step 1 run `cp -r format_c/. .` in the work folder)
 - Nearly black background. Small spaced-out line and a bold app name on top, the app in the middle (full width), a code window below. Everything stays in place.
 - The code types itself line by line (current line lit up, scrolls when full) **while the app above comes alive**: when the line that does a thing is typed,
   that thing happens above (bars grow, count goes up, badge appears). The code shown is real code from this app's Code.gs or Index.html.
 - The app has depth: see-through panels over a moody colour scene made in CSS/SVG, one glowing accent, the newest bar brightest.
-- The cursor opens two or three menu items and the chart rebuilds each time; the side menu folds and unfolds once.
+- The cursor opens two or three menu items and the chart rebuilds each time; one movement that belongs to the app goes with it (stock: the lamp swings to the chosen rack).
 - Code text at least 26 px in the 1080 px frame. Last second: the comment line; the last frame should lead back to the first.
 
 All formats: 1080x1920, Roman-script Hinglish, short lines, the app visible in the very first frame, `mis_tips_hindi` and
