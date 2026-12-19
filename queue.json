@@ -239,6 +239,16 @@
    "cover": "reels/2026-12-18-pm/cover.jpg",
    "page": "reels/2026-12-18-pm/",
    "caption_file": "reels/2026-12-18-pm/caption.txt"
+  },
+  {
+   "id": "2026-12-19",
+   "tip_no": 25,
+   "tag": "MAXIFS",
+   "topic": "MAXIFS se har customer ki last (latest) payment date nikalna",
+   "video": "reels/2026-12-19/reel.mp4",
+   "cover": "reels/2026-12-19/cover.jpg",
+   "page": "reels/2026-12-19/",
+   "caption_file": "reels/2026-12-19/caption.txt"
   }
  ]
 }

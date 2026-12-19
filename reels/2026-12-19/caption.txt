@@ -1,0 +1,27 @@
+Customer ne last payment kab ki? Scroll karke mat dhoondho! 🔍
+
+MAXIFS formula:
+=MAXIFS(kiska max chahiye, kahan check karna hai, kya match karna hai)
+
+Steps:
+✅ C2 mein likho: =MAXIFS(B:B,A:A,A2) → Raj ki last date 18-Nov-26
+✅ C2 se C6 select karo aur Ctrl + D dabao → sabki last payment date
+
+Note: Result 46344 jaisa number dikhe to wo date hi hai. Ctrl + Shift + # dabao, Date format lag jayega.
+
+Extra tips:
+💡 Pehli payment date chahiye: =MINIFS(B:B,A:A,A2)
+💡 Date asli date honi chahiye, text nahi. Match na mile to result 0 aata hai.
+
+Kahan use karein:
+👉 Customer ki last payment / last order date
+👉 Region ki sabse badi sale
+👉 Item ki latest stock entry
+👉 Employee ki last attendance date
+
+MAXIFS aur MINIFS Excel 2019, 2021 aur Microsoft 365 mein chalte hain.
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #maxifs #excelformulas #msexcel #exceltricks #mis #misexecutive #misreport #accounts #learnexcel #exceltutorial #hinglish #officetips #excel365
