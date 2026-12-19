@@ -15,6 +15,15 @@ Not in `queue.json`, and a different kind of app from the last few evenings. Ide
 leave approval, expense tracker, task board, customer follow-up (CRM), payment reminder, order tracking, production tracker,
 visitor entry, quotation maker, salary slip, delivery tracking, QR asset register, feedback form with live results.
 
+## 2b. Pick a design that has never been used (Satyam's firm rule: every reel has a unique dashboard design)
+- Read every `design` in `queue.json` and look at the `cover.jpg` of the last 10 `-pm` reels.
+- Choose all four new: **layout | palette | main visual | wow moment**. Different words for the same look do not count.
+- Layouts to draw from: bento grid, kanban lanes, calendar wall, timeline, map or floor plan, split screen, card stack, receipt or ticket,
+  ID-card wall, radial centrepiece, chat feed, control-room wall, magazine page, shelf or warehouse view, game-style scoreboard, phone-first.
+- The layout should come from the app itself (attendance = wall of faces, stock = shelves, invoice = paper bill), so a viewer can tell two reels apart with the text hidden.
+- Also change the fonts, card shapes and the video's background colours. Add new fonts from npm `@fontsource` in the work folder and in `film.py` there.
+- Before rendering, put the new still next to the last 10 covers. If it looks like any of them, redesign it.
+
 ## 3. Build it: `app/Code.gs` + `app/Index.html`
 - It must really work: the viewer gets this code. ES5 only (`var`, no arrow functions, template literals or destructuring),
   `SpreadsheetApp.openById(SHEET_ID)`, never `getActiveSpreadsheet()`. Put sheet text on the page with `textContent`, never `innerHTML`.
@@ -49,7 +58,7 @@ Hinglish. Hook line, 3 steps, 3-4 features with ✅ (only things the app really 
 
 ## 7. Publish
 ```bash
-cd <repo> && git pull --rebase && python3 scripts/add_evening.py /home/claude/ev "<tag>" "<topic>"
+cd <repo> && git pull --rebase && python3 scripts/add_evening.py /home/claude/ev "<tag>" "<topic>" "<layout> | <palette> | <main visual> | <wow moment>"
 git add reels queue.json && git commit -m "Evening reel <id>: <tag>" && git push origin HEAD:main
 ```
 Wait until the "pages build and deployment" run for this commit succeeds. Apps Script then emails Satyam.
