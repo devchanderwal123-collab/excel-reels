@@ -2,3 +2,4 @@
 __pycache__/
 **/_work/
 reels/*/preview.png
+node_modules/

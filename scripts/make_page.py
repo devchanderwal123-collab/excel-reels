@@ -27,7 +27,7 @@ ol{{padding-left:20px;font-size:14px;line-height:1.6}}#msg{{margin-top:6px;font-
 <p style="font-weight:bold;margin:14px 0 6px">Caption</p>
 <textarea id="cap" readonly>{caption}</textarea>
 <button class="btn sec" onclick="copyCap()">2. Copy caption</button>
-<div id="msg"></div>
+<div id="msg"></div>{code}
 <div id="act" style="display:none;margin-top:14px;border-top:1px solid #dde5df;padding-top:12px">
 <p style="font-weight:bold;margin:0 0 6px">Auto-upload to Instagram</p>
 <button class="btn ok" id="b1" onclick="act('approve')">Approve &amp; Post</button>
@@ -63,8 +63,10 @@ def make(d):
     spec = json.load(open(os.path.join(d, "spec.json"), encoding="utf-8"))
     cap = open(os.path.join(d, "caption.txt"), encoding="utf-8").read().strip()
     e = lambda s: html.escape(str(s), quote=True)
+    code = "".join('<a class="btn sec" href="code/%s.txt" target="_blank">Code for DMs: %s</a>' % (n, n) for n in ("Code.gs", "Index.html")
+                   if os.path.exists(os.path.join(d, "code", n + ".txt")))
     with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
-        f.write(PAGE.format(tip=e(spec.get("tip_no", "")), topic=e(spec.get("topic", "")), caption=e(cap)))
+        f.write(PAGE.format(tip=e(spec.get("tip_no", "")), topic=e(spec.get("topic", "")), caption=e(cap), code=code))
 
 if __name__ == "__main__":
     for d in sys.argv[1:]: make(d)

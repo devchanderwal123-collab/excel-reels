@@ -2,7 +2,7 @@
 
 Two Claude scheduled tasks each make **one** new reel and push it:
 - **Morning (8:32 AM IST)**, slot `am`: id = `YYYY-MM-DD`. Category: a **formula** tip.
-- **Evening (~4:45 PM IST, email by 5 PM)**, slot `pm`: id = `YYYY-MM-DD-pm`. Category: a **shortcut, data-cleaning or MIS-report trick** (not a formula tip).
+- **Evening (email by 5 PM)**, slot `pm`: id = `YYYY-MM-DD-pm`. Since 20 Dec 2026 this is an **Apps Script app reel**: follow **EVENING_RUN.md**, not this file.
 
 Every reel also gets `cover.jpg` (the thumbnail). It is the video's first frame too. Nothing is posted automatically:
 Apps Script emails Satyam a page with Download video, Copy caption and Mark as Posted.

@@ -4,6 +4,7 @@ Owner: Satyam Chauhan (Data Analyst / MIS Automation, New Delhi). Building a **n
 **Excel / MIS tip reel per day**, fully automated except for a one-click approval.
 
 ## What is decided (don't change unless I ask)
+- **Evening reel (since 20 Dec 2026):** an Apps Script app reel in a product-launch video style, see EVENING_RUN.md. The points below describe the morning Excel reel.
 - **Style:** animated text and graphics only (no face, no screen recording). 1080x1920, 30 fps, about 35-50 sec.
   Excel green theme (#107C41), off-white background, white table cards, Poppins font, "EXCEL TIP #N" tag at the top left,
   topic tag at the top right.
