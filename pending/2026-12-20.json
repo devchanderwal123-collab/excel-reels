@@ -1,0 +1,230 @@
+{
+ "tag": "Running Total",
+ "topic": "SUM($B$2:B2) se roz ka Running Total (cumulative sale) nikalna",
+ "cover": [
+  "Aaj tak ki total sale?",
+  "Roz plus mat karo!",
+  "Running Total lagao"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Aaj tak ki total",
+    "sale kitni hui?",
+    "Roz plus mat karo!"
+   ],
+   "box": [
+    "Running Total lagao",
+    "Sirf ek SUM formula"
+   ],
+   "say": [
+    "आज तक की total sale कितनी हुई? रोज़ plus करके मत निकालो!",
+    "Running total लगाओ, सिर्फ एक SUM formula से।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Roz ki Date aur Sale",
+   "headers": [
+    "Date",
+    "Sale",
+    "Total"
+   ],
+   "rows": [
+    [
+     "01-Dec",
+     "5000",
+     ""
+    ],
+    [
+     "02-Dec",
+     "8000",
+     ""
+    ],
+    [
+     "03-Dec",
+     "3000",
+     ""
+    ],
+    [
+     "04-Dec",
+     "9000",
+     ""
+    ],
+    [
+     "05-Dec",
+     "6000",
+     ""
+    ]
+   ],
+   "note": [
+    "Har din tak ka total chahiye",
+    "Column C mein"
+   ],
+   "refs": true,
+   "say": [
+    "ये है data। रोज़ की date और उस दिन की sale।",
+    "हमें हर दिन तक का total चाहिए, column C में।"
+   ]
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "C2 mein ye likho",
+   "headers": [
+    "Date",
+    "Sale",
+    "Total"
+   ],
+   "rows": [
+    [
+     "01-Dec",
+     "5000",
+     ""
+    ],
+    [
+     "02-Dec",
+     "8000",
+     ""
+    ],
+    [
+     "03-Dec",
+     "3000",
+     ""
+    ],
+    [
+     "04-Dec",
+     "9000",
+     ""
+    ],
+    [
+     "05-Dec",
+     "6000",
+     ""
+    ]
+   ],
+   "cell": [
+    0,
+    2
+   ],
+   "text": "=SUM($B$2:B2)",
+   "result": "5000",
+   "note": "$ lagane ke liye F4 dabao",
+   "refs": true,
+   "say": [
+    "Step one। C2 में ये formula लिखो,",
+    "equal to SUM, dollar B dollar 2 से B2 तक।",
+    "Dollar लगाने के लिए F4 दबाओ। इससे शुरुआत B2 पर lock रहेगी, और range नीचे बढ़ती जाएगी।"
+   ]
+  },
+  {
+   "type": "keys",
+   "step": "Step 2",
+   "title": "C2 se C6 select karo",
+   "headers": [
+    "Date",
+    "Sale",
+    "Total"
+   ],
+   "rows": [
+    [
+     "01-Dec",
+     "5000",
+     "5000"
+    ],
+    [
+     "02-Dec",
+     "8000",
+     ""
+    ],
+    [
+     "03-Dec",
+     "3000",
+     ""
+    ],
+    [
+     "04-Dec",
+     "9000",
+     ""
+    ],
+    [
+     "05-Dec",
+     "6000",
+     ""
+    ]
+   ],
+   "sel": [
+    0,
+    2
+   ],
+   "keys": [
+    "Ctrl",
+    "D"
+   ],
+   "fill": [
+    [
+     1,
+     2,
+     "13000"
+    ],
+    [
+     2,
+     2,
+     "16000"
+    ],
+    [
+     3,
+     2,
+     "25000"
+    ],
+    [
+     4,
+     2,
+     "31000"
+    ]
+   ],
+   "done": "5 din ka total: 31000",
+   "refs": true,
+   "say": [
+    "Step two। C2 से C6 तक select करो,",
+    "और दबाओ Control plus D।",
+    "हर दिन का running total आ गया! पाँच दिन की total sale, इकतीस हज़ार।"
+   ]
+  },
+  {
+   "type": "list",
+   "big": [
+    "$B$2 = lock",
+    "B2 = aage badhega"
+   ],
+   "sub": "Kahan use karein:",
+   "items": [
+    "Month ki sale ab tak",
+    "Cash book ka total",
+    "Target kitna pura hua",
+    "Roz ka kharcha"
+   ],
+   "say": [
+    "Dollar वाला B2 lock रहता है,",
+    "और बिना dollar वाला आगे बढ़ता है!",
+    "कहाँ use करें?",
+    "Month की अब तक की sale में,",
+    "Cash book के total में,",
+    "Target कितना पूरा हुआ, ये देखने में,",
+    "और रोज़ के खर्चे में।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Aaj tak ki total sale kitni hui? Roz plus karke mat nikalo! 📈\n\nRunning Total formula:\n=SUM($B$2:B2)\n\nSteps:\n✅ C2 mein likho: =SUM($B$2:B2) → 5000\n✅ C2 se C6 select karo aur Ctrl + D dabao → 5000, 13000, 16000, 25000, 31000\n\nKaise kaam karta hai?\n$B$2 lock hai, isliye range hamesha B2 se shuru hoti hai. Doosra B2 neeche copy karne par B3, B4, B5... ban jata hai. C6 mein formula hoga =SUM($B$2:B6) → 31000.\n\nExtra tips:\n💡 B2 par cursor rakh kar F4 dabao, $ khud lag jayega (laptop par Fn + F4 lag sakta hai)\n💡 Cell ke kone mein green triangle dikhe to ghabrao mat, formula sahi hai. Ignore Error kar do.\n\nKahan use karein:\n👉 Month ki ab tak ki sale (MTD)\n👉 Cash book mein jama ya kharche ka total\n👉 Target kitna pura hua\n👉 Roz ka production ya dispatch total\n\nExcel ke sabhi versions mein chalta hai.\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #runningtotal #sumformula #excelformulas #msexcel #exceltricks #mis #misexecutive #misreport #salesreport #learnexcel #exceltutorial #hinglish #officetips",
+ "id": "2026-12-20",
+ "tip_no": 27
+}
