@@ -261,6 +261,16 @@
    "caption_file": "reels/2026-12-19-pm/caption.txt",
    "design": "bento grid | dark plum with orange and pink, plus ocean blue and yellow pop looks | glowing sales curve | look switch opening in a circle",
    "format": "A"
+  },
+  {
+   "id": "2026-12-20",
+   "tip_no": 27,
+   "tag": "Running Total",
+   "topic": "SUM($B$2:B2) se roz ka Running Total (cumulative sale) nikalna",
+   "video": "reels/2026-12-20/reel.mp4",
+   "cover": "reels/2026-12-20/cover.jpg",
+   "page": "reels/2026-12-20/",
+   "caption_file": "reels/2026-12-20/caption.txt"
   }
  ]
 }

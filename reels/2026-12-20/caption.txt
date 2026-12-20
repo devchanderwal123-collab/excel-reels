@@ -1,0 +1,28 @@
+Aaj tak ki total sale kitni hui? Roz plus karke mat nikalo! 📈
+
+Running Total formula:
+=SUM($B$2:B2)
+
+Steps:
+✅ C2 mein likho: =SUM($B$2:B2) → 5000
+✅ C2 se C6 select karo aur Ctrl + D dabao → 5000, 13000, 16000, 25000, 31000
+
+Kaise kaam karta hai?
+$B$2 lock hai, isliye range hamesha B2 se shuru hoti hai. Doosra B2 neeche copy karne par B3, B4, B5... ban jata hai. C6 mein formula hoga =SUM($B$2:B6) → 31000.
+
+Extra tips:
+💡 B2 par cursor rakh kar F4 dabao, $ khud lag jayega (laptop par Fn + F4 lag sakta hai)
+💡 Cell ke kone mein green triangle dikhe to ghabrao mat, formula sahi hai. Ignore Error kar do.
+
+Kahan use karein:
+👉 Month ki ab tak ki sale (MTD)
+👉 Cash book mein jama ya kharche ka total
+👉 Target kitna pura hua
+👉 Roz ka production ya dispatch total
+
+Excel ke sabhi versions mein chalta hai.
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #runningtotal #sumformula #excelformulas #msexcel #exceltricks #mis #misexecutive #misreport #salesreport #learnexcel #exceltutorial #hinglish #officetips
