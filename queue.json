@@ -271,6 +271,18 @@
    "cover": "reels/2026-12-20/cover.jpg",
    "page": "reels/2026-12-20/",
    "caption_file": "reels/2026-12-20/caption.txt"
+  },
+  {
+   "id": "2026-12-20-pm",
+   "tip_no": 28,
+   "tag": "Stock App",
+   "topic": "Google Sheet + Apps Script se godown ka live stock app",
+   "design": "warehouse racks | midnight blue with mint, sky, violet and amber | boxes stacked on shelves | lamp beam swings to the chosen rack",
+   "format": "C",
+   "video": "reels/2026-12-20-pm/reel.mp4",
+   "cover": "reels/2026-12-20-pm/cover.jpg",
+   "page": "reels/2026-12-20-pm/",
+   "caption_file": "reels/2026-12-20-pm/caption.txt"
   }
  ]
 }
