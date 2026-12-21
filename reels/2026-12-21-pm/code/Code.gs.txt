@@ -1,0 +1,29 @@
+// Hazri Wall - Attendance app, Google Sheets + Apps Script
+// Sheet ka tab: Attendance | Row 1 headers: Date, Name, Team, Status (P / A / L), In Time
+var SHEET_ID = 'YOUR_SHEET_ID';
+var TAB_NAME = 'Attendance';
+
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Index')
+    .setTitle('Hazri Wall')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+function getAttendance() {
+  var sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName(TAB_NAME);
+  if (!sh) throw new Error('Tab nahi mila: ' + TAB_NAME);
+  var v = sh.getDataRange().getValues();
+  var tz = Session.getScriptTimeZone();
+  var out = [];
+  for (var i = 1; i < v.length; i++) {
+    if (!(v[i][0] instanceof Date) || String(v[i][1]).trim() === '') continue; // khali row
+    var st = String(v[i][3]).trim().toUpperCase().charAt(0);
+    if (st === '' || 'PAL'.indexOf(st) < 0) st = 'A';
+    var tin = v[i][4] instanceof Date ? Utilities.formatDate(v[i][4], tz, 'HH:mm') : String(v[i][4]);
+    out.push([
+      Utilities.formatDate(v[i][0], tz, 'yyyy-MM-dd'),
+      String(v[i][1]), String(v[i][2]), st, st === 'P' ? tin : ''
+    ]);
+  }
+  return out;
+}

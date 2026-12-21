@@ -1,0 +1,7 @@
+{
+ "id": "2026-12-21-pm",
+ "tip_no": 30,
+ "tag": "Attendance App",
+ "topic": "Google Sheet + Apps Script se live attendance app (Hazri Wall)",
+ "caption": "Office ki hazri ab register mein nahi, ek live wall par 👀 Google Sheet + Apps Script se bana attendance app, bilkul free.\n\nKaise banega:\n1️⃣ Google Sheet mein tab \"Attendance\": Date, Name, Team, Status (P/A/L), In Time\n2️⃣ Extensions > Apps Script mein Code.gs aur Index.html paste karo, SHEET_ID daalo\n3️⃣ Deploy > Web app, link team ko bhejo\n\n✅ Har bande ka ID card: IN time, LATE, ABSENT ya LEAVE ek nazar mein\n✅ Team ka button dabao, sirf us team ki hazri\n✅ Pichhle din chuno, saare ID cards palat ke us din ka haal dikhate hain\n✅ 9:30 ke baad aane walon ki Late list aur hafte ka hazri chart, phone par bhi chalta hai\n\nComment mein \"HAZRI\" likho 👇 DM mein bhej dunga.\nSave karo, kaam aayega 📌\nFollow karo @mis_tips_hindi for Google Sheets, Apps Script aur automation tips.\n\n#googlesheets #appsscript #attendance #automation #mistips #exceltips #hindi #officework #googleappsscript #hrtools"
+}

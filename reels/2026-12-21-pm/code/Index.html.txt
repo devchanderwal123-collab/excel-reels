@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--bg:#0e3b2c;--bg2:#14513c;--card:#fbf3e2;--ink:#14231c;--mut:#6f7a68;--cream:#fbf3e2;--p:#1f9d5c;--a:#ef4a2f;--l:#f2a81d;--late:#ff7a1a}
+body{font-family:'DM Sans','Segoe UI',Arial,sans-serif;background:radial-gradient(900px 600px at 15% 0%,var(--bg2),transparent),var(--bg);color:var(--cream);padding:22px 26px;min-height:100vh;font-weight:500;font-size:16px}
+h1,h2,.n,.nm{font-family:'Syne','DM Sans','Segoe UI',Arial,sans-serif}
+.top{display:flex;align-items:center;gap:14px;height:60px;margin-bottom:16px}
+h1{font-size:34px;font-weight:800;letter-spacing:-.5px;margin-right:auto}h1 i{font-style:normal;color:var(--l)}
+button{font:700 16px 'DM Sans','Segoe UI',Arial,sans-serif;cursor:pointer;border:0}
+#f{display:flex;gap:6px}
+#f button{background:transparent;color:var(--cream);padding:10px 18px;border-radius:12px;border:2px solid #2f6b54}
+#f button.on{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+#t{display:flex;background:#0a2c21;border-radius:14px;padding:5px;gap:4px}
+#t button{background:none;color:#9cc2b0;width:58px;height:44px;border-radius:10px;line-height:1.05;font-size:13px}#t button b{display:block;font:800 19px 'Syne','DM Sans',sans-serif}
+#t button.on{background:var(--l);color:var(--ink)}
+.g{display:grid;grid-template-columns:1fr 360px;gap:18px;height:710px}
+#w{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:12px;perspective:1400px}
+.id{background:var(--card);color:var(--ink);border-radius:18px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:16px 10px 0;backface-visibility:hidden}
+.id:before{content:'';position:absolute;top:8px;left:50%;width:38px;height:7px;margin-left:-19px;border-radius:9px;background:#d9ccb2}
+.av{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 20px 'DM Sans','Segoe UI',sans-serif;color:#fff;margin-top:6px;flex:none;box-shadow:inset 0 -5px 0 rgba(0,0,0,.15)}
+.nm{font-size:19px;font-weight:700;margin-top:7px;white-space:nowrap}
+.tm{font-size:13px;color:var(--mut);font-weight:600}
+.st{margin-top:auto;width:calc(100% + 20px);height:34px;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:700;font-size:15px;color:#fff;letter-spacing:.4px}
+.st.P{background:var(--p)}.st.A{background:var(--a)}.st.L{background:var(--l);color:var(--ink)}.st.LT{background:var(--late)}.st.N{background:#c9bea7;color:var(--ink)}
+.gone .av,.gone .nm{opacity:.35;filter:grayscale(1)}
+.side{display:flex;flex-direction:column;gap:14px;min-height:0}
+.c{background:#0a2c21;border-radius:22px;padding:20px 22px;position:relative}
+h2{font-size:17px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#9cc2b0;margin-bottom:8px}
+.big{background:var(--l);color:var(--ink)}.big h2{color:#5b3f04}
+.n{font-size:84px;font-weight:800;letter-spacing:-3px;line-height:.95}.n small{font-size:36px;letter-spacing:-1px;opacity:.6}
+#dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:14px}#dots i{width:15px;height:15px;border-radius:5px;background:rgba(20,35,28,.18)}#dots i.on{background:var(--ink)}
+#pct{position:absolute;right:20px;top:18px;font:800 26px 'Syne',sans-serif}
+.lt{flex:1;min-height:0}.r{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:600;font-size:17px}.r .av{width:34px;height:34px;font-size:14px;margin:0}.r em{margin-left:auto;font-style:normal;color:var(--late);font-weight:700}
+.none{color:#9cc2b0;margin-top:10px}
+#wk{display:flex;align-items:flex-end;gap:10px;height:96px}#wk div{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;font-size:13px;color:#9cc2b0;font-weight:700}
+#wk i{width:100%;border-radius:8px 8px 3px 3px;background:#2f6b54;margin-bottom:5px}#wk div.on i{background:var(--l)}#wk div.on{color:var(--cream)}
+#err{color:var(--cream);font-size:22px;padding:30px}
+@media(max-width:800px){body{padding:14px}.top{height:auto;flex-wrap:wrap;gap:10px}h1{font-size:27px}#f{order:3;flex-wrap:wrap}#f button{padding:8px 12px;font-size:14px}
+.g{grid-template-columns:1fr;height:auto}#w{grid-template-columns:repeat(2,1fr);grid-template-rows:none;grid-auto-rows:150px}.n{font-size:64px}}
+</style>
+</head>
+<body>
+<div class="top"><h1>Hazri <i>Wall</i></h1><div id="f"></div><div id="t"></div></div>
+<div class="g" id="body">
+  <div id="w"></div>
+  <div class="side">
+    <div class="c big"><h2>Aaj present</h2><div class="n" id="tot"></div><div id="pct"></div><div id="dots"></div></div>
+    <div class="c lt"><h2>Late aaye (9:30 ke baad)</h2><div id="late"></div></div>
+    <div class="c"><h2>Hafte ki hazri</h2><div id="wk"></div></div>
+  </div>
+</div>
+<script>
+var LATE = '09:30'; // <- is time ke baad aaye to Late
+var ROWS = [], PEOPLE = [], TEAMS = [], DAYS = [], team = 'All', day = '', last = null;
+var COL = ['#ef4a2f', '#2a6ff0', '#9b51e0', '#e0457b', '#1f9d5c', '#f2a81d'];
+var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+function $(id) { return document.getElementById(id); }
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function clear(id) { var b = $(id); b.textContent = ''; return b; }
+function ini(n) { var p = n.split(' '); return (p[0].charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : '')).toUpperCase(); }
+function wd(d) { var x = d.split('-'); return WD[new Date(+x[0], x[1] - 1, +x[2]).getDay()]; }
+
+// Ek team + ek din ke saare numbers
+function calc(tm, dy) {
+  var c = { day: dy, team: tm, cards: {}, present: 0, total: 0, late: [], week: {} }, i, r, cnt = {};
+  for (i = 0; i < ROWS.length; i++) {
+    r = ROWS[i];
+    if (tm !== 'All' && r[2] !== tm) continue;
+    cnt[r[0]] = cnt[r[0]] || [0, 0]; cnt[r[0]][1]++;
+    if (r[3] === 'P') cnt[r[0]][0]++;
+    if (r[0] !== dy) continue;
+    c.cards[r[1]] = { st: r[3], tin: r[4] };
+    c.total++;
+    if (r[3] === 'P') { c.present++; if (r[4] > LATE) c.late.push(r); }
+  }
+  for (i = 0; i < DAYS.length; i++) c.week[DAYS[i]] = cnt[DAYS[i]] ? cnt[DAYS[i]][0] / cnt[DAYS[i]][1] : 0;
+  c.late.sort(function (p, q) { return p[4] < q[4] ? 1 : -1; });
+  return c;
+}
+
+function card(p, info, on) {
+  var e = el('div', 'id'), a, s, txt, cls;
+  a = e.appendChild(el('div', 'av', ini(p[0]))); a.style.background = COL[TEAMS.indexOf(p[1]) % COL.length];
+  e.appendChild(el('div', 'nm', p[0]));
+  e.appendChild(el('div', 'tm', p[1]));
+  cls = info ? info.st : 'N';
+  txt = !info ? 'No entry' : info.st === 'A' ? 'ABSENT' : info.st === 'L' ? 'LEAVE' : 'IN ' + info.tin;
+  if (info && info.st === 'P' && info.tin > LATE) { cls = 'LT'; txt = 'LATE ' + info.tin; }
+  s = e.appendChild(el('div', 'st ' + cls, txt));
+  if (info && info.st === 'A') e.className = 'id gone';
+  e.style.opacity = on ? 1 : .22;
+  return e;
+}
+
+// a se b tak animate (k = 0 se 1): din badle to har ID card palat jata hai
+function draw(a, b, k) {
+  function mix(x, y) { return (x || 0) + ((y || 0) - (x || 0)) * k; }
+  var i, p, e, f, box, flip = a.day !== b.day;
+  box = clear('w');
+  for (i = 0; i < PEOPLE.length; i++) {
+    p = PEOPLE[i];
+    f = flip ? Math.max(0, Math.min(1, (k * 1.9 - i * .055) / .9)) : 1;
+    var src = f < .5 && a.day ? a : b, on = src.team === 'All' || src.team === p[1];
+    e = card(p, src.cards[p[0]], on);
+    if (!flip) e.style.opacity = (a.team === 'All' || a.team === p[1] ? 1 : .22) * (1 - k) + (on ? 1 : .22) * k;
+    if (flip && f < 1) e.style.transform = 'rotateY(' + (f < .5 ? f * 180 : f * 180 - 180) + 'deg)';
+    box.appendChild(e);
+  }
+  e = clear('tot');
+  e.appendChild(document.createTextNode(Math.round(mix(a.present, b.present))));
+  e.appendChild(el('small', '', '/' + b.total));
+  $('pct').textContent = Math.round(mix(a.total ? a.present / a.total : 0, b.total ? b.present / b.total : 0) * 100) + '%';
+  box = clear('dots');
+  for (i = 0; i < b.total; i++) box.appendChild(el('i', i < Math.round(mix(a.present, b.present)) ? 'on' : ''));
+  box = clear('late');
+  if (!b.late.length) box.appendChild(el('div', 'none', 'Koi late nahi, badhiya!'));
+  for (i = 0; i < Math.min(5, b.late.length); i++) {
+    e = box.appendChild(el('div', 'r'));
+    f = e.appendChild(el('div', 'av', ini(b.late[i][1]))); f.style.background = COL[TEAMS.indexOf(b.late[i][2]) % COL.length];
+    e.appendChild(el('span', '', b.late[i][1]));
+    e.appendChild(el('em', '', b.late[i][4]));
+  }
+  box = clear('wk');
+  for (i = 0; i < DAYS.length; i++) {
+    e = box.appendChild(el('div', DAYS[i] === b.day ? 'on' : ''));
+    f = e.appendChild(el('i')); f.style.height = Math.max(4, mix(a.week[DAYS[i]], b.week[DAYS[i]]) * 70) + 'px';
+    e.appendChild(document.createTextNode(wd(DAYS[i])));
+  }
+}
+function buttons() {
+  var box = clear('f'), list = ['All'].concat(TEAMS), i, b;
+  for (i = 0; i < list.length; i++) {
+    b = el('button', list[i] === team ? 'on' : '', list[i]);
+    b.onclick = (function (n) { return function () { pick(n, day); }; })(list[i]);
+    box.appendChild(b);
+  }
+  box = clear('t');
+  for (i = Math.max(0, DAYS.length - 3); i < DAYS.length; i++) {
+    b = el('button', DAYS[i] === day ? 'on' : '');
+    b.appendChild(el('b', '', DAYS[i].substring(8)));
+    b.appendChild(document.createTextNode(wd(DAYS[i])));
+    b.onclick = (function (n) { return function () { pick(team, n); }; })(DAYS[i]);
+    box.appendChild(b);
+  }
+}
+var ZERO = { day: '', team: 'All', cards: {}, week: {}, late: [] };
+function pick(tm, dy) {
+  team = tm; day = dy; buttons();
+  var from = last || ZERO, to = calc(tm, dy), s = null;
+  last = to;
+  function step(ts) {
+    if (last !== to) return;
+    if (s === null) s = ts;
+    var x = Math.min(1, (ts - s) / 900);
+    draw(from, to, 1 - Math.pow(1 - x, 3));
+    if (x < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+function setRows(rows) {
+  var i, seen = {};
+  ROWS = rows; PEOPLE = []; TEAMS = []; DAYS = [];
+  for (i = 0; i < rows.length; i++) {
+    if (!seen[rows[i][1]]) { seen[rows[i][1]] = 1; PEOPLE.push([rows[i][1], rows[i][2]]); }
+    if (TEAMS.indexOf(rows[i][2]) < 0) TEAMS.push(rows[i][2]);
+    if (DAYS.indexOf(rows[i][0]) < 0) DAYS.push(rows[i][0]);
+  }
+  DAYS.sort(); DAYS = DAYS.slice(-5); PEOPLE = PEOPLE.slice(0, 16);
+  day = DAYS[DAYS.length - 1] || '';
+}
+function fail(e) { clear('body').appendChild(el('div', '', 'Error: ' + e.message)).id = 'err'; }
+if (window.google && google.script) {
+  google.script.run.withSuccessHandler(function (rows) { setRows(rows); pick('All', day); }).withFailureHandler(fail).getAttendance();
+}
+</script>
+</body>
+</html>
