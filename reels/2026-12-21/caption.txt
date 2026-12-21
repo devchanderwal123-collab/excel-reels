@@ -1,0 +1,22 @@
+Sabse zyada sale kisne ki? Data sort karne ki zarurat nahi! 🏆
+
+INDEX + MATCH + MAX ka formula:
+=INDEX(A2:A6,MATCH(MAX(B2:B6),B2:B6,0))
+
+Kaise kaam karta hai:
+MAX(B2:B6) → sabse badi sale 58000
+MATCH(...,0) → uski position 2
+INDEX(A2:A6, 2) → naam Neha ✅
+
+Kahan use karo:
+👉 Top salesman / employee ka naam
+👉 Lowest ke liye MAX ki jagah MIN
+👉 Top product ya top region nikalna
+👉 Monthly MIS report mein best performer
+
+(Har Excel version mein chalta hai. Tie ho to pehla naam aata hai.)
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #indexmatch #msexcel #exceltricks #excelformulas #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #salesreport #hinglish #officetips
