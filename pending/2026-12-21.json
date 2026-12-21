@@ -1,0 +1,156 @@
+{
+ "tag": "INDEX-MATCH-MAX",
+ "topic": "INDEX + MATCH + MAX se Top Seller ka naam nikalna (sabse zyada sale kisne ki)",
+ "cover": [
+  "Sabse zyada sale",
+  "kisne ki?",
+  "1 formula mein naam!"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Sabse zyada sale",
+    "kisne ki?",
+    "Sort mat karo!"
+   ],
+   "box": [
+    "INDEX + MATCH + MAX",
+    "Seedha naam milega"
+   ],
+   "say": [
+    "सबसे ज़्यादा sale किसने की? इसके लिए data sort मत करो!",
+    "INDEX, MATCH और MAX लगाओ, सीधा नाम मिल जाएगा।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Salesman aur unki Sale",
+   "headers": [
+    "Name",
+    "Sale",
+    "Top Seller"
+   ],
+   "rows": [
+    [
+     "Amit",
+     "42000",
+     ""
+    ],
+    [
+     "Neha",
+     "58000",
+     ""
+    ],
+    [
+     "Ravi",
+     "35000",
+     ""
+    ],
+    [
+     "Pooja",
+     "51000",
+     ""
+    ],
+    [
+     "Karan",
+     "47000",
+     ""
+    ]
+   ],
+   "note": [
+    "Top seller ka naam chahiye",
+    "C2 mein, ek formula se"
+   ],
+   "refs": true,
+   "say": [
+    "ये है data। हर salesman और उसकी sale।",
+    "हमें top seller का नाम चाहिए, C2 में, एक ही formula से।"
+   ]
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "C2 mein ye likho",
+   "headers": [
+    "Name",
+    "Sale",
+    "Top Seller"
+   ],
+   "rows": [
+    [
+     "Amit",
+     "42000",
+     ""
+    ],
+    [
+     "Neha",
+     "58000",
+     ""
+    ],
+    [
+     "Ravi",
+     "35000",
+     ""
+    ],
+    [
+     "Pooja",
+     "51000",
+     ""
+    ],
+    [
+     "Karan",
+     "47000",
+     ""
+    ]
+   ],
+   "cell": [
+    0,
+    2
+   ],
+   "text": "=INDEX(A2:A6,MATCH(MAX(B2:B6),B2:B6,0))",
+   "result": "Neha",
+   "note": "Enter dabao - Neha top par!",
+   "refs": true,
+   "say": [
+    "Step one। C2 में ये formula लिखो,",
+    "equal to INDEX, A2 से A6, फिर MATCH, MAX of B2 से B6, फिर B2 से B6, और zero।",
+    "Enter दबाओ, Neha top पर है!"
+   ]
+  },
+  {
+   "type": "list",
+   "big": [
+    "MAX: sabse badi sale",
+    "MATCH: position, INDEX: naam"
+   ],
+   "sub": "Aur kahan kaam aayega:",
+   "items": [
+    "Lowest ke liye MIN lagao",
+    "Top product ya region",
+    "Data sort karna nahi padta",
+    "Har Excel version mein"
+   ],
+   "say": [
+    "MAX सबसे बड़ी sale ढूंढता है।",
+    "MATCH उसकी position बताता है, और INDEX उस position का नाम देता है।",
+    "और कहाँ काम आएगा?",
+    "सबसे कम sale के लिए MAX की जगह MIN लगाओ।",
+    "Top product या top region भी ऐसे ही निकालो।",
+    "Data sort करने की ज़रूरत नहीं।",
+    "और ये हर Excel version में चलता है।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Sabse zyada sale kisne ki? Data sort karne ki zarurat nahi! 🏆\n\nINDEX + MATCH + MAX ka formula:\n=INDEX(A2:A6,MATCH(MAX(B2:B6),B2:B6,0))\n\nKaise kaam karta hai:\nMAX(B2:B6) → sabse badi sale 58000\nMATCH(...,0) → uski position 2\nINDEX(A2:A6, 2) → naam Neha ✅\n\nKahan use karo:\n👉 Top salesman / employee ka naam\n👉 Lowest ke liye MAX ki jagah MIN\n👉 Top product ya top region nikalna\n👉 Monthly MIS report mein best performer\n\n(Har Excel version mein chalta hai. Tie ho to pehla naam aata hai.)\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #indexmatch #msexcel #exceltricks #excelformulas #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #salesreport #hinglish #officetips",
+ "id": "2026-12-21",
+ "tip_no": 29
+}
