@@ -1,0 +1,156 @@
+{
+ "tag": "MID",
+ "topic": "MID se GSTIN number se PAN nikalna (GSTIN ke 3rd se 12th character)",
+ "cover": [
+  "GSTIN se PAN",
+  "1 formula mein!",
+  "Copy-paste band"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "GSTIN se PAN chahiye?",
+    "Ek-ek copy mat karo!",
+    "MID lagao"
+   ],
+   "box": [
+    "=MID(B2,3,10)",
+    "PAN turant alag"
+   ],
+   "say": [
+    "GSTIN number से PAN चाहिए? एक-एक करके copy मत करो!",
+    "बस MID formula लगाओ, PAN तुरंत अलग हो जाएगा।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Party aur unka GSTIN",
+   "headers": [
+    "Party",
+    "GSTIN",
+    "PAN Number"
+   ],
+   "rows": [
+    [
+     "Sharma",
+     "27ABCDE1234F1Z5",
+     ""
+    ],
+    [
+     "Gupta",
+     "07AAACG2115R1Z3",
+     ""
+    ],
+    [
+     "Mehta",
+     "24AABCM4321K1ZP",
+     ""
+    ],
+    [
+     "Rao",
+     "29AAFCR7788L1Z2",
+     ""
+    ],
+    [
+     "Jain",
+     "09AAEPJ5566M1ZX",
+     ""
+    ]
+   ],
+   "note": [
+    "GSTIN ke andar PAN hai",
+    "3rd se 12th character tak"
+   ],
+   "refs": true,
+   "say": [
+    "ये है data। हर party और उसका GSTIN number।",
+    "GSTIN के अंदर ही PAN छुपा है, third से twelfth character तक।"
+   ]
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "C2 mein ye likho",
+   "headers": [
+    "Party",
+    "GSTIN",
+    "PAN Number"
+   ],
+   "rows": [
+    [
+     "Sharma",
+     "27ABCDE1234F1Z5",
+     ""
+    ],
+    [
+     "Gupta",
+     "07AAACG2115R1Z3",
+     ""
+    ],
+    [
+     "Mehta",
+     "24AABCM4321K1ZP",
+     ""
+    ],
+    [
+     "Rao",
+     "29AAFCR7788L1Z2",
+     ""
+    ],
+    [
+     "Jain",
+     "09AAEPJ5566M1ZX",
+     ""
+    ]
+   ],
+   "cell": [
+    0,
+    2
+   ],
+   "text": "=MID(B2,3,10)",
+   "result": "ABCDE1234F",
+   "note": "Enter dabao - PAN mil gaya!",
+   "refs": true,
+   "say": [
+    "Step one। C2 में ये formula लिखो,",
+    "equal to MID, B2, three, ten।",
+    "Enter दबाओ, PAN मिल गया! अब नीचे तक drag कर दो।"
+   ]
+  },
+  {
+   "type": "list",
+   "big": [
+    "3: kahan se shuru",
+    "10: kitne character"
+   ],
+   "sub": "Aur kahan kaam aayega:",
+   "items": [
+    "State code: =LEFT(B2,2)",
+    "Invoice no. se year",
+    "Employee code se dept",
+    "Har Excel version mein"
+   ],
+   "say": [
+    "Three मतलब third character से शुरू करो।",
+    "और ten मतलब दस character उठाओ।",
+    "और कहाँ काम आएगा?",
+    "State code के लिए LEFT, B2, two लगाओ।",
+    "Invoice number से year निकालो।",
+    "Employee code से department निकालो।",
+    "और ये हर Excel version में चलता है।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "GSTIN se PAN nikalna hai? Ek-ek copy-paste band karo! 🧾\n\nGSTIN ke 15 characters mein PAN chhupa hota hai (3rd se 12th character tak).\n\nFormula:\n=MID(B2,3,10)\n\nKaise kaam karta hai:\nB2 → GSTIN wala cell\n3 → 3rd character se shuru\n10 → 10 characters uthao\n27ABCDE1234F1Z5 → ABCDE1234F ✅\n\nKahan use karo:\n👉 Party master mein PAN column bharna\n👉 State code: =LEFT(B2,2) → 27\n👉 Invoice number se year ya series nikalna\n👉 Employee / product code se department nikalna\n\n(Har Excel version mein chalta hai. Formula neeche drag karo, sab rows ka PAN aa jayega.)\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #msexcel #exceltricks #excelformulas #gst #gstin #pan #mis #misexecutive #accountant #learnexcel #exceltutorial #hinglish #officetips",
+ "id": "2026-12-22",
+ "tip_no": 31
+}
