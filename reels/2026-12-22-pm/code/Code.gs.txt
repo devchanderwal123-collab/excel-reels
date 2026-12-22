@@ -1,0 +1,61 @@
+// Kharcha Bill - Google Sheets + Apps Script
+// Tab "Kharcha": Date, Item, Category, Amount | Tab "Budget": Category, Limit
+var SHEET_ID = 'YOUR_SHEET_ID';
+
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Index')
+    .setTitle('Kharcha Bill')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+function tab(name) {
+  var sh = SpreadsheetApp.openById(SHEET_ID)
+    .getSheetByName(name);
+  if (!sh) throw new Error('Tab nahi mila: ' + name);
+  return sh;
+}
+
+function getKharcha() {
+  var rows = tab('Kharcha').getDataRange().getValues();
+  rows.shift();
+  var lim = tab('Budget').getDataRange().getValues();
+  lim.shift();
+  var budget = {};
+  lim.forEach(function (r) {
+    budget[String(r[0])] = Number(r[1]) || 0;
+  });
+  return { items: rows.filter(hasItem).map(toBill),
+    budget: budget };
+}
+
+function toBill(r) {
+  return {
+    date: dateText(r[0]), item: String(r[1]),
+    cat: String(r[2]), amt: Number(r[3]) || 0
+  };
+}
+
+function addKharcha(item, cat, amt) {
+  item = String(item || '').trim(); cat = String(cat || '').trim();
+  amt = Number(amt);
+  if (!item || !cat) throw new Error('Item aur category bharo');
+  if (!(amt > 0) || amt > 10000000) throw new Error('Amount sahi nahi');
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    tab('Kharcha')
+      .appendRow([new Date(), item, cat, amt]);
+  } finally {
+    lock.releaseLock();
+  }
+  return getKharcha();
+}
+
+function dateText(d) {
+  if (!(d instanceof Date)) return String(d);
+  return Utilities.formatDate(d, Session.getScriptTimeZone(), 'dd MMM');
+}
+
+function hasItem(r) {
+  return String(r[1]).trim() !== '';
+}

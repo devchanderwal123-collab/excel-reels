@@ -1,0 +1,17 @@
+Kharcha likho, bill khud print ho jaata hai 🧾 Budget paar hua toh laal mohar lag jaati hai!
+
+Kaise banaye:
+1️⃣ Google Sheet mein 2 tab banao: Kharcha (Date, Item, Category, Amount) aur Budget (Category, Limit)
+2️⃣ Extensions > Apps Script mein Code.gs aur Index.html paste karo, SHEET_ID daalo
+3️⃣ Deploy > Web app, link phone pe kholo
+
+✅ Category dabao, us category ka bill turant print
+✅ Naya kharcha form se seedha Sheet mein jud jaata hai
+✅ Budget ka meter: kitna % use hua, kitna bacha
+✅ Budget paar hote hi "BUDGET PAAR" mohar
+
+Comment mein "KHARCHA" likho 👇 DM mein bhej dunga.
+Save karo, kaam aayega 📌
+Follow @mis_tips_hindi for Google Sheets, Apps Script aur automation tips.
+
+#googlesheets #appsscript #expensetracker #kharcha #budget #automation #exceltips #hinglish #misexecutive #productivity

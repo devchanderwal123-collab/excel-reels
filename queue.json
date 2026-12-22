@@ -315,6 +315,18 @@
    "cover": "reels/2026-12-22/cover.jpg",
    "page": "reels/2026-12-22/",
    "caption_file": "reels/2026-12-22/caption.txt"
+  },
+  {
+   "id": "2026-12-22-pm",
+   "tip_no": 32,
+   "tag": "Expense Bill App",
+   "topic": "Kharcha Bill: Google Sheet expense tracker jo live receipt print karta hai",
+   "design": "thermal receipt column | wine burgundy with ivory paper, saffron and teal | receipt printing out of a slot with a budget gauge | red BUDGET PAAR rubber stamp slams on the bill",
+   "format": "C",
+   "video": "reels/2026-12-22-pm/reel.mp4",
+   "cover": "reels/2026-12-22-pm/cover.jpg",
+   "page": "reels/2026-12-22-pm/",
+   "caption_file": "reels/2026-12-22-pm/caption.txt"
   }
  ]
 }

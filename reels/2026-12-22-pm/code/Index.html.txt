@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,800;1,700;1,900&family=Outfit:wght@500;600;700;800&family=Azeret+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--ivory:#fbf3e2;--saf:#ff9f1c;--teal:#2dd4bf;--red:#e2273d;--mut:#e7b9c4}
+body{font-family:'Outfit','Segoe UI',Arial,sans-serif;font-weight:600;font-size:18px;color:#fff4f0;min-height:100vh;display:flex;gap:16px;padding:16px;position:relative;overflow-x:hidden;
+background:radial-gradient(520px 380px at 52% 0,#ff9f1c3a,transparent 70%),radial-gradient(600px 500px at 0 100%,#2dd4bf22,transparent 70%),linear-gradient(170deg,#3b0a1d,#24060f 70%)}
+.side{width:196px;flex:none;display:flex;flex-direction:column}
+h1{font:italic 900 34px/1 'Fraunces',Georgia,serif;letter-spacing:-.8px;margin:6px 4px 22px}h1 b{display:block;color:var(--saf);font-style:normal;font-weight:800}
+.side button{display:block;width:100%;text-align:left;font:700 21px 'Outfit','Segoe UI',Arial,sans-serif;color:#ffe9ee;background:#ffffff10;border:0;border-radius:6px 18px 18px 6px;padding:12px 14px 11px 20px;margin-bottom:10px;cursor:pointer;position:relative;border-left:6px solid var(--c)}
+.side button small{display:block;font:500 15px 'Azeret Mono',monospace;color:var(--mut);margin-top:3px}
+.side button.on{background:var(--ivory);color:#3b0a1d}.side button.on small{color:#7a4a55}
+.mid{flex:1;min-width:0;position:relative}
+.slot{height:34px;border-radius:17px;background:linear-gradient(#120208,#4a1428);box-shadow:inset 0 -3px 0 #ff9f1c66,0 10px 24px #0008;position:relative;z-index:2}
+.slot:after{content:'';position:absolute;left:40px;right:40px;top:16px;height:5px;border-radius:3px;background:#000}
+.wrap{position:absolute;left:26px;right:26px;top:20px;bottom:0;overflow:hidden}
+.paper{background:var(--ivory);color:#2b1218;font-family:'Azeret Mono',monospace;font-weight:500;font-size:19px;padding:30px 30px 34px;position:relative;box-shadow:0 22px 40px #0007;
+background-image:linear-gradient(90deg,#00000008 1px,transparent 1px);background-size:6px 100%}
+.paper:after{content:'';position:absolute;left:0;right:0;bottom:-14px;height:14px;background:linear-gradient(-45deg,transparent 10px,var(--ivory) 0) 0 0/20px 14px,linear-gradient(45deg,transparent 10px,var(--ivory) 0) 0 0/20px 14px}
+.hd{text-align:center;font-weight:800;font-size:22px;letter-spacing:4px}.sub{text-align:center;color:#8a5d66;font-size:16px;margin-top:4px}
+.dash{border-top:2px dashed #2b121855;margin:14px 0}
+.ln{display:flex;gap:14px;line-height:38px;white-space:nowrap}.ln span:first-child{color:#8a5d66;width:72px;flex:none}.ln span:nth-child(2){flex:1;overflow:hidden;text-overflow:ellipsis}.ln b{font-weight:700}
+.ln.new{background:#ff9f1c40;margin:0 -10px;padding:0 10px}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:28px}
+.bud{display:flex;justify-content:space-between;color:#8a5d66;font-size:17px;margin-top:6px}
+.bar{height:26px;margin-top:16px;background:repeating-linear-gradient(90deg,#2b1218 0 3px,transparent 3px 5px,#2b1218 5px 6px,transparent 6px 10px);opacity:.75}
+.stamp{position:absolute;right:30px;top:250px;background:#fbf3e2e6;box-shadow:0 0 0 4px #fbf3e2e6;border:6px solid var(--red);color:var(--red);font:italic 900 46px/1 'Fraunces',Georgia,serif;padding:10px 20px;border-radius:12px;transform:rotate(-12deg);opacity:0;text-align:center}
+.stamp small{display:block;font:800 21px 'Azeret Mono',monospace;letter-spacing:2px;margin-top:4px}
+.right{width:282px;flex:none;display:flex;flex-direction:column;gap:14px}
+.card{background:#ffffff12;border:1px solid #ffffff22;border-radius:26px 26px 26px 6px;padding:16px 20px}
+.card p{color:var(--mut);font-size:18px}
+.big{white-space:nowrap;font:800 44px/1.1 'Fraunces',Georgia,serif;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
+#gauge{display:block;width:100%;height:118px}
+svg text{font-family:'Fraunces',Georgia,serif}
+form{display:flex;flex-direction:column;gap:9px;flex:1}
+input,select{font:600 19px 'Outfit','Segoe UI',Arial,sans-serif;background:#ffffff14;border:1px solid #ffffff33;color:#fff;border-radius:12px;padding:10px 12px;width:100%}
+select option{color:#000}
+form .row{display:flex;gap:9px}
+#add{margin-top:auto;font:800 20px 'Outfit','Segoe UI',Arial,sans-serif;border:0;border-radius:14px;padding:13px;background:var(--saf);color:#2b0a00;cursor:pointer}
+#toast{position:absolute;left:50%;top:22px;transform:translate(-50%,-90px);background:#fff;color:#3b0a1d;font-weight:800;font-size:22px;border-radius:40px;padding:14px 28px;box-shadow:0 16px 44px #0008;opacity:0;white-space:nowrap;z-index:5}
+@media(max-width:800px){body{flex-direction:column}.side,.right{width:100%}.side nav{display:flex;flex-wrap:wrap;gap:8px}.side button{width:auto;margin:0}.mid{min-height:640px}#toast{font-size:16px;position:fixed}}
+</style>
+</head>
+<body>
+<div class="side"><h1>Kharcha<b>Bill</b></h1><nav id="nav"></nav></div>
+<div class="mid"><div class="slot"></div><div class="wrap"><div class="paper" id="paper">
+  <div class="hd">KHARCHA BILL</div><div class="sub" id="pcat">Sab kharche</div><div class="dash"></div>
+  <div id="lines"></div><div class="dash"></div>
+  <div class="tot"><span>TOTAL</span><span id="ptot">0</span></div>
+  <div class="bud"><span id="plim">Budget 0</span><span id="pleft">Bacha 0</span></div>
+  <div class="bar"></div>
+  <div class="stamp" id="stamp">BUDGET PAAR!<small id="sover">+0</small></div>
+</div></div></div>
+<div class="right">
+  <div class="card"><p>Is mahine kharcha</p><div class="big" id="tot">0</div></div>
+  <div class="card"><p>Budget use hua</p><svg id="gauge" viewBox="0 0 240 118"></svg></div>
+  <form class="card" id="form" autocomplete="off"><p>Naya kharcha</p>
+    <input id="fi" placeholder="Kya liya?" maxlength="40">
+    <div class="row"><input id="fa" type="number" placeholder="Rs"><select id="fc"></select></div>
+    <button id="add" type="submit">Bill mein jodo</button></form>
+</div>
+<div id="toast"></div>
+<script>
+var ITEMS = [], BUD = {}, CATS = [], cat = 'All', last = null;
+var COL = ['#ff9f1c', '#2dd4bf', '#ff6b9a', '#a3e635'];
+// show: 0-1, film/loading ke liye. boot = panel, fill = bill print, stamp = budget paar ki mohar, form = naya kharcha box
+var show = { boot: 1, fill: 1, stamp: 1, form: 1 };
+
+function $(id) { return document.getElementById(id); }
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function cl(x) { return Math.max(0, Math.min(1, x)); }
+function rs(n) { return 'Rs ' + Math.round(n).toLocaleString('en-IN'); }
+
+function calc(c) {
+  var o = { cat: c, total: 0, limit: 0, list: [] }, i;
+  for (i = 0; i < ITEMS.length; i++) if (c === 'All' || ITEMS[i].cat === c) { o.total += ITEMS[i].amt; o.list.push(ITEMS[i]); }
+  for (i = 0; i < CATS.length; i++) if (c === 'All' || CATS[i] === c) o.limit += BUD[CATS[i]] || 0;
+  o.list = o.list.slice().reverse(); // naya kharcha sabse upar
+  o.over = o.limit > 0 && o.total > o.limit;
+  return o;
+}
+
+function gauge(p, col) {
+  var s = $('gauge'), a = Math.PI * (1 - cl(p)), x = 120 + 92 * Math.cos(a), y = 108 - 92 * Math.sin(a), n;
+  s.textContent = '';
+  function sv(tag, at, text) { var e = document.createElementNS('http://www.w3.org/2000/svg', tag), k; for (k in at) e.setAttribute(k, at[k]); if (text !== undefined) e.textContent = text; s.appendChild(e); return e; }
+  sv('path', { d: 'M28 108 A92 92 0 0 1 212 108', fill: 'none', stroke: '#ffffff22', 'stroke-width': 22, 'stroke-linecap': 'round' });
+  if (p > 0.005) sv('path', { d: 'M28 108 A92 92 0 0 1 ' + x.toFixed(1) + ' ' + y.toFixed(1), fill: 'none', stroke: col, 'stroke-width': 22, 'stroke-linecap': 'round' });
+  for (n = 0; n <= 4; n++) { a = Math.PI * (1 - n / 4); sv('circle', { cx: 120 + 92 * Math.cos(a), cy: 108 - 92 * Math.sin(a), r: 2.5, fill: '#2b0a12' }); }
+  sv('text', { x: 120, y: 104, 'text-anchor': 'middle', fill: '#fff', style: 'font-size:46px;font-weight:800' }, Math.round(p * 100) + '%');
+}
+
+// a -> b, k = 0..1 (category badalne par bill dobara print hota hai)
+function draw(a, b, k) {
+  var i, e, box = $('lines'), f = cl(show.fill), pr = a.cat !== b.cat ? k : 1;
+  function mix(x, y) { return (x + (y - x) * k) * f; }
+  $('pcat').textContent = b.cat === 'All' ? 'Sab kharche' : 'Category: ' + b.cat;
+  box.textContent = '';
+  for (i = 0; i < Math.min(7, b.list.length); i++) {
+    e = el('div', 'ln' + (b.list.length > a.list.length && a.cat === b.cat && i === 0 ? ' new' : ''));
+    e.appendChild(el('span', '', b.list[i].date)); e.appendChild(el('span', '', b.list[i].item)); e.appendChild(el('b', '', rs(b.list[i].amt)));
+    e.style.opacity = cl(f * 8 - i * .9 - 0.5) * (/new/.test(e.className) ? cl(k * 2) : 1); box.appendChild(e);
+  }
+  $('ptot').textContent = rs(mix(a.total, b.total));
+  $('plim').textContent = 'Budget ' + rs(b.limit);
+  $('pleft').textContent = b.over ? 'Upar ' + rs(b.total - b.limit) : 'Bacha ' + rs(b.limit - b.total);
+  var pp = $('paper'), h = pp.offsetHeight;
+  pp.style.transform = 'translateY(' + (-(h + 20) * (1 - Math.min(pr, f))) + 'px)';
+  var sk = b.over ? cl(show.stamp) * (a.over && a.cat === b.cat ? 1 : cl((k - .35) / .65)) : 0, st = $('stamp');
+  st.style.opacity = sk > 0 ? cl(sk * 3) * .92 : 0;
+  st.style.transform = 'rotate(-12deg) scale(' + (1 + 1.6 * Math.pow(1 - sk, 2)) + ')';
+  $('sover').textContent = '+' + rs(b.total - b.limit);
+  var all = calc('All');
+  $('tot').textContent = rs(all.total * f);
+  var p = b.limit ? mix(a.total / (a.limit || 1), b.total / b.limit) : 0;
+  gauge(p, p > 1 ? '#ff4d63' : p > .8 ? '#ff9f1c' : '#2dd4bf');
+  $('form').style.opacity = .15 + .85 * cl(show.form);
+}
+
+function buttons() {
+  var box = $('nav'), list = ['All'].concat(CATS), i, b, o;
+  box.textContent = '';
+  for (i = 0; i < list.length; i++) {
+    o = calc(list[i]);
+    b = el('button', list[i] === cat ? 'on' : '', list[i] === 'All' ? 'Sab' : list[i]);
+    b.style.setProperty('--c', i ? COL[(i - 1) % 4] : '#fff');
+    b.appendChild(el('small', '', Math.round(o.total / 100) / 10 + 'k / ' + Math.round(o.limit / 100) / 10 + 'k'));
+    b.style.opacity = .3 + .7 * cl(show.boot);
+    b.onclick = (function (n) { return function () { pick(n); }; })(list[i]);
+    box.appendChild(b);
+  }
+  var s = $('fc'), keep = s.value; s.textContent = '';
+  for (i = 0; i < CATS.length; i++) s.appendChild(el('option', '', CATS[i]));
+  if (keep) s.value = keep;
+}
+function pick(n, from) {
+  cat = n; buttons();
+  var to = calc(n), s = null; from = from || last || calc('All'); last = to;
+  function step(ts) {
+    if (last !== to) return;
+    if (s === null) s = ts;
+    var x = Math.min(1, (ts - s) / 900);
+    draw(from, to, 1 - Math.pow(1 - x, 3));
+    if (x < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+function toast(text, k) { var t = $('toast'); t.textContent = text; t.style.opacity = k; t.style.transform = 'translate(-50%,' + (-90 * (1 - k)) + 'px)'; }
+function setRows(data) {
+  ITEMS = data.items; BUD = data.budget || {}; CATS = [];
+  var i, k;
+  for (k in BUD) if (CATS.length < 4) CATS.push(k);
+  for (i = 0; i < ITEMS.length; i++) if (CATS.indexOf(ITEMS[i].cat) < 0 && CATS.length < 4) CATS.push(ITEMS[i].cat);
+}
+function fail(e) { $('add').disabled = false; toast('Error: ' + e.message, 1); }
+$('form').onsubmit = function (ev) {
+  ev.preventDefault();
+  var it = $('fi').value.trim(), amt = Number($('fa').value), c = $('fc').value;
+  if (!it || !(amt > 0)) { toast('Item aur amount bharo', 1); return; }
+  if (!(window.google && google.script)) return;
+  $('add').disabled = true;
+  google.script.run.withSuccessHandler(function (data) {
+    var before = calc(c);
+    $('add').disabled = false; $('fi').value = ''; $('fa').value = '';
+    setRows(data); pick(c, cat === c ? before : null);
+    toast('Bill mein jud gaya: ' + it, 1); setTimeout(function () { toast('', 0); }, 2500);
+  }).withFailureHandler(fail).addKharcha(it, c, amt);
+};
+if (window.google && google.script) {
+  google.script.run.withSuccessHandler(function (data) { setRows(data); pick('All'); }).withFailureHandler(fail).getKharcha();
+}
+</script>
+</body>
+</html>

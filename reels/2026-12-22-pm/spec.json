@@ -1,0 +1,7 @@
+{
+ "id": "2026-12-22-pm",
+ "tip_no": 32,
+ "tag": "Expense Bill App",
+ "topic": "Kharcha Bill: Google Sheet expense tracker jo live receipt print karta hai",
+ "caption": "Kharcha likho, bill khud print ho jaata hai 🧾 Budget paar hua toh laal mohar lag jaati hai!\n\nKaise banaye:\n1️⃣ Google Sheet mein 2 tab banao: Kharcha (Date, Item, Category, Amount) aur Budget (Category, Limit)\n2️⃣ Extensions > Apps Script mein Code.gs aur Index.html paste karo, SHEET_ID daalo\n3️⃣ Deploy > Web app, link phone pe kholo\n\n✅ Category dabao, us category ka bill turant print\n✅ Naya kharcha form se seedha Sheet mein jud jaata hai\n✅ Budget ka meter: kitna % use hua, kitna bacha\n✅ Budget paar hote hi \"BUDGET PAAR\" mohar\n\nComment mein \"KHARCHA\" likho 👇 DM mein bhej dunga.\nSave karo, kaam aayega 📌\nFollow @mis_tips_hindi for Google Sheets, Apps Script aur automation tips.\n\n#googlesheets #appsscript #expensetracker #kharcha #budget #automation #exceltips #hinglish #misexecutive #productivity"
+}
