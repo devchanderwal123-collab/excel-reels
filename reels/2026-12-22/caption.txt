@@ -1,0 +1,25 @@
+GSTIN se PAN nikalna hai? Ek-ek copy-paste band karo! 🧾
+
+GSTIN ke 15 characters mein PAN chhupa hota hai (3rd se 12th character tak).
+
+Formula:
+=MID(B2,3,10)
+
+Kaise kaam karta hai:
+B2 → GSTIN wala cell
+3 → 3rd character se shuru
+10 → 10 characters uthao
+27ABCDE1234F1Z5 → ABCDE1234F ✅
+
+Kahan use karo:
+👉 Party master mein PAN column bharna
+👉 State code: =LEFT(B2,2) → 27
+👉 Invoice number se year ya series nikalna
+👉 Employee / product code se department nikalna
+
+(Har Excel version mein chalta hai. Formula neeche drag karo, sab rows ka PAN aa jayega.)
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #msexcel #exceltricks #excelformulas #gst #gstin #pan #mis #misexecutive #accountant #learnexcel #exceltutorial #hinglish #officetips
