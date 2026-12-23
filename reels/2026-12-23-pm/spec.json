@@ -1,0 +1,7 @@
+{
+ "id": "2026-12-23-pm",
+ "tip_no": 34,
+ "tag": "Parcel Board",
+ "topic": "Apps Script se Parcel Board: har order ka live delivery status, ek click mein Delivered",
+ "caption": "Har parcel kahan hai? Ab Google Sheet khud batayegi 📦\n\nBas 3 steps:\n1️⃣ Sheet mein orders likho (Order ID, Customer, City, Item, Amount, Status)\n2️⃣ Apps Script mein code paste karo\n3️⃣ Deploy > Web app, link rider aur team ko bhej do\n\n✅ 4 lanes: Pack ho gaya, Raste mein, Aaj pahunchega, Pahunch gaya\n✅ City filter se ek click mein board badlo\n✅ \"Deliver\" dabao, Sheet mein Status khud Delivered ho jata hai\n✅ Live % delivered aur raste mein ka maal, phone par bhi\n\nComment mein \"PARCEL\" likho 👇 DM mein bhej dunga.\nSave karo, kaam aayega 📌\nFollow karo Google Sheets, Apps Script aur automation ke aise aur tools ke liye.\n\n#googlesheets #appsscript #ordertracking #deliverytracker #automation #smallbusiness #ecommerce #exceltips #nocode #hinglish"
+}

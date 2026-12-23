@@ -337,6 +337,18 @@
    "cover": "reels/2026-12-23/cover.jpg",
    "page": "reels/2026-12-23/",
    "caption_file": "reels/2026-12-23/caption.txt"
+  },
+  {
+   "id": "2026-12-23-pm",
+   "tip_no": 34,
+   "tag": "Parcel Board",
+   "topic": "Apps Script se Parcel Board: har order ka live delivery status, ek click mein Delivered",
+   "design": "kanban lanes | electric cobalt with cream ticket cards, lime and coral | parcel ticket cards moving through 4 delivery lanes with route dots | ticket card flies from Aaj pahunchega lane to Pahunch gaya lane while its route fills",
+   "format": "A",
+   "video": "reels/2026-12-23-pm/reel.mp4",
+   "cover": "reels/2026-12-23-pm/cover.jpg",
+   "page": "reels/2026-12-23-pm/",
+   "caption_file": "reels/2026-12-23-pm/caption.txt"
   }
  ]
 }

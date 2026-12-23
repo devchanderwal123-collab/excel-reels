@@ -1,0 +1,17 @@
+Har parcel kahan hai? Ab Google Sheet khud batayegi 📦
+
+Bas 3 steps:
+1️⃣ Sheet mein orders likho (Order ID, Customer, City, Item, Amount, Status)
+2️⃣ Apps Script mein code paste karo
+3️⃣ Deploy > Web app, link rider aur team ko bhej do
+
+✅ 4 lanes: Pack ho gaya, Raste mein, Aaj pahunchega, Pahunch gaya
+✅ City filter se ek click mein board badlo
+✅ "Deliver" dabao, Sheet mein Status khud Delivered ho jata hai
+✅ Live % delivered aur raste mein ka maal, phone par bhi
+
+Comment mein "PARCEL" likho 👇 DM mein bhej dunga.
+Save karo, kaam aayega 📌
+Follow karo Google Sheets, Apps Script aur automation ke aise aur tools ke liye.
+
+#googlesheets #appsscript #ordertracking #deliverytracker #automation #smallbusiness #ecommerce #exceltips #nocode #hinglish

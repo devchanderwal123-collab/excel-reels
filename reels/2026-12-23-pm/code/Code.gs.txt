@@ -1,0 +1,52 @@
+// Parcel Board - Google Sheets + Apps Script
+// Sheet ka tab: Orders | Row 1 headers: Order ID, Customer, City, Item, Amount, Status, Date
+// Status: Packed / Shipped / Out for delivery / Delivered
+var SHEET_ID = 'YOUR_SHEET_ID';
+var TAB_NAME = 'Orders';
+
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Index')
+    .setTitle('Parcel Board')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+function sheet_() {
+  var sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName(TAB_NAME);
+  if (!sh) throw new Error('Tab nahi mila: ' + TAB_NAME);
+  return sh;
+}
+
+function getOrders() {
+  var v = sheet_().getDataRange().getValues();
+  var out = [];
+  for (var i = 1; i < v.length; i++) {
+    if (!String(v[i][0]).trim()) continue; // khali row
+    var d = v[i][6];
+    out.push([
+      String(v[i][0]).trim(), String(v[i][1]), String(v[i][2]), String(v[i][3]),
+      Number(v[i][4]) || 0, String(v[i][5]).trim(),
+      d instanceof Date ? Utilities.formatDate(d, Session.getScriptTimeZone(), 'yyyy-MM-dd') : String(d)
+    ]);
+  }
+  return out;
+}
+
+// Parcel pahunch gaya: Status column mein "Delivered" likho
+function markDelivered(id) {
+  id = String(id || '').trim();
+  if (!/^[A-Za-z0-9-]{1,20}$/.test(id)) throw new Error('Galat Order ID');
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sh = sheet_(), v = sh.getDataRange().getValues();
+    for (var i = 1; i < v.length; i++) {
+      if (String(v[i][0]).trim() === id) {
+        sh.getRange(i + 1, 6).setValue('Delivered');
+        return getOrders();
+      }
+    }
+    throw new Error('Order nahi mila: ' + id);
+  } finally {
+    lock.releaseLock();
+  }
+}
