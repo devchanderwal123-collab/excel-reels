@@ -327,6 +327,16 @@
    "cover": "reels/2026-12-22-pm/cover.jpg",
    "page": "reels/2026-12-22-pm/",
    "caption_file": "reels/2026-12-22-pm/caption.txt"
+  },
+  {
+   "id": "2026-12-23",
+   "tip_no": 33,
+   "tag": "AVERAGEIFS",
+   "topic": "AVERAGEIFS se Region-wise average sale nikalna (condition ke saath average)",
+   "video": "reels/2026-12-23/reel.mp4",
+   "cover": "reels/2026-12-23/cover.jpg",
+   "page": "reels/2026-12-23/",
+   "caption_file": "reels/2026-12-23/caption.txt"
   }
  ]
 }

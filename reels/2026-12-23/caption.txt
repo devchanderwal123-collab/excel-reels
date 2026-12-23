@@ -1,0 +1,26 @@
+Region-wise average chahiye? Calculator se jod-bhaag band karo! 📊
+
+AVERAGEIFS condition ke saath average nikalta hai.
+
+Formula:
+=AVERAGEIFS(B:B,A:A,A2)
+
+Kaise kaam karta hai:
+B:B → jiska average chahiye (Sales)
+A:A → condition wala column (Region)
+A2 → condition (North)
+North: (1200+1500+900)/3 = 1200 ✅
+South: (800+1000)/2 = 900 ✅
+
+Kahan use karo:
+👉 Salesman-wise average order value
+👉 Product-wise average rate
+👉 Department-wise average salary
+👉 Month-wise average kharcha
+
+(Excel 2007 se har version mein chalta hai. Aur conditions chahiye to pairs jodte jao: range, condition.)
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #msexcel #exceltricks #excelformulas #averageifs #mis #misexecutive #salesreport #accountant #learnexcel #exceltutorial #hinglish #officetips
