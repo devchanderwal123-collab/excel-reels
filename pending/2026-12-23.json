@@ -1,0 +1,230 @@
+{
+ "tag": "AVERAGEIFS",
+ "topic": "AVERAGEIFS se Region-wise average sale nikalna (condition ke saath average)",
+ "cover": [
+  "Region ka average?",
+  "Calculator band!",
+  "AVERAGEIFS lagao"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Region-wise average",
+    "chahiye?",
+    "Calculator band karo!"
+   ],
+   "box": [
+    "Use karo AVERAGEIFS",
+    "Average turant"
+   ],
+   "say": [
+    "Region-wise average sale चाहिए? Calculator से जोड़-भाग मत करो!",
+    "Use करो AVERAGEIFS, average तुरंत मिल जाएगा।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Region aur Sales",
+   "headers": [
+    "Region",
+    "Sales",
+    "Avg Sale"
+   ],
+   "rows": [
+    [
+     "North",
+     "1200",
+     ""
+    ],
+    [
+     "South",
+     "800",
+     ""
+    ],
+    [
+     "North",
+     "1500",
+     ""
+    ],
+    [
+     "South",
+     "1000",
+     ""
+    ],
+    [
+     "North",
+     "900",
+     ""
+    ]
+   ],
+   "note": [
+    "Har region ka average chahiye",
+    "North ki 3 entries hain"
+   ],
+   "refs": true,
+   "say": [
+    "ये है data। Region और उसकी sales।",
+    "हमें हर region का average चाहिए। North की तो तीन entries हैं!"
+   ]
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "C2 mein ye likho",
+   "headers": [
+    "Region",
+    "Sales",
+    "Avg Sale"
+   ],
+   "rows": [
+    [
+     "North",
+     "1200",
+     ""
+    ],
+    [
+     "South",
+     "800",
+     ""
+    ],
+    [
+     "North",
+     "1500",
+     ""
+    ],
+    [
+     "South",
+     "1000",
+     ""
+    ],
+    [
+     "North",
+     "900",
+     ""
+    ]
+   ],
+   "cell": [
+    0,
+    2
+   ],
+   "text": "=AVERAGEIFS(B:B,A:A,A2)",
+   "result": "1200",
+   "note": "3600 / 3 = 1200!",
+   "refs": true,
+   "say": [
+    "Step one। C2 में ये formula लिखो,",
+    "equal to AVERAGEIFS, B column, A column, A2।",
+    "Enter दबाओ, North का average आ गया। छत्तीस सौ divide by three, बारह सौ!"
+   ]
+  },
+  {
+   "type": "keys",
+   "step": "Step 2",
+   "title": "C2 se C6 select karo",
+   "headers": [
+    "Region",
+    "Sales",
+    "Avg Sale"
+   ],
+   "rows": [
+    [
+     "North",
+     "1200",
+     "1200"
+    ],
+    [
+     "South",
+     "800",
+     ""
+    ],
+    [
+     "North",
+     "1500",
+     ""
+    ],
+    [
+     "South",
+     "1000",
+     ""
+    ],
+    [
+     "North",
+     "900",
+     ""
+    ]
+   ],
+   "sel": [
+    0,
+    2
+   ],
+   "keys": [
+    "Ctrl",
+    "D"
+   ],
+   "fill": [
+    [
+     1,
+     2,
+     "900"
+    ],
+    [
+     2,
+     2,
+     "1200"
+    ],
+    [
+     3,
+     2,
+     "900"
+    ],
+    [
+     4,
+     2,
+     "1200"
+    ]
+   ],
+   "done": "South ka average: 900",
+   "refs": true,
+   "say": [
+    "Step two। C2 से C6 तक select करो,",
+    "और दबाओ Control plus D।",
+    "हर row में region का average आ गया! South का average, नौ सौ।"
+   ]
+  },
+  {
+   "type": "list",
+   "big": [
+    "Pehle average range,",
+    "phir condition pairs"
+   ],
+   "sub": "Kahan use karein:",
+   "items": [
+    "Salesman ka avg order",
+    "Product ka avg rate",
+    "Dept ki avg salary",
+    "Month ka avg kharcha"
+   ],
+   "say": [
+    "पहले average वाली range,",
+    "फिर condition के जोड़े!",
+    "कहाँ use करें?",
+    "Salesman के average order में,",
+    "Product के average rate में,",
+    "Department की average salary में,",
+    "और महीने के average खर्चे में।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Region-wise average chahiye? Calculator se jod-bhaag band karo! 📊\n\nAVERAGEIFS condition ke saath average nikalta hai.\n\nFormula:\n=AVERAGEIFS(B:B,A:A,A2)\n\nKaise kaam karta hai:\nB:B → jiska average chahiye (Sales)\nA:A → condition wala column (Region)\nA2 → condition (North)\nNorth: (1200+1500+900)/3 = 1200 ✅\nSouth: (800+1000)/2 = 900 ✅\n\nKahan use karo:\n👉 Salesman-wise average order value\n👉 Product-wise average rate\n👉 Department-wise average salary\n👉 Month-wise average kharcha\n\n(Excel 2007 se har version mein chalta hai. Aur conditions chahiye to pairs jodte jao: range, condition.)\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #msexcel #exceltricks #excelformulas #averageifs #mis #misexecutive #salesreport #accountant #learnexcel #exceltutorial #hinglish #officetips",
+ "id": "2026-12-23",
+ "tip_no": 33
+}
