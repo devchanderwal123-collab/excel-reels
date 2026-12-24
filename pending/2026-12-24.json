@@ -1,0 +1,230 @@
+{
+ "tag": "IF-AND",
+ "topic": "IF + AND se Bonus eligibility: Sales target aur Attendance dono condition poori ho tabhi Yes",
+ "cover": [
+  "Bonus kisko milega?",
+  "2 condition, 1 formula",
+  "IF + AND lagao"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Bonus tabhi jab",
+    "target bhi aur",
+    "attendance bhi?"
+   ],
+   "box": [
+    "IF ke andar AND lagao",
+    "Yes / No turant"
+   ],
+   "say": [
+    "Bonus तभी देना है जब target भी पूरा हो और attendance भी? एक-एक row check मत करो!",
+    "IF के अंदर AND लगाओ, Yes या No तुरंत आ जाएगा।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Sales aur Attendance",
+   "headers": [
+    "Sales",
+    "Attend %",
+    "Bonus"
+   ],
+   "rows": [
+    [
+     "1200",
+     "95%",
+     ""
+    ],
+    [
+     "1500",
+     "80%",
+     ""
+    ],
+    [
+     "900",
+     "92%",
+     ""
+    ],
+    [
+     "1100",
+     "90%",
+     ""
+    ],
+    [
+     "800",
+     "85%",
+     ""
+    ]
+   ],
+   "note": [
+    "Sales 1000+ AND Attend 90%+",
+    "Dono sahi tabhi Bonus"
+   ],
+   "refs": true,
+   "say": [
+    "ये है data। हर बंदे की sales और attendance।",
+    "Sales एक हज़ार से ज़्यादा और attendance नब्बे percent से ज़्यादा, दोनों सही हों तभी bonus।"
+   ]
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "C2 mein ye likho",
+   "headers": [
+    "Sales",
+    "Attend %",
+    "Bonus"
+   ],
+   "rows": [
+    [
+     "1200",
+     "95%",
+     ""
+    ],
+    [
+     "1500",
+     "80%",
+     ""
+    ],
+    [
+     "900",
+     "92%",
+     ""
+    ],
+    [
+     "1100",
+     "90%",
+     ""
+    ],
+    [
+     "800",
+     "85%",
+     ""
+    ]
+   ],
+   "cell": [
+    0,
+    2
+   ],
+   "text": "=IF(AND(A2>=1000,B2>=90%),\"Yes\",\"No\")",
+   "result": "Yes",
+   "note": "1200 aur 95%: dono pass!",
+   "refs": true,
+   "say": [
+    "Step one। C2 में ये formula लिखो,",
+    "equal to IF, AND, A2 greater than equal to 1000, B2 greater than equal to 90 percent, फिर Yes, वरना No।",
+    "Enter दबाओ। बारह सौ sales और पचानवे percent, दोनों pass, तो Yes!"
+   ]
+  },
+  {
+   "type": "keys",
+   "step": "Step 2",
+   "title": "C2 se C6 select karo",
+   "headers": [
+    "Sales",
+    "Attend %",
+    "Bonus"
+   ],
+   "rows": [
+    [
+     "1200",
+     "95%",
+     "Yes"
+    ],
+    [
+     "1500",
+     "80%",
+     ""
+    ],
+    [
+     "900",
+     "92%",
+     ""
+    ],
+    [
+     "1100",
+     "90%",
+     ""
+    ],
+    [
+     "800",
+     "85%",
+     ""
+    ]
+   ],
+   "sel": [
+    0,
+    2
+   ],
+   "keys": [
+    "Ctrl",
+    "D"
+   ],
+   "fill": [
+    [
+     1,
+     2,
+     "No"
+    ],
+    [
+     2,
+     2,
+     "No"
+    ],
+    [
+     3,
+     2,
+     "Yes"
+    ],
+    [
+     4,
+     2,
+     "No"
+    ]
+   ],
+   "done": "Ek bhi fail = No",
+   "refs": true,
+   "say": [
+    "Step two। C2 से C6 तक select करो,",
+    "और दबाओ Control plus D।",
+    "सबका result आ गया! एक भी condition fail, तो No।"
+   ]
+  },
+  {
+   "type": "list",
+   "big": [
+    "AND = sab sahi,",
+    "OR = koi ek sahi"
+   ],
+   "sub": "Kahan use karein:",
+   "items": [
+    "Incentive eligibility",
+    "Loan approval check",
+    "Pass / Fail result",
+    "Stock reorder alert"
+   ],
+   "say": [
+    "AND मतलब सारी conditions सही,",
+    "OR मतलब कोई एक सही!",
+    "कहाँ use करें?",
+    "Incentive eligibility में,",
+    "Loan approval check में,",
+    "Pass या fail result में,",
+    "और stock reorder alert में।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Bonus tabhi jab target bhi poora aur attendance bhi? Ek-ek row check karna band! 🎯\n\nIF ke andar AND lagao, dono condition ek saath check ho jaati hain.\n\nFormula:\n=IF(AND(A2>=1000,B2>=90%),\"Yes\",\"No\")\n\nKaise kaam karta hai:\nAND(...) → sab conditions sahi hon tabhi TRUE\nA2>=1000 → Sales target\nB2>=90% → Attendance\n1200 + 95% → Yes ✅\n1500 + 80% → No ❌ (attendance kam)\n1100 + 90% → Yes ✅ (>= mein 90% bhi chalega)\n\nTip: koi ek condition kaafi ho to AND ki jagah OR lagao.\n\nKahan use karo:\n👉 Incentive / bonus eligibility\n👉 Loan approval check\n👉 Pass / Fail result\n👉 Stock reorder alert\n\n(Har Excel version mein chalta hai.)\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #msexcel #exceltricks #excelformulas #ifformula #andfunction #mis #misexecutive #hrmis #salesreport #learnexcel #exceltutorial #hinglish #officetips",
+ "id": "2026-12-24",
+ "tip_no": 35
+}
