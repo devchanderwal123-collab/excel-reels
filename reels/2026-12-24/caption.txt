@@ -1,0 +1,29 @@
+Bonus tabhi jab target bhi poora aur attendance bhi? Ek-ek row check karna band! 🎯
+
+IF ke andar AND lagao, dono condition ek saath check ho jaati hain.
+
+Formula:
+=IF(AND(A2>=1000,B2>=90%),"Yes","No")
+
+Kaise kaam karta hai:
+AND(...) → sab conditions sahi hon tabhi TRUE
+A2>=1000 → Sales target
+B2>=90% → Attendance
+1200 + 95% → Yes ✅
+1500 + 80% → No ❌ (attendance kam)
+1100 + 90% → Yes ✅ (>= mein 90% bhi chalega)
+
+Tip: koi ek condition kaafi ho to AND ki jagah OR lagao.
+
+Kahan use karo:
+👉 Incentive / bonus eligibility
+👉 Loan approval check
+👉 Pass / Fail result
+👉 Stock reorder alert
+
+(Har Excel version mein chalta hai.)
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #msexcel #exceltricks #excelformulas #ifformula #andfunction #mis #misexecutive #hrmis #salesreport #learnexcel #exceltutorial #hinglish #officetips
