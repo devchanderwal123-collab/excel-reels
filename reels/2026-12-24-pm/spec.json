@@ -1,0 +1,7 @@
+{
+ "id": "2026-12-24-pm",
+ "tip_no": 36,
+ "tag": "Feedback App",
+ "topic": "Feedback App: customer reviews se live mood meter (Google Sheets + Apps Script)",
+ "caption": "Customer khush hai ya naraz? Ye app turant bata deta hai 😊😠\n\nGoogle Sheet + Apps Script se bana live Feedback app:\n1️⃣ Sheet mein \"Feedback\" tab banao (Date, Name, Topic, Stars, Comment)\n2️⃣ Code.gs aur Index.html paste karo, SHEET_ID daalo\n3️⃣ Deploy > Web app, link customers ko bhejo\n\n✅ Customer stars chunke review bhejta hai, seedha Sheet mein save\n✅ Live mood dial: 5 star se 1 star tak har ring ka %\n✅ Khana, Service, Safai alag dekho, chehra khush ya naraz ho jata hai\n✅ Average, kul reviews aur khush logon ka % ek nazar mein\n\nComment mein \"FEEDBACK\" likho 👇 DM mein bhej dunga.\nSave karo, kaam aayega 📌\nFollow @mis_tips_hindi for Google Sheets, Apps Script aur automation tips.\n\n#googlesheets #appsscript #customerfeedback #automation #restaurantbusiness #smallbusiness #excelhindi #nocode #productivity #mis_tips_hindi"
+}

@@ -1,0 +1,17 @@
+Customer khush hai ya naraz? Ye app turant bata deta hai 😊😠
+
+Google Sheet + Apps Script se bana live Feedback app:
+1️⃣ Sheet mein "Feedback" tab banao (Date, Name, Topic, Stars, Comment)
+2️⃣ Code.gs aur Index.html paste karo, SHEET_ID daalo
+3️⃣ Deploy > Web app, link customers ko bhejo
+
+✅ Customer stars chunke review bhejta hai, seedha Sheet mein save
+✅ Live mood dial: 5 star se 1 star tak har ring ka %
+✅ Khana, Service, Safai alag dekho, chehra khush ya naraz ho jata hai
+✅ Average, kul reviews aur khush logon ka % ek nazar mein
+
+Comment mein "FEEDBACK" likho 👇 DM mein bhej dunga.
+Save karo, kaam aayega 📌
+Follow @mis_tips_hindi for Google Sheets, Apps Script aur automation tips.
+
+#googlesheets #appsscript #customerfeedback #automation #restaurantbusiness #smallbusiness #excelhindi #nocode #productivity #mis_tips_hindi

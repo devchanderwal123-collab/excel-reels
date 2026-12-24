@@ -359,6 +359,18 @@
    "cover": "reels/2026-12-24/cover.jpg",
    "page": "reels/2026-12-24/",
    "caption_file": "reels/2026-12-24/caption.txt"
+  },
+  {
+   "id": "2026-12-24-pm",
+   "tip_no": 36,
+   "tag": "Feedback App",
+   "topic": "Feedback App: customer reviews se live mood meter (Google Sheets + Apps Script)",
+   "design": "radial centrepiece | deep petrol teal with coral, butter yellow and lilac rings | concentric star-rating rings around a mood face | mood face turns from big smile to frown when Service is picked",
+   "format": "C",
+   "video": "reels/2026-12-24-pm/reel.mp4",
+   "cover": "reels/2026-12-24-pm/cover.jpg",
+   "page": "reels/2026-12-24-pm/",
+   "caption_file": "reels/2026-12-24-pm/caption.txt"
   }
  ]
 }

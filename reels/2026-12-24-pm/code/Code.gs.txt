@@ -1,0 +1,64 @@
+// Feedback Live - Google Sheets + Apps Script
+// Sheet ka tab: Feedback | Row 1 headers: Date, Name, Topic, Stars, Comment
+var SHEET_ID = 'YOUR_SHEET_ID';
+var TOPICS = ['Khana', 'Service', 'Safai'];
+
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Index')
+    .setTitle('Feedback Live')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+function tab() {
+  var sh = SpreadsheetApp.openById(SHEET_ID)
+    .getSheetByName('Feedback');
+  if (!sh) throw new Error('Tab nahi mila: Feedback');
+  return sh;
+}
+
+function getFeedback() {
+  var rows = tab().getDataRange().getValues();
+  rows.shift();
+  return rows.filter(hasStars).map(toReview);
+}
+
+function toReview(r) {
+  return {
+    date: fmt(r[0]), name: String(r[1]),
+    topic: String(r[2]), stars: Math.round(r[3]),
+    text: String(r[4])
+  };
+}
+
+function hasStars(r) {
+  var s = Number(r[3]);
+  return s >= 1 && s <= 5;
+}
+
+function fmt(d) {
+  if (!(d instanceof Date)) return String(d);
+  return Utilities.formatDate(d, Session.getScriptTimeZone(), 'dd MMM');
+}
+
+// form se naya review: pehle check, phir lock lagakar Sheet mein
+function addFeedback(f) {
+  var stars = Math.round(Number(f && f.stars));
+  if (!(stars >= 1 && stars <= 5)) throw new Error('Stars 1 se 5 chuno');
+  if (TOPICS.indexOf(f.topic) < 0) throw new Error('Topic galat hai');
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    tab().appendRow([new Date(),
+      clean(f.name, 40) || 'Guest', f.topic,
+      stars, clean(f.text, 200)]);
+  } finally {
+    lock.releaseLock();
+  }
+  return getFeedback();
+}
+
+// = + - @ se shuru text ko formula banne se roko
+function clean(s, n) {
+  s = String(s || '').trim().slice(0, n);
+  return /^[=+\-@]/.test(s) ? "'" + s : s;
+}
