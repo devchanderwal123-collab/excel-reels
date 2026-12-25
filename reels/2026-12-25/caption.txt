@@ -1,0 +1,29 @@
+Loan ki EMI abhi bhi calculator pe nikaalte ho? PMT formula se 1 second mein! 💰
+
+Formula:
+=PMT(12%/12,B2,-A2)
+
+Kaise kaam karta hai:
+12%/12 → saalana rate ko monthly banaya (1% per month)
+B2 → kitne months (EMI ki ginti)
+-A2 → loan amount, minus lagaya taaki EMI positive aaye
+
+Result:
+1,00,000 / 12 months → 8,884.88
+2,00,000 / 24 months → 9,414.69
+3,00,000 / 36 months → 9,964.29
+
+Tip: rate cell mein ho to =PMT($D$1/12,B2,-A2) likho aur $ se lock karo.
+
+Kahan use karo:
+👉 Home / car loan EMI
+👉 Personal loan compare
+👉 Customer ko EMI quote
+👉 Vendor payment plan
+
+(Har Excel version mein chalta hai.)
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #msexcel #exceltricks #excelformulas #pmt #emi #loanemi #mis #misexecutive #finance #learnexcel #exceltutorial #hinglish #officetips

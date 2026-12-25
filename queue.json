@@ -371,6 +371,16 @@
    "cover": "reels/2026-12-24-pm/cover.jpg",
    "page": "reels/2026-12-24-pm/",
    "caption_file": "reels/2026-12-24-pm/caption.txt"
+  },
+  {
+   "id": "2026-12-25",
+   "tip_no": 37,
+   "tag": "PMT",
+   "topic": "PMT se Loan ki monthly EMI nikalna (12% saalana rate, alag-alag months)",
+   "video": "reels/2026-12-25/reel.mp4",
+   "cover": "reels/2026-12-25/cover.jpg",
+   "page": "reels/2026-12-25/",
+   "caption_file": "reels/2026-12-25/caption.txt"
   }
  ]
 }
