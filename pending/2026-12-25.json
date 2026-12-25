@@ -1,0 +1,230 @@
+{
+ "tag": "PMT",
+ "topic": "PMT se Loan ki monthly EMI nikalna (12% saalana rate, alag-alag months)",
+ "cover": [
+  "Loan ki EMI kitni?",
+  "Calculator band karo",
+  "PMT lagao"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Loan ki EMI",
+    "calculator pe",
+    "nikaalte ho?"
+   ],
+   "box": [
+    "PMT formula lagao",
+    "EMI 1 second mein"
+   ],
+   "say": [
+    "Loan की EMI अभी भी calculator पे निकालते हो? ये गलती मत करो!",
+    "बस PMT formula लगाओ, EMI एक second में आ जाएगी।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Loan aur Months",
+   "headers": [
+    "Loan",
+    "Months",
+    "EMI"
+   ],
+   "rows": [
+    [
+     "100000",
+     "12",
+     ""
+    ],
+    [
+     "200000",
+     "24",
+     ""
+    ],
+    [
+     "50000",
+     "6",
+     ""
+    ],
+    [
+     "300000",
+     "36",
+     ""
+    ],
+    [
+     "150000",
+     "18",
+     ""
+    ]
+   ],
+   "note": [
+    "Rate: 12% saalana",
+    "Har mahine ki EMI chahiye"
+   ],
+   "refs": true,
+   "say": [
+    "ये है data। हर loan का amount और कितने months का है।",
+    "Interest rate बारह percent साल का है, और हर महीने की EMI चाहिए।"
+   ]
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "C2 mein ye likho",
+   "headers": [
+    "Loan",
+    "Months",
+    "EMI"
+   ],
+   "rows": [
+    [
+     "100000",
+     "12",
+     ""
+    ],
+    [
+     "200000",
+     "24",
+     ""
+    ],
+    [
+     "50000",
+     "6",
+     ""
+    ],
+    [
+     "300000",
+     "36",
+     ""
+    ],
+    [
+     "150000",
+     "18",
+     ""
+    ]
+   ],
+   "cell": [
+    0,
+    2
+   ],
+   "text": "=PMT(12%/12,B2,-A2)",
+   "result": "8884.88",
+   "note": "1 lakh, 12 months: 8884.88",
+   "refs": true,
+   "say": [
+    "Step one। C2 में ये formula लिखो,",
+    "equal to PMT, 12 percent divide by 12, फिर B2, फिर minus A2।",
+    "Enter दबाओ। एक lakh का loan बारह months के लिए, EMI आठ हज़ार आठ सौ पचासी के आसपास!"
+   ]
+  },
+  {
+   "type": "keys",
+   "step": "Step 2",
+   "title": "C2 se C6 select karo",
+   "headers": [
+    "Loan",
+    "Months",
+    "EMI"
+   ],
+   "rows": [
+    [
+     "100000",
+     "12",
+     "8884.88"
+    ],
+    [
+     "200000",
+     "24",
+     ""
+    ],
+    [
+     "50000",
+     "6",
+     ""
+    ],
+    [
+     "300000",
+     "36",
+     ""
+    ],
+    [
+     "150000",
+     "18",
+     ""
+    ]
+   ],
+   "sel": [
+    0,
+    2
+   ],
+   "keys": [
+    "Ctrl",
+    "D"
+   ],
+   "fill": [
+    [
+     1,
+     2,
+     "9414.69"
+    ],
+    [
+     2,
+     2,
+     "8627.42"
+    ],
+    [
+     3,
+     2,
+     "9964.29"
+    ],
+    [
+     4,
+     2,
+     "9147.31"
+    ]
+   ],
+   "done": "Sabki EMI ready!",
+   "refs": true,
+   "say": [
+    "Step two। C2 से C6 तक select करो,",
+    "और दबाओ Control plus D।",
+    "सबकी EMI ready! बिना calculator के।"
+   ]
+  },
+  {
+   "type": "list",
+   "big": [
+    "Rate ko 12 se divide,",
+    "Loan ke aage minus"
+   ],
+   "sub": "Kahan use karein:",
+   "items": [
+    "Home / car loan EMI",
+    "Personal loan compare",
+    "Customer EMI quote",
+    "Vendor payment plan"
+   ],
+   "say": [
+    "याद रखो, rate को बारह से divide करो,",
+    "और loan के आगे minus लगाओ, ताकि EMI plus में आए!",
+    "कहाँ use करें?",
+    "Home या car loan की EMI में,",
+    "Personal loan compare करने में,",
+    "Customer को EMI quote देने में,",
+    "और vendor payment plan में।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Loan ki EMI abhi bhi calculator pe nikaalte ho? PMT formula se 1 second mein! 💰\n\nFormula:\n=PMT(12%/12,B2,-A2)\n\nKaise kaam karta hai:\n12%/12 → saalana rate ko monthly banaya (1% per month)\nB2 → kitne months (EMI ki ginti)\n-A2 → loan amount, minus lagaya taaki EMI positive aaye\n\nResult:\n1,00,000 / 12 months → 8,884.88\n2,00,000 / 24 months → 9,414.69\n3,00,000 / 36 months → 9,964.29\n\nTip: rate cell mein ho to =PMT($D$1/12,B2,-A2) likho aur $ se lock karo.\n\nKahan use karo:\n👉 Home / car loan EMI\n👉 Personal loan compare\n👉 Customer ko EMI quote\n👉 Vendor payment plan\n\n(Har Excel version mein chalta hai.)\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #msexcel #exceltricks #excelformulas #pmt #emi #loanemi #mis #misexecutive #finance #learnexcel #exceltutorial #hinglish #officetips",
+ "id": "2026-12-25",
+ "tip_no": 37
+}
