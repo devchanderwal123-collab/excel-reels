@@ -1,0 +1,17 @@
+Team ki chhutti ab WhatsApp pe nahi, ek live calendar pe 📅
+
+Google Sheet + Apps Script se bana Chhutti Calendar (leave app):
+1️⃣ Sheet mein tab banao: Name, Team, From, To, Type, Status
+2️⃣ Apps Script mein Code.gs + Index.html paste karo, apni Sheet ID daalo
+3️⃣ Deploy > Web app, link team ko bhej do
+
+✅ Poore mahine ka calendar, har leave ek rangeen chip
+✅ Team filter: Sales, Ops ya koi bhi team ek click mein
+✅ Pending request pe Approve / Reject, status seedha Sheet mein
+✅ Aaj kaun chhutti pe hai, pending aur leave days live
+
+Comment mein "CHHUTTI" likho 👇 DM mein bhej dunga.
+Save karo, kaam aayega 📌
+Follow karo Google Sheets, Apps Script aur automation ke aur tips ke liye.
+
+#googlesheets #appsscript #leavemanagement #hrtools #automation #exceltips #hinglish #officehacks #nocode #productivity

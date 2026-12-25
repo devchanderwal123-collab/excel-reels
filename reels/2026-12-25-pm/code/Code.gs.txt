@@ -1,0 +1,50 @@
+// Chhutti Calendar - Google Sheets + Apps Script leave app
+// Sheet ka tab: Leaves | Row 1 headers: Name, Team, From, To, Type, Status
+// Status: Pending / Approved / Rejected
+var SHEET_ID = 'YOUR_SHEET_ID';
+var TAB_NAME = 'Leaves';
+
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Index')
+    .setTitle('Chhutti Calendar')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+function tab() {
+  var sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName(TAB_NAME);
+  if (!sh) throw new Error('Tab nahi mila: ' + TAB_NAME);
+  return sh;
+}
+
+function ymd(d) {
+  return Utilities.formatDate(d, Session.getScriptTimeZone(), 'yyyy-MM-dd');
+}
+
+// [sheet row, name, team, from, to, type, status]
+function getLeaves() {
+  var v = tab().getDataRange().getValues();
+  var out = [];
+  for (var i = 1; i < v.length; i++) {
+    if (!(v[i][2] instanceof Date)) continue; // khali row ya text date
+    var to = v[i][3] instanceof Date ? v[i][3] : v[i][2];
+    out.push([i + 1, String(v[i][0]), String(v[i][1]), ymd(v[i][2]), ymd(to),
+      String(v[i][4] || 'Casual'), String(v[i][5] || 'Pending')]);
+  }
+  return out;
+}
+
+// Approve / Reject button: sirf Status column badalta hai
+function setStatus(row, status) {
+  row = Number(row);
+  if (status !== 'Approved' && status !== 'Rejected') throw new Error('Galat status');
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sh = tab();
+    if (row !== Math.floor(row) || row < 2 || row > sh.getLastRow()) throw new Error('Galat row');
+    sh.getRange(row, 6).setValue(status);
+  } finally {
+    lock.releaseLock();
+  }
+  return getLeaves();
+}

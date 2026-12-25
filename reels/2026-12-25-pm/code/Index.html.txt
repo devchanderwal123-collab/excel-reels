@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--sun:#ffc21a;--ink:#141110;--card:#141110;--paper:#fff8e6;--mut:#8f877a;--mag:#ff2e88;--aq:#19d3c5;--lav:#a98bff;--line:#2b2622}
+body{font-family:'Figtree','Segoe UI',Arial,sans-serif;background:var(--sun);color:var(--ink);padding:20px 26px;min-height:100vh;font-weight:600;font-size:16px}
+h1,.n,.dn{font-family:'Big Shoulders Display','Figtree',Arial,sans-serif}
+.top{display:flex;align-items:center;gap:16px;height:62px;margin-bottom:16px}
+h1{font-size:46px;font-weight:900;letter-spacing:-.5px;line-height:1;text-transform:uppercase}
+#mon{background:var(--ink);color:var(--sun);border-radius:10px;padding:8px 14px;font-weight:800;font-size:16px;margin-right:auto;transform:rotate(-3deg)}
+button{font:700 16px 'Figtree','Segoe UI',Arial,sans-serif;cursor:pointer;border:0}
+#f{display:flex;gap:6px;background:rgba(20,17,16,.1);padding:5px;border-radius:14px}
+#f button{background:none;color:var(--ink);padding:10px 16px;border-radius:10px}
+#f button.on{background:var(--ink);color:var(--sun)}
+.g{display:grid;grid-template-columns:1fr 360px;gap:16px;height:712px}
+.cal{background:var(--card);color:var(--paper);border-radius:28px 28px 28px 6px;padding:18px 18px 14px;display:flex;flex-direction:column}
+.wd{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px;color:var(--mut);font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:1px;text-align:center}
+#days{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(5,1fr);gap:6px;flex:1}
+.d{background:#221d1a;border-radius:12px;padding:6px 7px;display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden}
+.d.x{background:none}.d.fut{background:#1a1614;opacity:.55}
+.d.now{box-shadow:inset 0 0 0 3px var(--sun)}.d.now:after{content:'AAJ';position:absolute;right:7px;top:7px;font-size:11px;font-weight:800;color:var(--sun);letter-spacing:1px}
+.dn{font-size:24px;font-weight:800;line-height:1;color:#d9d0bf}
+.chip{height:24px;border-radius:7px;font-size:13px;font-weight:800;color:var(--ink);display:flex;align-items:center;padding:0 7px;white-space:nowrap;overflow:hidden}
+.chip.p{background:repeating-linear-gradient(135deg,var(--c) 0 6px,rgba(255,255,255,.25) 6px 10px)!important}
+.side{display:flex;flex-direction:column;gap:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.s{background:var(--paper);border-radius:20px;padding:14px 16px;border:3px solid var(--ink)}
+.s.big{grid-column:span 2;background:var(--mag);color:#fff;border-color:var(--ink);display:flex;align-items:center;gap:14px;box-shadow:6px 6px 0 var(--ink)}
+.s small{display:block;font-size:14px;font-weight:700;opacity:.8}
+.n{font-size:64px;font-weight:900;line-height:.95}.big .n{font-size:96px}
+#faces{display:flex;margin-left:auto}#faces i{width:44px;height:44px;border-radius:50%;border:3px solid var(--mag);margin-left:-10px;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;color:var(--ink);font-size:17px}
+.req{background:var(--card);color:var(--paper);border-radius:24px;padding:16px;flex:1;display:flex;flex-direction:column;gap:9px}
+.req h2{font-size:19px;font-weight:800;display:flex;justify-content:space-between}.req h2 span{color:var(--sun)}
+.r{background:#221d1a;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;flex:1}
+.r i{width:38px;height:38px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;color:var(--ink)}
+.r div{flex:1;min-width:0;font-size:16px}.r small{display:block;color:var(--mut);font-size:13px;font-weight:600}
+.ap{background:var(--sun);color:var(--ink);padding:9px 12px;border-radius:10px}
+.no{background:#3a332e;color:var(--paper);width:34px;height:36px;border-radius:10px}
+.ok{font-weight:800;font-size:14px;padding:7px 10px;border-radius:10px;background:rgba(25,211,197,.16);color:var(--aq)}.ok.rej{background:rgba(255,46,136,.16);color:var(--mag)}
+@media(max-width:800px){body{padding:14px}.top{height:auto;flex-wrap:wrap;gap:10px}h1{font-size:34px}#f{order:3;width:100%;overflow-x:auto}#f button{padding:9px 11px;font-size:14px}
+.g{grid-template-columns:1fr;height:auto}.cal{height:470px;padding:12px}.d{padding:4px;border-radius:8px}.dn{font-size:17px}.chip{height:15px;font-size:0;padding:0;border-radius:4px}.d.now:after{display:none}
+.big .n{font-size:72px}.n{font-size:50px}.req{min-height:330px}}
+</style>
+</head>
+<body>
+<div class="top"><h1>Chhutti Calendar</h1><div id="mon"></div><div id="f"></div></div>
+<div class="g" id="body">
+  <div class="cal"><div class="wd"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div id="days"></div></div>
+  <div class="side">
+    <div class="stats">
+      <div class="s big"><div><small>Aaj chhutti pe</small><div class="n" id="today"></div></div><div id="faces"></div></div>
+      <div class="s"><small>Pending</small><div class="n" id="pend"></div></div>
+      <div class="s"><small>Leave days</small><div class="n" id="ldays"></div></div>
+    </div>
+    <div class="req"><h2>Requests <span id="rc"></span></h2><div id="list" style="flex:1;display:flex;flex-direction:column;gap:9px"></div></div>
+  </div>
+</div>
+<script>
+var ROWS = [], TEAMS = [], team = 'All', last = null, busy = false;
+var TODAY = todayStr();
+var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var TYPE = { Casual: 'var(--mag)', Sick: 'var(--aq)', Earned: 'var(--lav)' };
+
+function todayStr() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function $(id) { return document.getElementById(id); }
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function clear(id) { var b = $(id); b.textContent = ''; return b; }
+function color(r) { return TYPE[r[5]] || 'var(--sun)'; }
+function day(s) { return Number(s.substring(8, 10)); }
+function ym() { return TODAY.substring(0, 7); }
+// leave ke din jo is mahine mein aate hain: [pehla, aakhri]
+function span(r) {
+  if (r[4] < ym() + '-01' || r[3] > ym() + '-31') return null;
+  return [r[3] < ym() + '-01' ? 1 : day(r[3]), r[4] > ym() + '-31' ? 31 : day(r[4])];
+}
+
+// Ek team ke saare numbers
+function calc(t) {
+  var c = { on: {}, st: {}, today: 0, pend: 0, days: 0, faces: [], list: [] }, i, r, s;
+  for (i = 0; i < ROWS.length; i++) {
+    r = ROWS[i];
+    if (t !== 'All' && r[2] !== t) continue;
+    c.st[r[0]] = r[6];
+    if (r[6] === 'Rejected') continue;
+    c.on[r[0]] = 1;
+    if (r[6] === 'Pending') { c.pend++; c.list.push(r); continue; }
+    s = span(r);
+    if (s) c.days += s[1] - s[0] + 1;
+    if (r[3] <= TODAY && r[4] >= TODAY) { c.today++; c.faces.push(r); }
+  }
+  for (i = ROWS.length - 1; i >= 0 && c.list.length < 4; i--) {
+    r = ROWS[i];
+    if ((t === 'All' || r[2] === t) && r[6] !== 'Pending') c.list.push(r);
+  }
+  c.list.sort(function (p, q) { return p[3] < q[3] ? 1 : p[3] > q[3] ? -1 : p[0] - q[0]; });
+  c.list = c.list.slice(0, 4);
+  return c;
+}
+
+// a se b tak animate: k = 0 se 1
+function draw(a, b, k) {
+  function mix(x, y) { return Math.round((x || 0) + ((y || 0) - (x || 0)) * k); }
+  var i, j, e, r, s, box, first = new Date(Number(ym().substring(0, 4)), Number(ym().substring(5, 7)) - 1, 1),
+    off = (first.getDay() + 6) % 7, n = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate(), cells = [], cnt = [], o;
+  $('mon').textContent = MON[first.getMonth()] + ' ' + first.getFullYear();
+  $('today').textContent = mix(a.today, b.today);
+  $('pend').textContent = mix(a.pend, b.pend);
+  $('ldays').textContent = mix(a.days, b.days);
+  $('rc').textContent = b.pend ? b.pend + ' naye' : 'sab clear';
+
+  // calendar wall
+  box = clear('days');
+  for (i = 0; i < 35; i++) {
+    j = i - off + 1;
+    if (j < 1 || j > n) { box.appendChild(el('div', 'd x')); cells.push(null); continue; }
+    s = ym() + '-' + ('0' + j).slice(-2);
+    e = el('div', 'd' + (s === TODAY ? ' now' : s > TODAY ? ' fut' : ''));
+    e.appendChild(el('div', 'dn', j)); box.appendChild(e); cells.push(e);
+  }
+  for (i = 0; i < ROWS.length; i++) {
+    r = ROWS[i]; s = span(r);
+    o = (a.on[r[0]] || 0) + ((b.on[r[0]] || 0) - (a.on[r[0]] || 0)) * k;
+    if (!s || o <= 0) continue;
+    for (j = s[0]; j <= s[1]; j++) {
+      cnt[j] = (cnt[j] || 0) + 1;
+      if (!cells[j + off - 1] || cnt[j] > 3) continue;
+      e = el('div', 'chip' + (r[6] === 'Pending' ? ' p' : ''), r[1]);
+      e.style.setProperty('--c', color(r)); e.style.background = color(r);
+      e.style.opacity = a.on[r[0]] === undefined && !a.started ? Math.max(0, Math.min(1, k * 2.4 - j * .045)) : o;
+      if (a.st[r[0]] === 'Pending' && b.st[r[0]] === 'Approved') e.style.transform = 'scale(' + (1 + .35 * Math.sin(Math.PI * k)) + ')';
+      cells[j + off - 1].appendChild(e);
+    }
+  }
+  for (j = 1; j <= n; j++) if (cnt[j] > 3) cells[j + off - 1].appendChild(el('small', '', '+' + (cnt[j] - 3)));
+
+  box = clear('faces');
+  for (i = 0; i < Math.min(4, b.faces.length); i++) { e = box.appendChild(el('i', '', b.faces[i][1].charAt(0))); e.style.background = color(b.faces[i]); }
+
+  // requests list: pending pe Approve / Reject
+  box = clear('list');
+  for (i = 0; i < b.list.length; i++) {
+    r = b.list[i]; e = el('div', 'r');
+    j = e.appendChild(el('i', '', r[1].charAt(0))); j.style.background = color(r);
+    j = e.appendChild(el('div', '', r[1]));
+    j.appendChild(el('small', '', day(r[3]) + (r[4] !== r[3] ? '-' + day(r[4]) : '') + ' ' + MON[Number(r[3].substring(5, 7)) - 1] + ' \u00b7 ' + r[5] + ' \u00b7 ' + r[2]));
+    if (r[6] === 'Pending') {
+      j = e.appendChild(el('button', 'ap', 'Approve')); j.onclick = act(r[0], 'Approved');
+      j = e.appendChild(el('button', 'no', '\u2715')); j.setAttribute('aria-label', 'Reject'); j.onclick = act(r[0], 'Rejected');
+    } else {
+      j = e.appendChild(el('span', 'ok' + (r[6] === 'Rejected' ? ' rej' : ''), r[6] === 'Approved' ? '\u2713 Approved' : '\u2715 Rejected'));
+      if (a.st[r[0]] === 'Pending') { j.style.opacity = k; j.style.transform = 'scale(' + (1.6 - .6 * k) + ')'; }
+    }
+    box.appendChild(e);
+  }
+}
+function act(row, status) {
+  return function () {
+    if (busy || !(window.google && google.script)) return;
+    busy = true;
+    google.script.run.withSuccessHandler(function (rows) { busy = false; setRows(rows); pick(team); })
+      .withFailureHandler(function (e) { busy = false; alert('Error: ' + e.message); }).setStatus(row, status);
+  };
+}
+function buttons() {
+  var box = clear('f'), list = ['All'].concat(TEAMS), i, b;
+  for (i = 0; i < list.length; i++) {
+    b = el('button', list[i] === team ? 'on' : '', list[i]);
+    b.onclick = (function (n) { return function () { pick(n); }; })(list[i]);
+    box.appendChild(b);
+  }
+}
+var ZERO = { on: {}, st: {} };
+function pick(n) {
+  team = n; buttons();
+  var from = last || ZERO, to = calc(n), s = null;
+  to.started = true; last = to;
+  function step(ts) {
+    if (last !== to) return;
+    if (s === null) s = ts;
+    var x = Math.min(1, (ts - s) / 700);
+    draw(from, to, 1 - Math.pow(1 - x, 3));
+    if (x < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+function setRows(rows) {
+  var i; ROWS = rows; TEAMS = [];
+  for (i = 0; i < rows.length; i++) if (TEAMS.indexOf(rows[i][2]) < 0) TEAMS.push(rows[i][2]);
+}
+function fail(e) { $('body').textContent = 'Error: ' + e.message; }
+if (window.google && google.script) {
+  google.script.run.withSuccessHandler(function (rows) { setRows(rows); pick('All'); }).withFailureHandler(fail).getLeaves();
+}
+</script>
+</body>
+</html>

@@ -381,6 +381,18 @@
    "cover": "reels/2026-12-25/cover.jpg",
    "page": "reels/2026-12-25/",
    "caption_file": "reels/2026-12-25/caption.txt"
+  },
+  {
+   "id": "2026-12-25-pm",
+   "tip_no": 38,
+   "tag": "Leave App",
+   "topic": "Chhutti Calendar: Google Sheet + Apps Script leave app, team calendar aur ek click Approve",
+   "design": "calendar wall | saffron yellow with ink black, hot magenta, aqua and lavender | month calendar grid with colour leave chips per person | striped pending chip turns solid and Aaj chhutti counter jumps on Approve",
+   "format": "A",
+   "video": "reels/2026-12-25-pm/reel.mp4",
+   "cover": "reels/2026-12-25-pm/cover.jpg",
+   "page": "reels/2026-12-25-pm/",
+   "caption_file": "reels/2026-12-25-pm/caption.txt"
   }
  ]
 }
