@@ -1,0 +1,230 @@
+{
+ "tag": "COUNTIF Duplicates",
+ "topic": "COUNTIF se duplicate Invoice number pakadna (count 2 ya zyada = duplicate)",
+ "cover": [
+  "Duplicate invoice?",
+  "Aankh se mat dhoondho",
+  "COUNTIF lagao"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Duplicate invoice",
+    "aankh se",
+    "dhoondhte ho?"
+   ],
+   "box": [
+    "COUNTIF lagao",
+    "repeat turant dikhega"
+   ],
+   "say": [
+    "Duplicate invoice अभी भी आँख से ढूंढते हो? ये गलती मत करो!",
+    "बस COUNTIF लगाओ, repeat entry तुरंत दिख जाएगी।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Invoice aur Party list",
+   "headers": [
+    "Invoice",
+    "Party",
+    "Count"
+   ],
+   "rows": [
+    [
+     "INV101",
+     "Sharma",
+     ""
+    ],
+    [
+     "INV102",
+     "Gupta",
+     ""
+    ],
+    [
+     "INV101",
+     "Sharma",
+     ""
+    ],
+    [
+     "INV103",
+     "Verma",
+     ""
+    ],
+    [
+     "INV104",
+     "Jain",
+     ""
+    ]
+   ],
+   "note": [
+    "Koi invoice repeat hai?",
+    "Count nikaal ke dekho"
+   ],
+   "refs": true,
+   "say": [
+    "ये है data। Invoice number और party की list।",
+    "कोई invoice repeat तो नहीं? Count निकाल के देखते हैं।"
+   ]
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "C2 mein ye likho",
+   "headers": [
+    "Invoice",
+    "Party",
+    "Count"
+   ],
+   "rows": [
+    [
+     "INV101",
+     "Sharma",
+     ""
+    ],
+    [
+     "INV102",
+     "Gupta",
+     ""
+    ],
+    [
+     "INV101",
+     "Sharma",
+     ""
+    ],
+    [
+     "INV103",
+     "Verma",
+     ""
+    ],
+    [
+     "INV104",
+     "Jain",
+     ""
+    ]
+   ],
+   "cell": [
+    0,
+    2
+   ],
+   "text": "=COUNTIF($A$2:$A$6,A2)",
+   "result": "2",
+   "note": "INV101 do baar aaya!",
+   "refs": true,
+   "say": [
+    "Step one। C2 में ये formula लिखो,",
+    "equal to COUNTIF, dollar A dollar 2 से dollar A dollar 6, फिर A2।",
+    "Enter दबाओ। Answer दो, मतलब INV101 दो बार आया है!"
+   ]
+  },
+  {
+   "type": "keys",
+   "step": "Step 2",
+   "title": "C2 se C6 select karo",
+   "headers": [
+    "Invoice",
+    "Party",
+    "Count"
+   ],
+   "rows": [
+    [
+     "INV101",
+     "Sharma",
+     "2"
+    ],
+    [
+     "INV102",
+     "Gupta",
+     ""
+    ],
+    [
+     "INV101",
+     "Sharma",
+     ""
+    ],
+    [
+     "INV103",
+     "Verma",
+     ""
+    ],
+    [
+     "INV104",
+     "Jain",
+     ""
+    ]
+   ],
+   "sel": [
+    0,
+    2
+   ],
+   "keys": [
+    "Ctrl",
+    "D"
+   ],
+   "fill": [
+    [
+     1,
+     2,
+     "1"
+    ],
+    [
+     2,
+     2,
+     "2"
+    ],
+    [
+     3,
+     2,
+     "1"
+    ],
+    [
+     4,
+     2,
+     "1"
+    ]
+   ],
+   "done": "2 = Duplicate pakda!",
+   "refs": true,
+   "say": [
+    "Step two। C2 से C6 तक select करो,",
+    "और दबाओ Control plus D।",
+    "जहाँ count दो है, वही duplicate है। पकड़ा गया!"
+   ]
+  },
+  {
+   "type": "list",
+   "big": [
+    "Range ko $ se lock,",
+    "1 se zyada = repeat"
+   ],
+   "sub": "Kahan use karein:",
+   "items": [
+    "Duplicate invoice check",
+    "Repeat customer list",
+    "Double payment rokna",
+    "Data entry audit"
+   ],
+   "say": [
+    "याद रखो, range को dollar से lock करो,",
+    "और count एक से ज़्यादा, मतलब repeat!",
+    "कहाँ use करें?",
+    "Duplicate invoice check करने में,",
+    "Repeat customer की list में,",
+    "Double payment रोकने में,",
+    "और data entry audit में।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Duplicate invoice abhi bhi aankh se dhoondhte ho? COUNTIF se 1 second mein pakdo! 🔍\n\nFormula:\n=COUNTIF($A$2:$A$6,A2)\n\nKaise kaam karta hai:\n$A$2:$A$6 → poori Invoice list ($ se lock, taaki copy karne par range na hile)\nA2 → is row ka invoice number\nResult → ye number list mein kitni baar aaya\n\nResult:\nINV101 → 2 (duplicate!)\nINV102, INV103, INV104 → 1 (theek hai)\n\nTip: seedha Yes/No chahiye to =IF(COUNTIF($A$2:$A$6,A2)>1,\"Duplicate\",\"OK\") likho.\n\nKahan use karo:\n👉 Duplicate invoice check\n👉 Repeat customer list\n👉 Double payment rokna\n👉 Data entry audit\n\n(Har Excel version mein chalta hai.)\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #msexcel #exceltricks #excelformulas #countif #duplicates #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #hinglish #officetips",
+ "id": "2026-12-26",
+ "tip_no": 39
+}
