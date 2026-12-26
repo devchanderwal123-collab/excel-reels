@@ -403,6 +403,18 @@
    "cover": "reels/2026-12-26/cover.jpg",
    "page": "reels/2026-12-26/",
    "caption_file": "reels/2026-12-26/caption.txt"
+  },
+  {
+   "id": "2026-12-26-pm",
+   "tip_no": 40,
+   "tag": "Visitor App",
+   "topic": "Gate par visitor entry ka live app: floor plan par har room ke visitors, camera room par ghoomta hai",
+   "design": "office floor plan | espresso brown glass with neon rose, vanilla cream and cyan | floor plan rooms filled with glowing visitor initial dots and a swivelling cctv camera | boom barrier lifts and the new visitor dot walks from the gate into its room",
+   "format": "C",
+   "video": "reels/2026-12-26-pm/reel.mp4",
+   "cover": "reels/2026-12-26-pm/cover.jpg",
+   "page": "reels/2026-12-26-pm/",
+   "caption_file": "reels/2026-12-26-pm/caption.txt"
   }
  ]
 }

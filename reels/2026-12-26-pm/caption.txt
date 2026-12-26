@@ -1,0 +1,19 @@
+Office ke gate par register ki jagah ye live visitor app 🚪📲
+
+Google Sheet + Apps Script se bana, free mein chalta hai.
+
+Kaise banaye:
+1️⃣ Google Sheet mein "Visitors" tab banao: Time, Name, Milna, Room, Status
+2️⃣ Extensions > Apps Script mein Code.gs aur Index.html paste karo, SHEET_ID daalo
+3️⃣ Deploy > Web app, link gate wale phone/tablet par khol do
+
+✅ Nayi entry form se, time apne aap Sheet mein
+✅ Office ka floor plan: kaun kis room mein baitha hai, live
+✅ Room chuno to camera us room par ghoomta hai, count badal jaata hai
+✅ Ek click "Out" se visitor bahar mark, "Andar abhi" count update
+
+Comment mein "VISITOR" likho 👇 DM mein bhej dunga.
+Save karo, kaam aayega 📌
+Follow @mis_tips_hindi for Google Sheets, Apps Script aur automation 🚀
+
+#googlesheets #appsscript #visitormanagement #officeautomation #automation #nocode #exceltips #hinglish #officehacks #productivity

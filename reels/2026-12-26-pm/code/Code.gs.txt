@@ -1,0 +1,75 @@
+// Visitor Pass - Google Sheets + Apps Script
+// Sheet ka tab: Visitors | Row 1 headers: Time, Name, Milna, Room, Status
+var SHEET_ID = 'YOUR_SHEET_ID';
+var ROOMS = ['Board Room', 'Cabin A', 'Cabin B', 'Lab'];
+
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Index')
+    .setTitle('Visitor Pass')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+function sheet() {
+  var sh = SpreadsheetApp.openById(SHEET_ID)
+    .getSheetByName('Visitors');
+  if (!sh) throw new Error('Tab nahi mila: Visitors');
+  return sh;
+}
+
+function getVisitors() {
+  var rows = sheet().getDataRange().getValues();
+  rows.shift();
+  return rows.map(toVisitor).filter(hasName);
+}
+
+function toVisitor(r, i) {
+  return {
+    row: i + 2, time: toTime(r[0]),
+    name: String(r[1]), meet: String(r[2]),
+    room: String(r[3]), out: r[4] === 'Out'
+  };
+}
+
+function toTime(v) {
+  if (!(v instanceof Date)) return String(v);
+  return Utilities.formatDate(v, Session.getScriptTimeZone(), 'HH:mm');
+}
+
+function addVisitor(v) {
+  var name = clean(v && v.name), meet = clean(v && v.meet);
+  if (!name || !meet) throw new Error('Naam aur kisse milna hai, dono bharo');
+  if (ROOMS.indexOf(v.room) < 0) throw new Error('Room galat hai');
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var now = toTime(new Date());
+    sheet().appendRow([now, name, meet, v.room, 'In']);
+  } finally {
+    lock.releaseLock();
+  }
+  return getVisitors();
+}
+
+function markOut(row) {
+  row = Number(row);
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sh = sheet();
+    if (!(row >= 2 && row <= sh.getLastRow())) throw new Error('Entry nahi mili');
+    sh.getRange(row, 5).setValue('Out');
+  } finally {
+    lock.releaseLock();
+  }
+  return getVisitors();
+}
+
+// = + - @ se shuru text formula na bane
+function clean(s) {
+  s = String(s || '').trim().slice(0, 40);
+  return /^[=+\-@]/.test(s) ? "'" + s : s;
+}
+
+function hasName(v) {
+  return v.name.trim() !== '';
+}
