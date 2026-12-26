@@ -1,0 +1,28 @@
+Duplicate invoice abhi bhi aankh se dhoondhte ho? COUNTIF se 1 second mein pakdo! 🔍
+
+Formula:
+=COUNTIF($A$2:$A$6,A2)
+
+Kaise kaam karta hai:
+$A$2:$A$6 → poori Invoice list ($ se lock, taaki copy karne par range na hile)
+A2 → is row ka invoice number
+Result → ye number list mein kitni baar aaya
+
+Result:
+INV101 → 2 (duplicate!)
+INV102, INV103, INV104 → 1 (theek hai)
+
+Tip: seedha Yes/No chahiye to =IF(COUNTIF($A$2:$A$6,A2)>1,"Duplicate","OK") likho.
+
+Kahan use karo:
+👉 Duplicate invoice check
+👉 Repeat customer list
+👉 Double payment rokna
+👉 Data entry audit
+
+(Har Excel version mein chalta hai.)
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #msexcel #exceltricks #excelformulas #countif #duplicates #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #hinglish #officetips
