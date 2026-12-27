@@ -415,6 +415,16 @@
    "cover": "reels/2026-12-26-pm/cover.jpg",
    "page": "reels/2026-12-26-pm/",
    "caption_file": "reels/2026-12-26-pm/caption.txt"
+  },
+  {
+   "id": "2026-12-27",
+   "tip_no": 41,
+   "tag": "WORKDAY",
+   "topic": "WORKDAY se Order Date se Delivery Date nikalna (Sat-Sun chhod ke)",
+   "video": "reels/2026-12-27/reel.mp4",
+   "cover": "reels/2026-12-27/cover.jpg",
+   "page": "reels/2026-12-27/",
+   "caption_file": "reels/2026-12-27/caption.txt"
   }
  ]
 }

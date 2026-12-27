@@ -1,0 +1,31 @@
+Delivery date abhi bhi calendar pe ungli rakh ke ginte ho? WORKDAY se 1 second mein nikalo! 📦
+
+Formula:
+=WORKDAY(A2,B2)
+
+Kaise kaam karta hai:
+A2 → Order Date (start date)
+B2 → kitne working days baad
+Result → Sat-Sun chhod ke aane wali date (C column ko Date format mein rakho)
+
+Result:
+24-Dec (Thu) + 3 din → 29-Dec (Tue)
+26-Dec (Sat) + 2 din → 29-Dec (Tue)
+28-Dec (Mon) + 5 din → 04-Jan (Mon)
+30-Dec (Wed) + 4 din → 05-Jan (Tue)
+31-Dec (Thu) + 1 din → 01-Jan (Fri)
+
+Tip: holidays bhi chhodne hain? Holiday list ka range teesre argument mein do: =WORKDAY(A2,B2,$E$2:$E$5)
+
+Kahan use karo:
+👉 Delivery date
+👉 Payment due date
+👉 Project deadline
+👉 Ticket SLA date
+
+(Har Excel version mein chalta hai.)
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #msexcel #exceltricks #excelformulas #workday #deliverydate #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #hinglish #officetips
