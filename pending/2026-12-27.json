@@ -1,0 +1,230 @@
+{
+ "tag": "WORKDAY",
+ "topic": "WORKDAY se Order Date se Delivery Date nikalna (Sat-Sun chhod ke)",
+ "cover": [
+  "Delivery kab hogi?",
+  "Calendar mat gino",
+  "WORKDAY lagao"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Delivery date",
+    "calendar pe",
+    "ginte ho?"
+   ],
+   "box": [
+    "WORKDAY lagao",
+    "Sat-Sun khud skip"
+   ],
+   "say": [
+    "Delivery date अभी भी calendar पे उंगली रख के गिनते हो? ये गलती मत करो!",
+    "बस WORKDAY लगाओ, Saturday Sunday अपने आप skip हो जाएंगे।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Order Date aur kitne din",
+   "headers": [
+    "Order Date",
+    "Days",
+    "Delivery"
+   ],
+   "rows": [
+    [
+     "24-Dec",
+     "3",
+     ""
+    ],
+    [
+     "26-Dec",
+     "2",
+     ""
+    ],
+    [
+     "28-Dec",
+     "5",
+     ""
+    ],
+    [
+     "30-Dec",
+     "4",
+     ""
+    ],
+    [
+     "31-Dec",
+     "1",
+     ""
+    ]
+   ],
+   "note": [
+    "Sirf working days ginne hain",
+    "Sat-Sun nahi"
+   ],
+   "refs": true,
+   "say": [
+    "ये है data। Order की date, और delivery में कितने working days लगेंगे।",
+    "सिर्फ working days गिनने हैं, Saturday Sunday नहीं।"
+   ]
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "C2 mein ye likho",
+   "headers": [
+    "Order Date",
+    "Days",
+    "Delivery"
+   ],
+   "rows": [
+    [
+     "24-Dec",
+     "3",
+     ""
+    ],
+    [
+     "26-Dec",
+     "2",
+     ""
+    ],
+    [
+     "28-Dec",
+     "5",
+     ""
+    ],
+    [
+     "30-Dec",
+     "4",
+     ""
+    ],
+    [
+     "31-Dec",
+     "1",
+     ""
+    ]
+   ],
+   "cell": [
+    0,
+    2
+   ],
+   "text": "=WORKDAY(A2,B2)",
+   "result": "29-Dec",
+   "note": "Sat-Sun skip ho gaye!",
+   "refs": true,
+   "say": [
+    "Step one। C2 में ये formula लिखो,",
+    "equal to WORKDAY, A2 comma B2।",
+    "Enter दबाओ। Answer उनतीस December, Saturday Sunday skip हो गए!"
+   ]
+  },
+  {
+   "type": "keys",
+   "step": "Step 2",
+   "title": "C2 se C6 select karo",
+   "headers": [
+    "Order Date",
+    "Days",
+    "Delivery"
+   ],
+   "rows": [
+    [
+     "24-Dec",
+     "3",
+     "29-Dec"
+    ],
+    [
+     "26-Dec",
+     "2",
+     ""
+    ],
+    [
+     "28-Dec",
+     "5",
+     ""
+    ],
+    [
+     "30-Dec",
+     "4",
+     ""
+    ],
+    [
+     "31-Dec",
+     "1",
+     ""
+    ]
+   ],
+   "sel": [
+    0,
+    2
+   ],
+   "keys": [
+    "Ctrl",
+    "D"
+   ],
+   "fill": [
+    [
+     1,
+     2,
+     "29-Dec"
+    ],
+    [
+     2,
+     2,
+     "04-Jan"
+    ],
+    [
+     3,
+     2,
+     "05-Jan"
+    ],
+    [
+     4,
+     2,
+     "01-Jan"
+    ]
+   ],
+   "done": "Saari dates ready!",
+   "refs": true,
+   "say": [
+    "Step two। C2 से C6 तक select करो,",
+    "और दबाओ Control plus D।",
+    "सारी delivery dates ready! Weekend वाले दिन कहीं नहीं आए।"
+   ]
+  },
+  {
+   "type": "list",
+   "big": [
+    "Start date + din,",
+    "weekend chhod ke"
+   ],
+   "sub": "Kahan use karein:",
+   "items": [
+    "Delivery date",
+    "Payment due date",
+    "Project deadline",
+    "Ticket SLA date"
+   ],
+   "say": [
+    "याद रखो, start date में दिन जोड़ता है,",
+    "weekend छोड़ के।",
+    "कहाँ use करें?",
+    "Delivery date निकालने में,",
+    "Payment की due date में,",
+    "Project deadline में,",
+    "और ticket की SLA date में।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Delivery date abhi bhi calendar pe ungli rakh ke ginte ho? WORKDAY se 1 second mein nikalo! 📦\n\nFormula:\n=WORKDAY(A2,B2)\n\nKaise kaam karta hai:\nA2 → Order Date (start date)\nB2 → kitne working days baad\nResult → Sat-Sun chhod ke aane wali date (C column ko Date format mein rakho)\n\nResult:\n24-Dec (Thu) + 3 din → 29-Dec (Tue)\n26-Dec (Sat) + 2 din → 29-Dec (Tue)\n28-Dec (Mon) + 5 din → 04-Jan (Mon)\n30-Dec (Wed) + 4 din → 05-Jan (Tue)\n31-Dec (Thu) + 1 din → 01-Jan (Fri)\n\nTip: holidays bhi chhodne hain? Holiday list ka range teesre argument mein do: =WORKDAY(A2,B2,$E$2:$E$5)\n\nKahan use karo:\n👉 Delivery date\n👉 Payment due date\n👉 Project deadline\n👉 Ticket SLA date\n\n(Har Excel version mein chalta hai.)\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #msexcel #exceltricks #excelformulas #workday #deliverydate #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #hinglish #officetips",
+ "id": "2026-12-27",
+ "tip_no": 41
+}
