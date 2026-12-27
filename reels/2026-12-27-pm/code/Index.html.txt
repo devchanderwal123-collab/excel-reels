@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Onest:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--bg:#ece6ff;--ink:#1e1452;--mut:#6c62a3;--card:#fff;--tan:#ff7a1a;--tan2:#ffe2cc;--mint:#2fd08c;--mint2:#d3f7e6;--lav:#b9a8ff;--lav2:#ddd4ff;--tick:#2f8cff}
+body{font-family:'Onest','Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);padding:20px 24px;min-height:100vh;font-weight:500;font-size:16px;
+ background-image:radial-gradient(circle at 1px 1px,#d4caff 1.4px,transparent 1.6px);background-size:22px 22px}
+h1,h2,.big,.amt{font-family:'Familjen Grotesk','Onest',sans-serif}
+.top{display:flex;align-items:center;gap:14px;height:58px;margin-bottom:16px}
+h1{font-size:31px;font-weight:700;letter-spacing:-.8px;margin-right:auto;display:flex;align-items:center;gap:12px}
+h1 i{width:44px;height:44px;border-radius:14px 14px 14px 4px;background:var(--tan);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:24px}
+button{font:600 16px 'Onest','Segoe UI',Arial,sans-serif;cursor:pointer;border:0}
+#f{display:flex;background:var(--ink);padding:6px;border-radius:40px}
+#f button{background:none;color:#c9c0ff;padding:11px 20px;border-radius:40px}
+#f button.on{background:var(--tan);color:#fff}
+.g{display:grid;grid-template-columns:400px 1fr;gap:18px;height:722px}
+.side{display:flex;flex-direction:column;gap:14px}
+.hero{background:var(--ink);color:#fff;border-radius:34px 34px 34px 8px;padding:24px 26px;position:relative;overflow:hidden}
+.hero:after{content:'';position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,#ff7a1a66,transparent 70%)}
+.hero h2{font-size:19px;font-weight:600;color:#c9c0ff}
+.big{font-size:66px;font-weight:700;letter-spacing:-3px;line-height:1.05;margin:4px 0 14px}
+.met{height:16px;border-radius:10px;background:#3a2f78;overflow:hidden;display:flex}.met i{display:block;height:100%;background:var(--mint)}
+.hero small{display:flex;justify-content:space-between;margin-top:9px;font-size:15px;color:#c9c0ff}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tl{border-radius:24px;padding:16px 14px;font-weight:600;font-size:14px}.tl b{display:block;font:700 44px/1 'Familjen Grotesk',sans-serif;margin-bottom:6px;letter-spacing:-1px}
+.tl.a{background:var(--tan);color:#fff}.tl.b{background:var(--lav2)}.tl.c{background:var(--mint)}
+.old{flex:1;background:var(--card);border-radius:28px;padding:20px 22px;display:flex;flex-direction:column;border:2px dashed var(--lav)}
+.old h2{font-size:17px;font-weight:600;color:var(--mut)}
+.old .big{font-size:54px;color:var(--tan);margin:6px 0 2px}.old p{font-size:20px;font-weight:700}.old em{font-style:normal;color:var(--mut);font-size:15px}
+.feed{background:#f7f4ff;border-radius:34px;padding:18px 20px;overflow:hidden;display:flex;flex-direction:column;gap:12px;border:2px solid #fff}
+.day{align-self:center;background:var(--lav2);border-radius:20px;padding:6px 16px;font-size:14px;font-weight:600;color:var(--mut)}
+.m{display:flex;align-items:flex-start;gap:12px;flex:none}
+.av{width:50px;height:50px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;color:#fff;font-size:18px}
+.bb{background:var(--card);border-radius:6px 24px 24px 24px;padding:12px 18px;box-shadow:0 4px 0 #ddd4ff;flex:1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 16px}
+.bb b{font-size:19px}.bb small{color:var(--mut);font-size:14px;grid-column:1}.amt{font-size:30px;font-weight:700;letter-spacing:-1px;grid-row:1/3;grid-column:2;text-align:right}
+.chip{grid-column:1;justify-self:start;margin-top:5px;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700}
+.chip.l{background:var(--tan2);color:#c4500a}.chip.w{background:var(--lav2);color:var(--ink)}.chip.p{background:var(--mint2);color:#0f7a4c}
+.rm{align-self:center;background:var(--ink);color:#fff;border-radius:16px;padding:13px 18px;flex:none;width:110px}
+.rm.done{background:var(--mint2);color:#0f7a4c}.rm:disabled{opacity:.35;cursor:default}
+.out{align-self:flex-end;background:var(--tan);color:#fff;border-radius:22px 22px 6px 22px;padding:10px 16px;font-weight:600;font-size:15px;margin:-4px 122px 0 0;transform-origin:100% 0;flex:none}
+.out span{margin-left:10px;color:#fff;font-weight:800;letter-spacing:-3px}
+.empty{color:var(--mut);text-align:center;margin-top:40px}
+@media(max-width:800px){body{padding:14px}.top{height:auto;flex-wrap:wrap;gap:10px}h1{font-size:24px}#f button{padding:9px 11px;font-size:14px}
+.g{grid-template-columns:1fr;height:auto}.big{font-size:46px}.old{display:none}.feed{padding:12px}.amt{font-size:22px}.rm{width:auto;padding:10px 12px}.out{margin-right:0}.bb{padding:10px 12px}.av{width:40px;height:40px;font-size:15px}}
+</style>
+</head>
+<body>
+<div class="top"><h1><i>&#8377;</i>Udhaar Book</h1><div id="f"></div></div>
+<div class="g" id="body">
+  <div class="side">
+    <div class="hero"><h2>Kul baaki payment</h2><div class="big" id="tot"></div><div class="met"><i id="met"></i></div><small><span id="got"></span><span id="pc"></span></small></div>
+    <div class="tiles"><div class="tl a"><b id="nl"></b>Late</div><div class="tl b"><b id="nw"></b>Is hafte</div><div class="tl c"><b id="ns"></b>Aaj remind</div></div>
+    <div class="old"><h2>Sabse purana udhaar</h2><div class="big" id="od"></div><p id="on"></p><em id="oa"></em></div>
+  </div>
+  <div class="feed" id="feed"></div>
+</div>
+<script>
+var TODAY = ''; // khali = aaj ki date
+var ROWS = [], filter = 'Sab', last = null;
+var FILTERS = ['Sab', 'Late', 'Is hafte', 'Paid'];
+var COLS = ['#ff7a1a', '#1e1452', '#2fd08c', '#8f78ff', '#ff4f7b', '#2f8cff'];
+var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+function $(id) { return document.getElementById(id); }
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function rs(n) { return '\u20B9' + Math.round(n).toLocaleString('en-IN'); }
+function today() {
+  if (TODAY) return TODAY;
+  var d = new Date();
+  return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+}
+function days(due) { // due - aaj, din mein
+  var a = today().split('-'), b = due.split('-');
+  return Math.round((Date.UTC(b[0], b[1] - 1, b[2]) - Date.UTC(a[0], a[1] - 1, a[2])) / 864e5);
+}
+function initials(n) { var p = n.split(' '); return (p[0].charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : '')).toUpperCase(); }
+
+// Ek filter ke saare numbers nikalo
+function calc(f) {
+  var c = { f: f, due: 0, paid: 0, late: 0, week: 0, sent: 0, list: [], oldest: null }, i, r, d, kind;
+  for (i = 0; i < ROWS.length; i++) {
+    r = ROWS[i]; d = days(r[4]);
+    kind = r[5] === 'Paid' ? 'p' : d < 0 ? 'l' : d <= 7 ? 'w' : 'n';
+    if (kind === 'p') c.paid += r[3]; else c.due += r[3];
+    if (kind === 'l') { c.late++; if (!c.oldest || d < c.oldest.d) c.oldest = { r: r, d: d }; }
+    if (kind === 'w') c.week++;
+    if (r[6] === today()) c.sent++;
+    if (f === 'Late' && kind !== 'l' || f === 'Is hafte' && kind !== 'w' || f === 'Paid' && kind !== 'p') continue;
+    c.list.push({ r: r, d: d, kind: kind, sent: r[6] === today() });
+  }
+  c.list.sort(function (x, y) { return (x.kind === 'p') - (y.kind === 'p') || x.d - y.d; });
+  return c;
+}
+
+// a se b tak animate: k = 0 se 1
+function draw(a, b, k) {
+  function mix(x, y) { return (x || 0) + ((y || 0) - (x || 0)) * k; }
+  var i, e, j, it, box, was = {}, all = mix(a.due + a.paid, b.due + b.paid);
+  $('tot').textContent = rs(mix(a.due, b.due));
+  $('met').style.width = (all ? mix(a.paid, b.paid) / all * 100 : 0) + '%';
+  $('got').textContent = rs(mix(a.paid, b.paid)) + ' mil gaya';
+  $('pc').textContent = (all ? Math.round(mix(a.paid, b.paid) / all * 100) : 0) + '%';
+  $('nl').textContent = Math.round(mix(a.late, b.late));
+  $('nw').textContent = Math.round(mix(a.week, b.week));
+  $('ns').textContent = Math.round(mix(a.sent, b.sent));
+  if (b.oldest) {
+    $('od').textContent = Math.round(mix(a.oldest ? -a.oldest.d : 0, -b.oldest.d)) + ' din';
+    $('on').textContent = b.oldest.r[1]; $('oa').textContent = rs(b.oldest.r[3]) + ' baaki';
+  } else { $('od').textContent = '0 din'; $('on').textContent = 'Sab time par'; $('oa').textContent = ''; }
+
+  for (i = 0; i < (a.list || []).length; i++) was[a.list[i].r[0]] = a.list[i];
+  box = $('feed'); box.textContent = '';
+  box.appendChild(el('div', 'day', 'Aaj, ' + Number(today().substring(8)) + ' ' + MON[Number(today().substring(5, 7)) - 1]));
+  if (!b.list.length) box.appendChild(el('div', 'empty', 'Is filter mein koi payment nahi'));
+  for (i = 0; i < b.list.length; i++) {
+    it = b.list[i];
+    var fresh = a.f !== b.f || !was[it.r[0]], q = fresh ? Math.max(0, Math.min(1, k * 2.4 - i * .18)) : 1;
+    e = el('div', 'm'); e.style.opacity = q; e.style.transform = 'translateY(' + (1 - q) * 26 + 'px)';
+    j = e.appendChild(el('i', 'av', initials(it.r[1]))); j.style.background = COLS[(it.r[0] - 2) % COLS.length];
+    j = e.appendChild(el('div', 'bb'));
+    j.appendChild(el('b', '', it.r[1]));
+    j.appendChild(el('div', 'amt', rs(it.r[3])));
+    j.appendChild(el('small', '', it.r[2] + ' \u00b7 due ' + Number(it.r[4].substring(8)) + ' ' + MON[Number(it.r[4].substring(5, 7)) - 1]));
+    j.appendChild(el('span', 'chip ' + it.kind, it.kind === 'p' ? 'Paid \u2713' : it.d < 0 ? -it.d + ' din late' : it.d === 0 ? 'Aaj due' : it.d + ' din baaki'));
+    j = e.appendChild(el('button', 'rm' + (it.sent ? ' done' : ''), it.sent ? 'Bheja' : 'Remind'));
+    j.disabled = it.kind === 'p';
+    j.onclick = (function (row) { return function () { remind(row, this); }; })(it.r[0]);
+    box.appendChild(e);
+    if (it.sent) {
+      var s = fresh || !was[it.r[0]].sent ? k : 1;
+      j = el('div', 'out', 'Reminder bheja'); j.appendChild(el('span', '', '\u2713\u2713')).style.color = s > .6 ? '#fff' : '#ffd3b0';
+      j.style.opacity = Math.min(1, s * 2); j.style.transform = 'scale(' + (.6 + .4 * Math.min(1, s * 1.6)) + ')';
+      box.appendChild(j);
+    }
+  }
+}
+function remind(row, btn) {
+  btn.disabled = true; btn.textContent = '...';
+  google.script.run.withSuccessHandler(function (d) {
+    for (var i = 0; i < ROWS.length; i++) if (ROWS[i][0] === row) ROWS[i][6] = d;
+    pick(filter);
+  }).withFailureHandler(function (e) { btn.disabled = false; btn.textContent = 'Remind'; alert(e.message); }).markReminded(row);
+}
+function buttons() {
+  var box = $('f'), i, b; box.textContent = '';
+  for (i = 0; i < FILTERS.length; i++) {
+    b = el('button', FILTERS[i] === filter ? 'on' : '', FILTERS[i]);
+    b.onclick = (function (n) { return function () { pick(n); }; })(FILTERS[i]);
+    box.appendChild(b);
+  }
+}
+var ZERO = { list: [] };
+function pick(n) {
+  filter = n; buttons();
+  var from = last || ZERO, to = calc(n), s = null;
+  last = to;
+  function step(ts) {
+    if (last !== to) return;
+    if (s === null) s = ts;
+    var x = Math.min(1, (ts - s) / 700);
+    draw(from, to, 1 - Math.pow(1 - x, 3));
+    if (x < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+function setRows(rows) { ROWS = rows; }
+function fail(e) { $('body').textContent = 'Error: ' + e.message; }
+if (window.google && google.script) {
+  google.script.run.withSuccessHandler(function (rows) { setRows(rows); pick('Sab'); }).withFailureHandler(fail).getPayments();
+}
+</script>
+</body>
+</html>

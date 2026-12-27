@@ -1,0 +1,7 @@
+{
+ "id": "2026-12-27-pm",
+ "tip_no": 42,
+ "tag": "Payment Reminder App",
+ "topic": "Payment reminder web app: udhaar list, late filter aur 1-click Remind (Google Sheets + Apps Script)",
+ "caption": "Udhaar ka hisaab ab diary mein nahi, 1 click mein 💸\n\nGoogle Sheet + Apps Script se bana free Payment Reminder web app:\n1️⃣ Sheet mein Name, Phone, Amount, Due Date, Status likho\n2️⃣ Code.gs aur Index.html Apps Script mein paste karo\n3️⃣ Deploy > Web app, aur link phone par kholo\n\n✅ Kul baaki payment aur kitna mil gaya, live meter ke saath\n✅ Late / Is hafte / Paid filter, har customer ka \"kitne din late\" chip\n✅ Remind button dabao, Sheet mein aaj ki date likh jaati hai\n✅ \"Aaj remind\" counter aur sabse purana udhaar ek nazar mein\n\nComment mein \"REMINDER\" likho 👇 DM mein bhej dunga.\nSave karo, kaam aayega 📌\nFollow karo Google Sheets, Apps Script aur automation ke liye.\n\n#googlesheets #appsscript #paymentreminder #udhaar #smallbusiness #automation #excelhindi #dukaan #nocode #productivity"
+}

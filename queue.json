@@ -425,6 +425,18 @@
    "cover": "reels/2026-12-27/cover.jpg",
    "page": "reels/2026-12-27/",
    "caption_file": "reels/2026-12-27/caption.txt"
+  },
+  {
+   "id": "2026-12-27-pm",
+   "tip_no": 42,
+   "tag": "Payment Reminder App",
+   "topic": "Payment reminder web app: udhaar list, late filter aur 1-click Remind (Google Sheets + Apps Script)",
+   "design": "chat feed | lavender mist with deep indigo, tangerine and mint | customer chat bubbles with amount and days-late chips | tangerine Reminder bheja bubble pops out with double ticks and Aaj remind counter jumps",
+   "format": "A",
+   "video": "reels/2026-12-27-pm/reel.mp4",
+   "cover": "reels/2026-12-27-pm/cover.jpg",
+   "page": "reels/2026-12-27-pm/",
+   "caption_file": "reels/2026-12-27-pm/caption.txt"
   }
  ]
 }
