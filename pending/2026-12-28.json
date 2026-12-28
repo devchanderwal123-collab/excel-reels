@@ -1,0 +1,230 @@
+{
+ "tag": "LEN",
+ "topic": "LEN + IF se Mobile number check: 10 digit hai to OK, warna Galat",
+ "cover": [
+  "Mobile number",
+  "galat to nahi?",
+  "LEN se check karo"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Mobile number",
+    "aankh se check",
+    "karte ho?"
+   ],
+   "box": [
+    "LEN + IF lagao",
+    "10 digit = OK"
+   ],
+   "say": [
+    "Customer list के mobile numbers अभी भी आँख से check करते हो? Galat number छूट जाएगा!",
+    "बस LEN और IF लगाओ, दस digit हैं तो OK।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Customer aur Mobile number",
+   "headers": [
+    "Name",
+    "Mobile",
+    "Check"
+   ],
+   "rows": [
+    [
+     "Ravi",
+     "9876543210",
+     ""
+    ],
+    [
+     "Neha",
+     "98765432",
+     ""
+    ],
+    [
+     "Amit",
+     "9123456780",
+     ""
+    ],
+    [
+     "Pooja",
+     "98111222333",
+     ""
+    ],
+    [
+     "Sunil",
+     "9988776655",
+     ""
+    ]
+   ],
+   "note": [
+    "Sahi number = 10 digit",
+    "kam ya zyada = Galat"
+   ],
+   "refs": true,
+   "say": [
+    "ये है data। Customer का नाम और उसका mobile number।",
+    "सही number में दस digit होते हैं, कम या ज़्यादा मतलब galat।"
+   ]
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "C2 mein ye likho",
+   "headers": [
+    "Name",
+    "Mobile",
+    "Check"
+   ],
+   "rows": [
+    [
+     "Ravi",
+     "9876543210",
+     ""
+    ],
+    [
+     "Neha",
+     "98765432",
+     ""
+    ],
+    [
+     "Amit",
+     "9123456780",
+     ""
+    ],
+    [
+     "Pooja",
+     "98111222333",
+     ""
+    ],
+    [
+     "Sunil",
+     "9988776655",
+     ""
+    ]
+   ],
+   "cell": [
+    0,
+    2
+   ],
+   "text": "=IF(LEN(B2)=10,\"OK\",\"Galat\")",
+   "result": "OK",
+   "note": "LEN digits ginta hai!",
+   "refs": true,
+   "say": [
+    "Step one। C2 में ये formula लिखो,",
+    "equal to IF, LEN B2 equal to दस, फिर OK, नहीं तो Galat।",
+    "Enter दबाओ। Ravi का number दस digit का है, तो OK!"
+   ]
+  },
+  {
+   "type": "keys",
+   "step": "Step 2",
+   "title": "C2 se C6 select karo",
+   "headers": [
+    "Name",
+    "Mobile",
+    "Check"
+   ],
+   "rows": [
+    [
+     "Ravi",
+     "9876543210",
+     "OK"
+    ],
+    [
+     "Neha",
+     "98765432",
+     ""
+    ],
+    [
+     "Amit",
+     "9123456780",
+     ""
+    ],
+    [
+     "Pooja",
+     "98111222333",
+     ""
+    ],
+    [
+     "Sunil",
+     "9988776655",
+     ""
+    ]
+   ],
+   "sel": [
+    0,
+    2
+   ],
+   "keys": [
+    "Ctrl",
+    "D"
+   ],
+   "fill": [
+    [
+     1,
+     2,
+     "Galat"
+    ],
+    [
+     2,
+     2,
+     "OK"
+    ],
+    [
+     3,
+     2,
+     "Galat"
+    ],
+    [
+     4,
+     2,
+     "OK"
+    ]
+   ],
+   "done": "2 galat number mile!",
+   "refs": true,
+   "say": [
+    "Step two। C2 से C6 तक select करो,",
+    "और दबाओ Control plus D।",
+    "दो galat numbers पकड़े गए! Neha का आठ digit, और Pooja का ग्यारह।"
+   ]
+  },
+  {
+   "type": "list",
+   "big": [
+    "LEN = kitne",
+    "characters hain"
+   ],
+   "sub": "Kahan use karein:",
+   "items": [
+    "Mobile number check",
+    "PAN (10) check",
+    "Pincode (6) check",
+    "GSTIN (15) check"
+   ],
+   "say": [
+    "याद रखो, LEN बताता है",
+    "कितने characters हैं।",
+    "कहाँ use करें?",
+    "Mobile number check करने में,",
+    "PAN के दस characters में,",
+    "Pincode के छह digit में,",
+    "और GSTIN के पंद्रह characters में।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Customer list ke mobile numbers abhi bhi aankh se check karte ho? LEN + IF se 1 second mein galat number pakdo! 📱\n\nFormula:\n=IF(LEN(B2)=10,\"OK\",\"Galat\")\n\nKaise kaam karta hai:\nLEN(B2) → B2 mein kitne characters/digits hain\n=10 → sahi mobile number\nIF → 10 hai to \"OK\", warna \"Galat\"\n\nResult:\nRavi 9876543210 (10) → OK\nNeha 98765432 (8) → Galat\nAmit 9123456780 (10) → OK\nPooja 98111222333 (11) → Galat\nSunil 9988776655 (10) → OK\n\nTip: number mein space ya +91 hai to LEN unhe bhi ginta hai. Pehle TRIM / Find & Replace se saaf karo.\n\nKahan use karo:\n👉 Mobile number check\n👉 PAN (10 characters) check\n👉 Pincode (6 digit) check\n👉 GSTIN (15 characters) check\n\n(Har Excel version mein chalta hai.)\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #msexcel #exceltricks #excelformulas #len #datacleaning #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #hinglish #officetips",
+ "id": "2026-12-28",
+ "tip_no": 43
+}
