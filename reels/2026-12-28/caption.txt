@@ -1,0 +1,31 @@
+Customer list ke mobile numbers abhi bhi aankh se check karte ho? LEN + IF se 1 second mein galat number pakdo! 📱
+
+Formula:
+=IF(LEN(B2)=10,"OK","Galat")
+
+Kaise kaam karta hai:
+LEN(B2) → B2 mein kitne characters/digits hain
+=10 → sahi mobile number
+IF → 10 hai to "OK", warna "Galat"
+
+Result:
+Ravi 9876543210 (10) → OK
+Neha 98765432 (8) → Galat
+Amit 9123456780 (10) → OK
+Pooja 98111222333 (11) → Galat
+Sunil 9988776655 (10) → OK
+
+Tip: number mein space ya +91 hai to LEN unhe bhi ginta hai. Pehle TRIM / Find & Replace se saaf karo.
+
+Kahan use karo:
+👉 Mobile number check
+👉 PAN (10 characters) check
+👉 Pincode (6 digit) check
+👉 GSTIN (15 characters) check
+
+(Har Excel version mein chalta hai.)
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #msexcel #exceltricks #excelformulas #len #datacleaning #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #hinglish #officetips

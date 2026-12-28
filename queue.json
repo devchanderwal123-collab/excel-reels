@@ -437,6 +437,16 @@
    "cover": "reels/2026-12-27-pm/cover.jpg",
    "page": "reels/2026-12-27-pm/",
    "caption_file": "reels/2026-12-27-pm/caption.txt"
+  },
+  {
+   "id": "2026-12-28",
+   "tip_no": 43,
+   "tag": "LEN",
+   "topic": "LEN + IF se Mobile number check: 10 digit hai to OK, warna Galat",
+   "video": "reels/2026-12-28/reel.mp4",
+   "cover": "reels/2026-12-28/cover.jpg",
+   "page": "reels/2026-12-28/",
+   "caption_file": "reels/2026-12-28/caption.txt"
   }
  ]
 }
