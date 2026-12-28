@@ -1,0 +1,7 @@
+{
+ "id": "2026-12-28-pm",
+ "tip_no": 44,
+ "tag": "Factory Meter App",
+ "topic": "Production tracker web app: machine speedometers, reject siren, shift report email",
+ "caption": "Factory ka poora production ab ek live meter par 🏭⚡\n\nGoogle Sheet + Apps Script se bana real web app, code neeche Comment karke lo.\n\n3 steps:\n1️⃣ Google Sheet mein \"Production\" tab banao: Machine, Line, Target, Made, Reject\n2️⃣ Extensions > Apps Script mein Code.gs aur Index.html paste karo, SHEET_ID daalo\n3️⃣ Deploy > Web app, link phone par kholo\n\n✅ Har machine ka speedometer: target ka kitna % bana\n✅ Line chuno (Cutting, Silai, Packing), meters turant badal jaate hain\n✅ 5% se zyada reject par laal siren blink karta hai\n✅ Ek click mein \"Target se peeche\" machines ki shift report email\n\nComment mein \"FACTORY\" likho 👇 DM mein bhej dunga.\nSave karo, kaam aayega 📌\nFollow @mis_tips_hindi for Google Sheets, Apps Script aur automation tips.\n\n#googlesheets #appsscript #automation #productiontracker #factory #manufacturing #misreport #exceltips #dashboard #hinglish"
+}

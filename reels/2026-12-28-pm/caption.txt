@@ -1,0 +1,19 @@
+Factory ka poora production ab ek live meter par 🏭⚡
+
+Google Sheet + Apps Script se bana real web app, code neeche Comment karke lo.
+
+3 steps:
+1️⃣ Google Sheet mein "Production" tab banao: Machine, Line, Target, Made, Reject
+2️⃣ Extensions > Apps Script mein Code.gs aur Index.html paste karo, SHEET_ID daalo
+3️⃣ Deploy > Web app, link phone par kholo
+
+✅ Har machine ka speedometer: target ka kitna % bana
+✅ Line chuno (Cutting, Silai, Packing), meters turant badal jaate hain
+✅ 5% se zyada reject par laal siren blink karta hai
+✅ Ek click mein "Target se peeche" machines ki shift report email
+
+Comment mein "FACTORY" likho 👇 DM mein bhej dunga.
+Save karo, kaam aayega 📌
+Follow @mis_tips_hindi for Google Sheets, Apps Script aur automation tips.
+
+#googlesheets #appsscript #automation #productiontracker #factory #manufacturing #misreport #exceltips #dashboard #hinglish

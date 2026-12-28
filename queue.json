@@ -447,6 +447,18 @@
    "cover": "reels/2026-12-28/cover.jpg",
    "page": "reels/2026-12-28/",
    "caption_file": "reels/2026-12-28/caption.txt"
+  },
+  {
+   "id": "2026-12-28-pm",
+   "tip_no": 44,
+   "tag": "Factory Meter App",
+   "topic": "Production tracker web app: machine speedometers, reject siren, shift report email",
+   "design": "control-room wall | graphite black with molten orange, electric lime, ice blue and hazard yellow stripes | speedometer dials per machine with sweeping needles | red reject siren light blinks on the worst machine",
+   "format": "C",
+   "video": "reels/2026-12-28-pm/reel.mp4",
+   "cover": "reels/2026-12-28-pm/cover.jpg",
+   "page": "reels/2026-12-28-pm/",
+   "caption_file": "reels/2026-12-28-pm/caption.txt"
   }
  ]
 }
