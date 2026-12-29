@@ -1,0 +1,17 @@
+Quotation banane mein ab 10 minute nahi, 10 second lagenge 😎
+
+Google Sheet + Apps Script se bana apna Quotation App:
+1️⃣ Google Sheet mein "Rates" tab banao: Item, Category, Unit, Rate
+2️⃣ Apps Script mein Code.gs + Index.html paste karo
+3️⃣ Deploy > Web app, aur link laptop ya phone par kholo
+
+✅ + / − dabao, quotation paper par line aur total khud banta hai
+✅ GST 18% ek click mein on/off
+✅ Save karte hi "Quotes" tab mein QT number ke saath entry
+✅ Rate hamesha Sheet se, galat qty ya galat item save nahi hota
+
+Comment mein "QUOTE" likho 👇 DM mein bhej dunga.
+Save karo, kaam aayega 📌
+Follow karo Google Sheets, Apps Script aur automation ke aise aur tips ke liye.
+
+#googlesheets #appsscript #quotation #smallbusiness #automation #exceltips #hinglish #nocode #gst #businesstools #productivity

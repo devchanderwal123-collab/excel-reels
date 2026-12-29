@@ -1,0 +1,7 @@
+{
+ "id": "2026-12-29-pm",
+ "tip_no": 46,
+ "tag": "Quotation App",
+ "topic": "Quotation Maker app: Google Sheets + Apps Script",
+ "caption": "Quotation banane mein ab 10 minute nahi, 10 second lagenge 😎\n\nGoogle Sheet + Apps Script se bana apna Quotation App:\n1️⃣ Google Sheet mein \"Rates\" tab banao: Item, Category, Unit, Rate\n2️⃣ Apps Script mein Code.gs + Index.html paste karo\n3️⃣ Deploy > Web app, aur link laptop ya phone par kholo\n\n✅ + / − dabao, quotation paper par line aur total khud banta hai\n✅ GST 18% ek click mein on/off\n✅ Save karte hi \"Quotes\" tab mein QT number ke saath entry\n✅ Rate hamesha Sheet se, galat qty ya galat item save nahi hota\n\nComment mein \"QUOTE\" likho 👇 DM mein bhej dunga.\nSave karo, kaam aayega 📌\nFollow karo Google Sheets, Apps Script aur automation ke aise aur tips ke liye.\n\n#googlesheets #appsscript #quotation #smallbusiness #automation #exceltips #hinglish #nocode #gst #businesstools #productivity"
+}

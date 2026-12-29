@@ -469,6 +469,18 @@
    "cover": "reels/2026-12-29/cover.jpg",
    "page": "reels/2026-12-29/",
    "caption_file": "reels/2026-12-29/caption.txt"
+  },
+  {
+   "id": "2026-12-29-pm",
+   "tip_no": 46,
+   "tag": "Quotation App",
+   "topic": "Quotation Maker app: Google Sheets + Apps Script",
+   "design": "split screen | terracotta clay with paper cream, deep navy ink and mint | catalogue tiles beside a taped paper quotation sheet | quotation slides into a navy envelope that closes with a mint wax seal",
+   "format": "A",
+   "video": "reels/2026-12-29-pm/reel.mp4",
+   "cover": "reels/2026-12-29-pm/cover.jpg",
+   "page": "reels/2026-12-29-pm/",
+   "caption_file": "reels/2026-12-29-pm/caption.txt"
   }
  ]
 }
