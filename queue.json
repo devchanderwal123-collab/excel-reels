@@ -459,6 +459,16 @@
    "cover": "reels/2026-12-28-pm/cover.jpg",
    "page": "reels/2026-12-28-pm/",
    "caption_file": "reels/2026-12-28-pm/caption.txt"
+  },
+  {
+   "id": "2026-12-29",
+   "tip_no": 45,
+   "tag": "EDATE",
+   "topic": "EDATE se Purchase Date se Warranty Expiry Date nikalna (months jod ke)",
+   "video": "reels/2026-12-29/reel.mp4",
+   "cover": "reels/2026-12-29/cover.jpg",
+   "page": "reels/2026-12-29/",
+   "caption_file": "reels/2026-12-29/caption.txt"
   }
  ]
 }
