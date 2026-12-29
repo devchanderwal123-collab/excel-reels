@@ -1,0 +1,230 @@
+{
+ "tag": "EDATE",
+ "topic": "EDATE se Purchase Date se Warranty Expiry Date nikalna (months jod ke)",
+ "cover": [
+  "Warranty kab khatam?",
+  "Months mat gino",
+  "EDATE lagao"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Warranty expiry",
+    "ungli pe months",
+    "ginte ho?"
+   ],
+   "box": [
+    "EDATE lagao",
+    "Months khud jud jaayenge"
+   ],
+   "say": [
+    "Warranty की expiry date अभी भी उंगली पे months गिन के निकालते हो?",
+    "बस EDATE लगाओ, months अपने आप जुड़ जाएंगे।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Purchase Date aur Warranty",
+   "headers": [
+    "Purchase",
+    "Months",
+    "Expiry"
+   ],
+   "rows": [
+    [
+     "15-Jan-26",
+     "12",
+     ""
+    ],
+    [
+     "10-Mar-26",
+     "6",
+     ""
+    ],
+    [
+     "31-Aug-25",
+     "6",
+     ""
+    ],
+    [
+     "20-Jul-26",
+     "24",
+     ""
+    ],
+    [
+     "05-Oct-26",
+     "18",
+     ""
+    ]
+   ],
+   "note": [
+    "Months jodne hain",
+    "Din nahi"
+   ],
+   "refs": true,
+   "say": [
+    "ये है data। Purchase की date, और warranty कितने months की है।",
+    "यहाँ months जोड़ने हैं, दिन नहीं।"
+   ]
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "C2 mein ye likho",
+   "headers": [
+    "Purchase",
+    "Months",
+    "Expiry"
+   ],
+   "rows": [
+    [
+     "15-Jan-26",
+     "12",
+     ""
+    ],
+    [
+     "10-Mar-26",
+     "6",
+     ""
+    ],
+    [
+     "31-Aug-25",
+     "6",
+     ""
+    ],
+    [
+     "20-Jul-26",
+     "24",
+     ""
+    ],
+    [
+     "05-Oct-26",
+     "18",
+     ""
+    ]
+   ],
+   "cell": [
+    0,
+    2
+   ],
+   "text": "=EDATE(A2,B2)",
+   "result": "15-Jan-27",
+   "note": "12 months baad, same date!",
+   "refs": true,
+   "say": [
+    "Step one। C2 में ये formula लिखो,",
+    "equal to EDATE, A2 comma B2।",
+    "Enter दबाओ। Answer पंद्रह January twenty seven, ठीक बारह months बाद!"
+   ]
+  },
+  {
+   "type": "keys",
+   "step": "Step 2",
+   "title": "C2 se C6 select karo",
+   "headers": [
+    "Purchase",
+    "Months",
+    "Expiry"
+   ],
+   "rows": [
+    [
+     "15-Jan-26",
+     "12",
+     "15-Jan-27"
+    ],
+    [
+     "10-Mar-26",
+     "6",
+     ""
+    ],
+    [
+     "31-Aug-25",
+     "6",
+     ""
+    ],
+    [
+     "20-Jul-26",
+     "24",
+     ""
+    ],
+    [
+     "05-Oct-26",
+     "18",
+     ""
+    ]
+   ],
+   "sel": [
+    0,
+    2
+   ],
+   "keys": [
+    "Ctrl",
+    "D"
+   ],
+   "fill": [
+    [
+     1,
+     2,
+     "10-Sep-26"
+    ],
+    [
+     2,
+     2,
+     "28-Feb-26"
+    ],
+    [
+     3,
+     2,
+     "20-Jul-28"
+    ],
+    [
+     4,
+     2,
+     "05-Apr-28"
+    ]
+   ],
+   "done": "31-Aug se 28-Feb, sahi!",
+   "refs": true,
+   "say": [
+    "Step two। C2 से C6 तक select करो,",
+    "और दबाओ Control plus D।",
+    "सारी expiry dates ready! इकतीस August के छह months बाद, अट्ठाईस February, month end भी सही।"
+   ]
+  },
+  {
+   "type": "list",
+   "big": [
+    "Date + months,",
+    "month end bhi sahi"
+   ],
+   "sub": "Kahan use karein:",
+   "items": [
+    "Warranty expiry",
+    "Subscription renewal",
+    "Loan EMI dates",
+    "Probation end date"
+   ],
+   "say": [
+    "याद रखो, date में months जोड़ता है,",
+    "और month end भी सही रखता है।",
+    "कहाँ use करें?",
+    "Warranty expiry में,",
+    "Subscription renewal में,",
+    "Loan की EMI dates में,",
+    "और probation की end date में।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Warranty expiry abhi bhi ungli pe months gin ke nikalte ho? EDATE se 1 second mein nikalo! 📅\n\nFormula:\n=EDATE(A2,B2)\n\nKaise kaam karta hai:\nA2 → Purchase Date (start date)\nB2 → kitne months jodne hain\nResult → utne months baad wali date (C column ko Date format mein rakho, warna number dikhega)\n\nResult:\n15-Jan-26 + 12 → 15-Jan-27\n10-Mar-26 + 6 → 10-Sep-26\n31-Aug-25 + 6 → 28-Feb-26 (month end khud adjust)\n20-Jul-26 + 24 → 20-Jul-28\n05-Oct-26 + 18 → 05-Apr-28\n\nTip: peeche ki date chahiye? Minus months do: =EDATE(A2,-3)\n\nKahan use karo:\n👉 Warranty expiry\n👉 Subscription renewal\n👉 Loan EMI dates\n👉 Probation end date\n\n(Har Excel version mein chalta hai.)\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #msexcel #exceltricks #excelformulas #edate #warranty #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #hinglish #officetips",
+ "id": "2026-12-29",
+ "tip_no": 45
+}
