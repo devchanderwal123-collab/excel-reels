@@ -491,6 +491,18 @@
    "cover": "reels/2026-12-30/cover.jpg",
    "page": "reels/2026-12-30/",
    "caption_file": "reels/2026-12-30/caption.txt"
+  },
+  {
+   "id": "2026-12-30-pm",
+   "tip_no": 48,
+   "tag": "Room Booking App",
+   "topic": "Kamra Live: Google Sheet + Apps Script se hotel rooms ka live board (floor-wise occupancy, HOUSEFULL sign, khali list email)",
+   "design": "hotel tower facade of room windows | dusk sky aubergine to rose and peach with gold windows and neon teal | lit hotel windows with guest silhouettes and a sliding lift car | rooftop neon VACANCY sign flickers to red HOUSEFULL when a full floor is picked",
+   "format": "C",
+   "video": "reels/2026-12-30-pm/reel.mp4",
+   "cover": "reels/2026-12-30-pm/cover.jpg",
+   "page": "reels/2026-12-30-pm/",
+   "caption_file": "reels/2026-12-30-pm/caption.txt"
   }
  ]
 }

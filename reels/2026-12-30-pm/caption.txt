@@ -1,0 +1,17 @@
+Hotel ya guest house ke kamre ab register mein nahi, live board par 🏨✨
+
+Google Sheet + Apps Script se bana Kamra Live app:
+1️⃣ Sheet mein "Rooms" tab banao: Room, Floor, Type, Status, Guest, Rate
+2️⃣ Code.gs aur Index.html Apps Script mein paste karo, SHEET_ID daalo
+3️⃣ Deploy > Web app, link phone par kholo
+
+✅ Har room ek khidki: Booked = peeli light, Khali = teal glow, Safai = lilac
+✅ Lift wale buttons se floor chuno, lift wahin chali jaati hai
+✅ Floor full ho to roof par HOUSEFULL board jal uthta hai
+✅ Occupancy %, aaj ki kamai aur khali rooms ki list ek click mein email
+
+Comment mein "ROOM" likho 👇 DM mein bhej dunga.
+Save karo, kaam aayega 📌
+Follow karo @mis_tips_hindi for Google Sheets, Apps Script aur automation tips.
+
+#googlesheets #appsscript #hotelmanagement #guesthouse #roombooking #automation #excelhindi #mistips #nocode #smallbusiness

@@ -1,0 +1,48 @@
+// Kamra Live - Google Sheets + Apps Script room booking board
+// Sheet ka tab: Rooms | Row 1 headers: Room, Floor, Type, Status, Guest, Rate
+// Status: Booked, Khali ya Safai
+var SHEET_ID = 'YOUR_SHEET_ID';
+var EMAIL = 'aap@example.com'; // khali rooms ki list yahan jayegi
+
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Index')
+    .setTitle('Kamra Live')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+function getRooms() {
+  var sh = SpreadsheetApp.openById(SHEET_ID)
+    .getSheetByName('Rooms');
+  if (!sh) throw new Error('Tab nahi mila: Rooms');
+  var rows = sh.getDataRange().getValues();
+  rows.shift();
+  return rows.filter(hasRoom).map(toRoom);
+}
+
+function toRoom(r) {
+  return {
+    no: String(r[0]), floor: String(r[1]),
+    type: String(r[2]), status: String(r[3]),
+    guest: String(r[4]), rate: Number(r[5]) || 0
+  };
+}
+
+function isFree(rm) {
+  return rm.status === 'Khali';
+}
+
+function emailFreeRooms() {
+  var free = getRooms().filter(isFree);
+  if (!free.length) return 0;
+  MailApp.sendEmail(EMAIL, 'Aaj ke khali rooms',
+    free.map(toLine).join('\n'));
+  return free.length;
+}
+
+function toLine(rm) {
+  return 'Room ' + rm.no + ' (' + rm.type + '): Rs ' + rm.rate;
+}
+
+function hasRoom(r) {
+  return String(r[0]).trim() !== '';
+}
