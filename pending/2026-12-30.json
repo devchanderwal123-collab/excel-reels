@@ -1,0 +1,230 @@
+{
+ "tag": "ISNUMBER-SEARCH",
+ "topic": "IF + ISNUMBER + SEARCH se check karna ki text mein koi word hai ya nahi (Address mein Delhi)",
+ "cover": [
+  "Address mein",
+  "Delhi hai ya nahi?",
+  "SEARCH se pakdo"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Address mein",
+    "Delhi dhoondhne",
+    "ek-ek padhte ho?"
+   ],
+   "box": [
+    "ISNUMBER + SEARCH",
+    "word mila to Yes"
+   ],
+   "say": [
+    "Address list में Delhi वाले customers अभी भी एक-एक address पढ़ के ढूँढते हो?",
+    "बस ISNUMBER और SEARCH लगाओ, word मिला तो Yes।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Customer aur Address",
+   "headers": [
+    "Name",
+    "Address",
+    "Delhi?"
+   ],
+   "rows": [
+    [
+     "Ravi",
+     "Rohini, Delhi",
+     ""
+    ],
+    [
+     "Neha",
+     "Andheri, Mumbai",
+     ""
+    ],
+    [
+     "Amit",
+     "Saket, New Delhi",
+     ""
+    ],
+    [
+     "Pooja",
+     "Sec 18, Noida",
+     ""
+    ],
+    [
+     "Sunil",
+     "Dwarka, delhi",
+     ""
+    ]
+   ],
+   "note": [
+    "Delhi wale pakadne hain",
+    "address mein kahin bhi"
+   ],
+   "refs": true,
+   "say": [
+    "ये है data। Customer का नाम और उसका address।",
+    "Delhi वाले पकड़ने हैं, address में Delhi कहीं भी हो।"
+   ]
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "C2 mein ye likho",
+   "headers": [
+    "Name",
+    "Address",
+    "Delhi?"
+   ],
+   "rows": [
+    [
+     "Ravi",
+     "Rohini, Delhi",
+     ""
+    ],
+    [
+     "Neha",
+     "Andheri, Mumbai",
+     ""
+    ],
+    [
+     "Amit",
+     "Saket, New Delhi",
+     ""
+    ],
+    [
+     "Pooja",
+     "Sec 18, Noida",
+     ""
+    ],
+    [
+     "Sunil",
+     "Dwarka, delhi",
+     ""
+    ]
+   ],
+   "cell": [
+    0,
+    2
+   ],
+   "text": "=IF(ISNUMBER(SEARCH(\"Delhi\",B2)),\"Yes\",\"No\")",
+   "result": "Yes",
+   "note": "SEARCH word ki position deta hai",
+   "refs": true,
+   "say": [
+    "Step one। C2 में ये formula लिखो,",
+    "equal to IF, ISNUMBER, SEARCH, Delhi comma B2, फिर comma Yes, comma No।",
+    "Enter दबाओ। Answer Yes! SEARCH word की position देता है, नहीं मिला तो error।"
+   ]
+  },
+  {
+   "type": "keys",
+   "step": "Step 2",
+   "title": "C2 se C6 select karo",
+   "headers": [
+    "Name",
+    "Address",
+    "Delhi?"
+   ],
+   "rows": [
+    [
+     "Ravi",
+     "Rohini, Delhi",
+     "Yes"
+    ],
+    [
+     "Neha",
+     "Andheri, Mumbai",
+     ""
+    ],
+    [
+     "Amit",
+     "Saket, New Delhi",
+     ""
+    ],
+    [
+     "Pooja",
+     "Sec 18, Noida",
+     ""
+    ],
+    [
+     "Sunil",
+     "Dwarka, delhi",
+     ""
+    ]
+   ],
+   "sel": [
+    0,
+    2
+   ],
+   "keys": [
+    "Ctrl",
+    "D"
+   ],
+   "fill": [
+    [
+     1,
+     2,
+     "No"
+    ],
+    [
+     2,
+     2,
+     "Yes"
+    ],
+    [
+     3,
+     2,
+     "No"
+    ],
+    [
+     4,
+     2,
+     "Yes"
+    ]
+   ],
+   "done": "Small 'delhi' bhi pakda!",
+   "refs": true,
+   "say": [
+    "Step two। C2 से C6 तक select करो,",
+    "और दबाओ Control plus D।",
+    "तीन Delhi वाले मिल गए! छोटे letters वाला delhi भी पकड़ा, क्योंकि SEARCH case नहीं देखता।"
+   ]
+  },
+  {
+   "type": "list",
+   "big": [
+    "Word mila = Yes,",
+    "nahi mila = No"
+   ],
+   "sub": "Kahan use karein:",
+   "items": [
+    "City-wise customers",
+    "Product name filter",
+    "Remarks mein 'urgent'",
+    "Email domain check"
+   ],
+   "say": [
+    "याद रखो, word मिला तो Yes,",
+    "नहीं मिला तो No।",
+    "कहाँ use करें?",
+    "City wise customers निकालने में,",
+    "Product name से filter करने में,",
+    "Remarks में urgent ढूँढने में,",
+    "और email का domain check करने में।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Address list mein Delhi wale customers abhi bhi ek-ek address padh ke dhoondhte ho? Ek formula se pakdo! 🔍\n\nFormula:\n=IF(ISNUMBER(SEARCH(\"Delhi\",B2)),\"Yes\",\"No\")\n\nKaise kaam karta hai:\nSEARCH(\"Delhi\",B2) → B2 mein Delhi kis position par hai (nahi mila to #VALUE! error)\nISNUMBER(...) → position mili to TRUE, error to FALSE\nIF(...) → TRUE par \"Yes\", FALSE par \"No\"\n\nResult:\nRohini, Delhi → Yes\nAndheri, Mumbai → No\nSaket, New Delhi → Yes\nSec 18, Noida → No\nDwarka, delhi → Yes (SEARCH capital/small nahi dekhta)\n\nTip: capital/small letter bhi match karna hai? SEARCH ki jagah FIND lagao, wo case-sensitive hai.\n\nKahan use karo:\n👉 City-wise customer list\n👉 Product name se filter\n👉 Remarks mein 'urgent' dhoondhna\n👉 Email domain check (@gmail)\n\n(Har Excel version mein chalta hai.)\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #msexcel #exceltricks #excelformulas #search #isnumber #excelif #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #hinglish #officetips",
+ "id": "2026-12-30",
+ "tip_no": 47
+}
