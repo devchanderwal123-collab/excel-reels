@@ -481,6 +481,16 @@
    "cover": "reels/2026-12-29-pm/cover.jpg",
    "page": "reels/2026-12-29-pm/",
    "caption_file": "reels/2026-12-29-pm/caption.txt"
+  },
+  {
+   "id": "2026-12-30",
+   "tip_no": 47,
+   "tag": "ISNUMBER-SEARCH",
+   "topic": "IF + ISNUMBER + SEARCH se check karna ki text mein koi word hai ya nahi (Address mein Delhi)",
+   "video": "reels/2026-12-30/reel.mp4",
+   "cover": "reels/2026-12-30/cover.jpg",
+   "page": "reels/2026-12-30/",
+   "caption_file": "reels/2026-12-30/caption.txt"
   }
  ]
 }

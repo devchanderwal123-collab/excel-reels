@@ -1,0 +1,31 @@
+Address list mein Delhi wale customers abhi bhi ek-ek address padh ke dhoondhte ho? Ek formula se pakdo! 🔍
+
+Formula:
+=IF(ISNUMBER(SEARCH("Delhi",B2)),"Yes","No")
+
+Kaise kaam karta hai:
+SEARCH("Delhi",B2) → B2 mein Delhi kis position par hai (nahi mila to #VALUE! error)
+ISNUMBER(...) → position mili to TRUE, error to FALSE
+IF(...) → TRUE par "Yes", FALSE par "No"
+
+Result:
+Rohini, Delhi → Yes
+Andheri, Mumbai → No
+Saket, New Delhi → Yes
+Sec 18, Noida → No
+Dwarka, delhi → Yes (SEARCH capital/small nahi dekhta)
+
+Tip: capital/small letter bhi match karna hai? SEARCH ki jagah FIND lagao, wo case-sensitive hai.
+
+Kahan use karo:
+👉 City-wise customer list
+👉 Product name se filter
+👉 Remarks mein 'urgent' dhoondhna
+👉 Email domain check (@gmail)
+
+(Har Excel version mein chalta hai.)
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #msexcel #exceltricks #excelformulas #search #isnumber #excelif #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #hinglish #officetips
