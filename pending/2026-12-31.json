@@ -1,0 +1,230 @@
+{
+ "tag": "ROUNDUP",
+ "topic": "ROUNDUP se Qty ke hisaab se kitne Boxes/Carton lagenge nikalna (adha box bhi poora gino)",
+ "cover": [
+  "Kitne box lagenge?",
+  "Calculator band karo",
+  "ROUNDUP lagao"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Maal pack karna hai,",
+    "kitne box lagenge?",
+    "Galat count = maal bacha!"
+   ],
+   "box": [
+    "ROUNDUP lagao",
+    "Adha box bhi poora gino"
+   ],
+   "say": [
+    "माल pack करना है, और कितने box लगेंगे ये calculator पे गिनते हो? गलत count हुआ तो माल बच जाएगा!",
+    "बस ROUNDUP लगाओ, आधा box भी पूरा गिना जाएगा।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Qty aur ek box mein kitne",
+   "headers": [
+    "Qty",
+    "Per Box",
+    "Boxes"
+   ],
+   "rows": [
+    [
+     "250",
+     "12",
+     ""
+    ],
+    [
+     "100",
+     "25",
+     ""
+    ],
+    [
+     "75",
+     "10",
+     ""
+    ],
+    [
+     "48",
+     "12",
+     ""
+    ],
+    [
+     "130",
+     "24",
+     ""
+    ]
+   ],
+   "note": [
+    "5.4 box = 6 box chahiye",
+    "ROUND 5 dega, galat!"
+   ],
+   "refs": true,
+   "say": [
+    "ये है data। कितनी quantity है, और एक box में कितने आते हैं।",
+    "अगर 5.4 box बने तो 6 box चाहिए, पर ROUND तो 5 ही देगा, जो गलत है।"
+   ]
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "C2 mein ye likho",
+   "headers": [
+    "Qty",
+    "Per Box",
+    "Boxes"
+   ],
+   "rows": [
+    [
+     "250",
+     "12",
+     ""
+    ],
+    [
+     "100",
+     "25",
+     ""
+    ],
+    [
+     "75",
+     "10",
+     ""
+    ],
+    [
+     "48",
+     "12",
+     ""
+    ],
+    [
+     "130",
+     "24",
+     ""
+    ]
+   ],
+   "cell": [
+    0,
+    2
+   ],
+   "text": "=ROUNDUP(A2/B2,0)",
+   "result": "21",
+   "note": "20.83 nahi, poore 21 box!",
+   "refs": true,
+   "say": [
+    "Step one। C2 में ये formula लिखो,",
+    "equal to ROUNDUP, A2 divide B2, comma zero।",
+    "Enter दबाओ। 20.83 नहीं, पूरे इक्कीस box!"
+   ]
+  },
+  {
+   "type": "keys",
+   "step": "Step 2",
+   "title": "C2 se C6 select karo",
+   "headers": [
+    "Qty",
+    "Per Box",
+    "Boxes"
+   ],
+   "rows": [
+    [
+     "250",
+     "12",
+     "21"
+    ],
+    [
+     "100",
+     "25",
+     ""
+    ],
+    [
+     "75",
+     "10",
+     ""
+    ],
+    [
+     "48",
+     "12",
+     ""
+    ],
+    [
+     "130",
+     "24",
+     ""
+    ]
+   ],
+   "sel": [
+    0,
+    2
+   ],
+   "keys": [
+    "Ctrl",
+    "D"
+   ],
+   "fill": [
+    [
+     1,
+     2,
+     "4"
+    ],
+    [
+     2,
+     2,
+     "8"
+    ],
+    [
+     3,
+     2,
+     "4"
+    ],
+    [
+     4,
+     2,
+     "6"
+    ]
+   ],
+   "done": "130 ke liye 6 box, sahi!",
+   "refs": true,
+   "say": [
+    "Step two। C2 से C6 तक select करो,",
+    "और दबाओ Control plus D।",
+    "सारे boxes ready! पूरा भाग गया तो वही number, जैसे 100 के लिए 4, और 130 के लिए पूरे 6 box।"
+   ]
+  },
+  {
+   "type": "list",
+   "big": [
+    "Hamesha upar,",
+    "kabhi kam nahi"
+   ],
+   "sub": "Kahan use karein:",
+   "items": [
+    "Carton / box count",
+    "Truck ya trip count",
+    "Staff shifts",
+    "EMI months"
+   ],
+   "say": [
+    "याद रखो, ROUNDUP हमेशा ऊपर ले जाता है,",
+    "कभी कम नहीं गिनता।",
+    "कहाँ use करें?",
+    "Carton और box count में,",
+    "कितने truck या trips लगेंगे,",
+    "कितना staff या shifts चाहिए,",
+    "और loan के कितने EMI months।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Maal pack karna hai aur kitne box lagenge, calculator pe ginte ho? ROUNDUP se 1 second mein nikalo! 📦\n\nFormula:\n=ROUNDUP(A2/B2,0)\n\nKaise kaam karta hai:\nA2/B2 → Qty ko ek box ki capacity se divide karo\n0 → decimal hata ke hamesha UPAR wale poore number par le jao\n\nResult:\n250 ÷ 12 = 20.83 → 21 box\n100 ÷ 25 = 4 → 4 box\n75 ÷ 10 = 7.5 → 8 box\n48 ÷ 12 = 4 → 4 box\n130 ÷ 24 = 5.42 → 6 box (ROUND yahan 5 deta, 10 piece bach jaate!)\n\nTip: hamesha neeche chahiye? ROUNDDOWN use karo, jaise =ROUNDDOWN(A2/B2,0) se kitne poore box bharenge.\n\nKahan use karo:\n👉 Carton / box count\n👉 Truck ya trip count\n👉 Staff shifts planning\n👉 EMI months\n\n(Har Excel version mein chalta hai.)\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #msexcel #exceltricks #excelformulas #roundup #inventory #warehouse #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #hinglish #officetips",
+ "id": "2026-12-31",
+ "tip_no": 49
+}
