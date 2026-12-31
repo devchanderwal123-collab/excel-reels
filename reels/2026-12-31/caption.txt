@@ -1,0 +1,30 @@
+Maal pack karna hai aur kitne box lagenge, calculator pe ginte ho? ROUNDUP se 1 second mein nikalo! 📦
+
+Formula:
+=ROUNDUP(A2/B2,0)
+
+Kaise kaam karta hai:
+A2/B2 → Qty ko ek box ki capacity se divide karo
+0 → decimal hata ke hamesha UPAR wale poore number par le jao
+
+Result:
+250 ÷ 12 = 20.83 → 21 box
+100 ÷ 25 = 4 → 4 box
+75 ÷ 10 = 7.5 → 8 box
+48 ÷ 12 = 4 → 4 box
+130 ÷ 24 = 5.42 → 6 box (ROUND yahan 5 deta, 10 piece bach jaate!)
+
+Tip: hamesha neeche chahiye? ROUNDDOWN use karo, jaise =ROUNDDOWN(A2/B2,0) se kitne poore box bharenge.
+
+Kahan use karo:
+👉 Carton / box count
+👉 Truck ya trip count
+👉 Staff shifts planning
+👉 EMI months
+
+(Har Excel version mein chalta hai.)
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #msexcel #exceltricks #excelformulas #roundup #inventory #warehouse #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #hinglish #officetips
