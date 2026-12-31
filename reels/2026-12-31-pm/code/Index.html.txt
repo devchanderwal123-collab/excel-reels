@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--pink:#ff6fae;--ink:#0b0b10;--yel:#ffe600;--cob:#2b3cff;--paper:#fff3f8}
+body{font-family:'Rubik','Segoe UI',Arial,sans-serif;background:var(--pink);background-image:radial-gradient(#ff8fc1 2.2px,transparent 2.6px);background-size:22px 22px;color:var(--ink);padding:22px 26px;min-height:100vh;font-weight:600;font-size:16px}
+.px{font-family:'Pixelify Sans','Courier New',monospace}
+.top{display:flex;align-items:stretch;gap:14px;height:72px;margin-bottom:18px}
+.logo{background:var(--ink);color:var(--yel);padding:8px 20px;display:flex;flex-direction:column;justify-content:center;box-shadow:6px 6px 0 var(--cob);margin-right:auto}
+.logo b{font-size:33px;letter-spacing:1px;line-height:1}.logo small{color:var(--pink);font-size:14px;letter-spacing:3px}
+.k{background:var(--paper);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:4px 18px;min-width:150px;display:flex;flex-direction:column;justify-content:center}
+.k small{font-size:13px;letter-spacing:2px;color:#7a3557}.k b{font-size:32px;line-height:1}
+.k.y{background:var(--yel)}
+.g{display:grid;grid-template-columns:1fr 410px;gap:24px;height:690px}
+.board{background:var(--ink);color:#fff;padding:18px 22px;box-shadow:8px 8px 0 var(--cob);position:relative;overflow:hidden}
+.bh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.bh b{color:var(--yel);font-size:30px;letter-spacing:2px}.bh small{color:#b9b9d0;font-size:15px}
+#rows{position:relative;height:600px}
+.pl{position:absolute;left:0;right:0;height:92px;display:flex;align-items:center;gap:16px;padding:0 14px;border-bottom:2px dashed #2b2b3a}
+.pl.me{background:#1c1d3c}
+.rk{width:62px;font-size:34px;color:var(--yel)}
+.av{width:58px;height:58px;flex:none;image-rendering:pixelated;background:#fff}
+.nm{width:170px}.nm div{font-size:22px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv{display:inline-block;background:var(--cob);color:#fff;font-size:15px;padding:3px 9px;margin-top:5px;letter-spacing:1px}
+.xp{flex:1;display:flex;gap:4px;height:26px}.xp i{flex:1;background:#262638}
+.sc{width:96px;text-align:right;font-size:34px;color:#fff}
+.q{background:var(--paper);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:16px 18px;display:flex;flex-direction:column;overflow:hidden}
+.qh{font-size:30px;letter-spacing:2px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline}.qh small{font-family:'Rubik',sans-serif;font-size:15px;color:#7a3557;letter-spacing:0}
+#qs{flex:1;display:flex;flex-direction:column;gap:11px}
+.qi{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--ink);padding:10px 12px;position:relative}
+.qi .t{flex:1;min-width:0}.qi .t div{font-size:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qi .t small{color:#7a3557;font-size:14px}
+.pt{background:var(--yel);border:2px solid var(--ink);padding:3px 8px;font-size:17px}
+.qi button{font:700 17px 'Pixelify Sans','Courier New',monospace;background:var(--ink);color:var(--yel);border:0;padding:10px 14px;cursor:pointer;letter-spacing:1px}
+.qi button:disabled{opacity:.5}
+.qi s{position:absolute;left:8px;top:50%;height:4px;background:var(--cob);width:0}
+.empty{color:#7a3557;font-size:18px;padding:20px 4px}
+#up{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;display:none}
+#up .ban{position:absolute;left:50%;top:44%;background:var(--yel);color:var(--ink);border:5px solid var(--ink);box-shadow:10px 10px 0 var(--cob);padding:16px 40px;text-align:center;white-space:nowrap}
+#up .ban{z-index:2}#up .ban b{font-size:74px;line-height:1;display:block;letter-spacing:3px}#up .ban span{font-size:32px;font-weight:700}
+#up i{position:absolute;width:16px;height:16px}
+#err{display:none;background:var(--ink);color:var(--yel);padding:20px;font-size:20px}
+@media(max-width:800px){body{padding:14px;font-size:14px}.top{flex-wrap:wrap;height:auto;gap:10px}.logo{width:100%;margin:0}.logo b{font-size:26px}
+.k{flex:1;min-width:0;padding:4px 10px;box-shadow:4px 4px 0 var(--ink)}.k b{font-size:24px}.k small{font-size:11px;letter-spacing:1px}
+.g{display:block;height:auto}.board{padding:14px;margin-bottom:22px}.bh b{font-size:24px}.bh small{font-size:12px}#rows{height:456px}
+.pl{height:76px;gap:9px;padding:0 6px}.rk{width:40px;font-size:24px}.av{width:42px;height:42px}.nm{width:92px}.nm div{font-size:17px}.lv{font-size:12px}
+.xp{gap:2px;height:16px}.sc{width:56px;font-size:24px}.qi .t div{font-size:16px}#up .ban b{font-size:46px}#up .ban{padding:12px 20px}#up .ban span{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo"><b class="px">TEAM ARCADE</b><small class="px">TASK = POINTS = LEVEL</small></div>
+  <div class="k y"><small class="px">TEAM XP</small><b class="px" id="kx">0</b></div>
+  <div class="k"><small class="px">DONE</small><b class="px" id="kd">0</b></div>
+  <div class="k"><small class="px">QUESTS</small><b class="px" id="kp">0</b></div>
+</div>
+<div id="err"></div>
+<div class="g" id="body">
+  <div class="board">
+    <div class="bh"><b class="px">HIGH SCORES</b><small>har 100 XP = 1 level</small></div>
+    <div id="rows"></div>
+    <div id="up"></div>
+  </div>
+  <div class="q">
+    <div class="qh px">QUESTS<small id="qn"></small></div>
+    <div id="qs"></div>
+  </div>
+</div>
+<script>
+var ROWS = [], PEOPLE = [], last = null, busy = false;
+var COL = ['#ffe600', '#2b3cff', '#ff6fae', '#29e0a3', '#ff8a2b', '#b18cff', '#4fd2ff', '#ff4b4b'];
+var LV = 100; // <- itne XP par 1 level
+
+function $(id) { return document.getElementById(id); }
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function clear(id) { var b = $(id); b.textContent = ''; return b; }
+function cl(x) { return Math.max(0, Math.min(1, x)); }
+function num(n) { return Math.round(n).toLocaleString('en-IN'); }
+function level(xp) { return Math.floor(xp / LV) + 1; }
+function color(p) { return COL[Math.max(0, PEOPLE.indexOf(p)) % COL.length]; }
+
+// naam se 5x5 pixel chehra (har naam ka apna)
+function avatar(name) {
+  var c = document.createElement('canvas'), x = c.getContext('2d'), h = 7, i, r, k;
+  c.width = 7; c.height = 7; c.className = 'av';
+  for (i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 1000003;
+  x.fillStyle = '#fff'; x.fillRect(0, 0, 7, 7); x.fillStyle = color(name);
+  for (r = 0; r < 5; r++) for (k = 0; k < 3; k++) {
+    if ((h >> (r * 3 + k)) & 1 || (r === 1 && k === 1)) { x.fillRect(1 + k, 1 + r, 1, 1); x.fillRect(5 - k, 1 + r, 1, 1); }
+  }
+  x.fillStyle = '#0b0b10'; x.fillRect(2, 2, 1, 1); x.fillRect(4, 2, 1, 1);
+  return c;
+}
+
+// rows se scoreboard ke numbers
+function calc(rows) {
+  var c = { xp: {}, done: 0, total: 0, quests: [], rank: [] }, i, r;
+  for (i = 0; i < PEOPLE.length; i++) c.xp[PEOPLE[i]] = 0;
+  for (i = 0; i < rows.length; i++) {
+    r = rows[i];
+    if (r[4] === 'Done') { c.xp[r[2]] = (c.xp[r[2]] || 0) + r[3]; c.done++; c.total += r[3]; }
+    else c.quests.push(r);
+  }
+  c.rank = PEOPLE.slice().sort(function (p, q) { return (c.xp[q] - c.xp[p]) || (PEOPLE.indexOf(p) - PEOPLE.indexOf(q)); });
+  return c;
+}
+
+// a se b tak animate. k: 0-1 bars chalte hain, 1-2 LEVEL UP dikhta hai
+function draw(a, b, k) {
+  var m = cl(k), box, i, j, p, e, x, xp, ra, rb, n, up = null, gone, h = window.innerWidth <= 800 ? 76 : 92;
+  function mix(u, v) { return (u || 0) + ((v || 0) - (u || 0)) * m; }
+  $('kx').textContent = num(mix(a.total, b.total));
+  $('kd').textContent = Math.round(mix(a.done, b.done));
+  $('kp').textContent = b.quests.length;
+  box = clear('rows');
+  for (i = 0; i < b.rank.length; i++) {
+    p = b.rank[i]; ra = a.done ? a.rank.indexOf(p) : -1; if (ra < 0) ra = i;
+    xp = mix(a.xp[p], b.xp[p]); n = level(xp);
+    if (level(b.xp[p]) > level(a.xp[p] || 0) && a.done) up = p;
+    e = el('div', 'pl' + (up === p ? ' me' : ''));
+    e.style.top = (ra + (i - ra) * (m < .55 ? 0 : (m - .55) / .45)) * h + 'px';
+    e.appendChild(el('div', 'rk px', (i + 1) + (i ? (i === 1 ? 'ND' : i === 2 ? 'RD' : 'TH') : 'ST')));
+    e.appendChild(avatar(p));
+    x = e.appendChild(el('div', 'nm')); x.appendChild(el('div', '', p)); x.appendChild(el('span', 'lv px', 'LV ' + n));
+    x = e.appendChild(el('div', 'xp'));
+    for (j = 0; j < 10; j++) x.appendChild(el('i')).style.background = (xp % LV) / LV * 10 > j + .001 ? color(p) : '';
+    e.appendChild(el('div', 'sc px', num(xp)));
+    box.appendChild(e);
+  }
+  // quests: jo abhi Done hua wo kat kar gayab
+  box = clear('qs'); n = (a.done ? a : b).quests;
+  for (i = 0; i < Math.min(6, n.length); i++) {
+    p = n[i]; gone = !b.quests.some(function (q) { return q[0] === p[0]; });
+    e = el('div', 'qi');
+    x = e.appendChild(el('div', 't')); x.appendChild(el('div', '', p[1])); x.appendChild(el('small', '', p[2] + ' \u00b7 ' + p[5]));
+    e.appendChild(el('span', 'pt px', '+' + p[3]));
+    x = e.appendChild(el('button', '', gone ? 'DONE!' : 'DONE'));
+    x.setAttribute('data-row', p[0]);
+    x.onclick = (function (row) { return function () { done(row, this); }; })(p[0]);
+    if (gone) { x.disabled = true; e.appendChild(el('s')).style.width = cl(k * 2.5) * 96 + '%'; e.style.opacity = 1 - cl((k - .7) / .5); e.style.marginTop = -cl((k - 1.1) / .4) * 82 + 'px'; }
+    box.appendChild(e);
+  }
+  if (!n.length) box.appendChild(el('div', 'empty', 'Saare quests khatam. GG!'));
+  $('qn').textContent = b.quests.length + ' baaki';
+  // LEVEL UP + pixel confetti
+  box = clear('up'); x = cl((k - .45) / .2) * (1 - cl((k - 1.75) / .25));
+  box.style.display = up && x > 0 ? 'block' : 'none';
+  if (up && x > 0) {
+    e = box.appendChild(el('div', 'ban'));
+    e.style.transform = 'translate(-50%,-50%) scale(' + (.4 + .6 * x + .08 * Math.sin(cl((k - .45) / .3) * Math.PI)) + ') rotate(-3deg)';
+    e.appendChild(el('b', 'px', 'LEVEL UP!'));
+    e.appendChild(el('span', 'px', up + ' \u2192 LV ' + level(b.xp[up])));
+    for (i = 0; i < 46; i++) {
+      j = box.appendChild(el('i')); xp = cl((k - .5) / 1.3);
+      var ang = i * 2.399, sp = 120 + (i * 53) % 260;
+      j.style.background = COL[i % 5];
+      j.style.left = 'calc(50% + ' + (Math.cos(ang) * sp * xp * 1.6) + 'px)';
+      j.style.top = 'calc(44% + ' + (Math.sin(ang) * sp * xp + 260 * xp * xp) + 'px)';
+      j.style.opacity = 1 - cl((k - 1.5) / .4);
+    }
+  }
+}
+
+function pick(to) {
+  var from = last || calc([]), s = null;
+  last = to;
+  function step(ts) {
+    if (last !== to) return;
+    if (s === null) s = ts;
+    var x = Math.min(2, (ts - s) / 900);
+    draw(from, to, x < 1 ? 1 - Math.pow(1 - x, 3) : x);
+    if (x < 2) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+function setRows(rows) {
+  var i; ROWS = rows;
+  for (i = 0; i < rows.length; i++) if (PEOPLE.indexOf(rows[i][2]) < 0) PEOPLE.push(rows[i][2]);
+}
+function done(row, btn) {
+  if (busy || !(window.google && google.script)) return;
+  busy = true; btn.disabled = true; btn.textContent = '...';
+  google.script.run.withSuccessHandler(function (rows) { busy = false; setRows(rows); pick(calc(rows)); })
+    .withFailureHandler(function (e) { busy = false; btn.disabled = false; btn.textContent = 'DONE'; alert(e.message); }).markDone(row);
+}
+function fail(e) { $('body').style.display = 'none'; var b = $('err'); b.style.display = 'block'; b.textContent = 'Error: ' + e.message; }
+if (window.google && google.script) {
+  google.script.run.withSuccessHandler(function (rows) { setRows(rows); pick(calc(rows)); }).withFailureHandler(fail).getTasks();
+}
+</script>
+</body>
+</html>

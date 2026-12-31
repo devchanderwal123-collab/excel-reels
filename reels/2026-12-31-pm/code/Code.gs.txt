@@ -1,0 +1,48 @@
+// Team Arcade - task points scoreboard (Google Sheets + Apps Script)
+// Sheet ka tab: Tasks | Row 1 headers: Task, Person, Points, Status, Date
+// Status: Pending ya Done. Done hone par Points us person ke XP mein judte hain.
+var SHEET_ID = 'YOUR_SHEET_ID';
+var TAB_NAME = 'Tasks';
+
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Index')
+    .setTitle('Team Arcade')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+function tab_() {
+  var sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName(TAB_NAME);
+  if (!sh) throw new Error('Tab nahi mila: ' + TAB_NAME);
+  return sh;
+}
+
+// [sheetRow, task, person, points, status, date]
+function getTasks() {
+  var v = tab_().getDataRange().getValues();
+  var out = [];
+  for (var i = 1; i < v.length; i++) {
+    var task = String(v[i][0]).trim(), person = String(v[i][1]).trim();
+    if (!task || !person) continue; // khali row
+    var d = v[i][4] instanceof Date ? Utilities.formatDate(v[i][4], Session.getScriptTimeZone(), 'yyyy-MM-dd') : String(v[i][4]);
+    out.push([i + 1, task, person, Math.max(0, Number(v[i][2]) || 0),
+      String(v[i][3]).trim().toLowerCase() === 'done' ? 'Done' : 'Pending', d]);
+  }
+  return out;
+}
+
+// Task ko Done mark karo, phir naya data wapas bhejo
+function markDone(row) {
+  row = Number(row);
+  if (!(row >= 2) || Math.floor(row) !== row) throw new Error('Galat row: ' + row);
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sh = tab_();
+    if (row > sh.getLastRow() || !String(sh.getRange(row, 1).getValue()).trim()) throw new Error('Task nahi mila: row ' + row);
+    sh.getRange(row, 4).setValue('Done');
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
+  }
+  return getTasks();
+}

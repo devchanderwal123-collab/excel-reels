@@ -513,6 +513,18 @@
    "cover": "reels/2026-12-31/cover.jpg",
    "page": "reels/2026-12-31/",
    "caption_file": "reels/2026-12-31/caption.txt"
+  },
+  {
+   "id": "2026-12-31-pm",
+   "tip_no": 50,
+   "tag": "Task Points App",
+   "topic": "Team ke tasks ko points aur levels wala game scoreboard banana (Apps Script web app)",
+   "design": "game-style scoreboard | bubblegum pink with jet black, electric yellow and cobalt blue | pixel avatars with segmented XP bars and level badges | LEVEL UP banner bursts with pixel confetti as a player overtakes the rank above",
+   "format": "A",
+   "video": "reels/2026-12-31-pm/reel.mp4",
+   "cover": "reels/2026-12-31-pm/cover.jpg",
+   "page": "reels/2026-12-31-pm/",
+   "caption_file": "reels/2026-12-31-pm/caption.txt"
   }
  ]
 }

@@ -1,0 +1,18 @@
+Team ke kaam ko GAME bana diya 🎮 Sirf Google Sheet + Apps Script se!
+
+Kaise banega:
+1️⃣ Sheet mein Tasks tab: Task, Person, Points, Status, Date
+2️⃣ Apps Script mein Code.gs + Index.html paste karo
+3️⃣ Deploy > Web app, aur link team ko bhej do
+
+Isme kya milega:
+✅ Live HIGH SCORES board: har member ka XP, level aur rank
+✅ Quest list se ek click mein DONE, Sheet khud update hoti hai
+✅ Har 100 XP par LEVEL UP banner aur pixel confetti
+✅ Laptop aur mobile dono par chalta hai
+
+Comment mein "ARCADE" likho 👇 DM mein bhej dunga.
+Save karo, kaam aayega 📌
+Follow karo Google Sheets, Apps Script aur automation ki aisi aur tricks ke liye.
+
+#googlesheets #appsscript #automation #taskmanagement #teamwork #gamification #productivity #nocode #excelhindi #sheetstips
