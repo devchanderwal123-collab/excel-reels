@@ -525,6 +525,16 @@
    "cover": "reels/2026-12-31-pm/cover.jpg",
    "page": "reels/2026-12-31-pm/",
    "caption_file": "reels/2026-12-31-pm/caption.txt"
+  },
+  {
+   "id": "2027-01-01",
+   "tip_no": 51,
+   "tag": "SUBSTITUTE",
+   "topic": "SUBSTITUTE se Mobile number ke dash (-) hatana, saaf 10 digit number banana",
+   "video": "reels/2027-01-01/reel.mp4",
+   "cover": "reels/2027-01-01/cover.jpg",
+   "page": "reels/2027-01-01/",
+   "caption_file": "reels/2027-01-01/caption.txt"
   }
  ]
 }

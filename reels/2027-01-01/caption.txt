@@ -1,0 +1,31 @@
+Mobile number mein dash (-) laga hai aur SMS/WhatsApp upload fail ho raha hai? SUBSTITUTE se 1 second mein saaf karo! 📱
+
+Formula:
+=SUBSTITUTE(B2,"-","")
+
+Kaise kaam karta hai:
+B2 → jis cell ka text badalna hai
+"-" → kya hatana hai (dash)
+"" → kis se badalna hai (khali = hata do)
+
+Result:
+98765-43210 → 9876543210
+91234-56789 → 9123456789
+88006-11223 → 8800611223
+
+Tip: dash aur space dono hatane hain? Do SUBSTITUTE jodo:
+=SUBSTITUTE(SUBSTITUTE(B2,"-","")," ","")
+Original data waisa hi rehta hai, aur naya data aaye to formula khud update.
+
+Kahan use karo:
+👉 Mobile number se dash / space hatana
+👉 Code mein / ko - banana
+👉 Naam se extra dot hatana
+👉 Bank statement data cleaning
+
+(Har Excel version mein chalta hai.)
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #msexcel #exceltricks #excelformulas #substitute #datacleaning #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #hinglish #officetips
