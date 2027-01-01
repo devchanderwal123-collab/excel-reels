@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--mut:#93c9bd;--aq:#5ff0e6;--na:#ff9d3c;--low:#ff5a4a}
+body{font-family:'Archivo','Segoe UI',Arial,sans-serif;font-weight:600;font-size:18px;color:#effffb;min-height:100vh;display:flex;flex-direction:column;gap:12px;padding:14px 16px;position:relative;overflow-x:hidden;
+background:radial-gradient(520px 260px at 30% 104%,#ff9d3c44,transparent 70%),radial-gradient(640px 420px at 88% -10%,#1fae9a66,transparent 70%),linear-gradient(180deg,#031a17,#083a33 58%,#1b1409 100%)}
+.gl{background:linear-gradient(160deg,#c8fff31c,#c8fff306);border:1px solid #c8fff330;border-radius:8px 26px 8px 26px;box-shadow:0 18px 40px #0006}
+.top{display:flex;align-items:center;gap:14px;padding:10px 12px 10px 20px}
+h1{font-size:30px;font-weight:900;font-stretch:118%;letter-spacing:-.5px;margin-right:auto}h1 b{color:var(--aq)}
+#nav{display:flex;gap:8px}
+#nav button{display:flex;align-items:center;gap:9px;font:700 19px 'Archivo','Segoe UI',Arial,sans-serif;font-stretch:96%;color:var(--mut);background:#00000033;border:1px solid #c8fff322;border-radius:30px;padding:11px 17px;cursor:pointer}
+#nav button i{width:12px;height:12px;border-radius:50%;flex:none}
+#nav button.on{background:var(--aq);color:#032a25;border-color:var(--aq)}
+.main{flex:1;display:flex;gap:12px;min-height:0}
+.roof{flex:1;min-width:0}.roof svg{width:100%;height:100%;display:block}
+.right{width:270px;flex:none;display:flex;flex-direction:column;gap:12px}
+.k{padding:13px 18px}.k p{color:var(--mut);font-size:19px}
+.big{font-size:52px;font-weight:900;font-stretch:112%;letter-spacing:-1.5px;line-height:1.05;font-variant-numeric:tabular-nums}.big small{font-size:24px;color:var(--mut);margin-left:6px}
+.two{display:flex;gap:12px}.two>div{flex:1}.two .big{font-size:42px}
+.lst{flex:1;display:flex;flex-direction:column}
+.lst .r{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid #c8fff31f;font-weight:700;font-size:20px}.lst .r b{color:var(--na)}
+#em{margin-top:auto;font:800 20px 'Archivo','Segoe UI',Arial,sans-serif;border:0;border-radius:6px 18px 6px 18px;padding:14px;background:var(--na);color:#2a1300;cursor:pointer}
+#toast{position:absolute;left:50%;top:22px;transform:translate(-50%,-90px);background:#eafffb;color:#033028;font-weight:800;font-size:22px;border-radius:40px;padding:15px 28px;box-shadow:0 16px 44px #0008;opacity:0;white-space:nowrap;z-index:5}
+svg text{font-family:'Archivo','Segoe UI',Arial,sans-serif;font-weight:700;fill:#effffb}
+@media(max-width:800px){.top{flex-direction:column;align-items:flex-start}#nav{flex-wrap:wrap}.main{flex-direction:column}.right{width:100%}.roof{flex:none;height:72vw}#em{margin-top:14px}#toast{font-size:16px;position:fixed}}
+</style>
+</head>
+<body>
+<div class="top gl"><h1>Tanki <b>Live</b></h1><nav id="nav"></nav></div>
+<div class="main">
+  <div class="roof" id="roof"></div>
+  <div class="right">
+    <div class="k gl"><p>Total paani</p><div class="big"><span id="tot">0</span><small>L</small></div></div>
+    <div class="two"><div class="k gl"><p>Tanki</p><div class="big" id="cnt">0</div></div><div class="k gl" id="lowc"><p>Kam hai</p><div class="big" id="low">0</div></div></div>
+    <div class="k gl lst"><p style="margin-bottom:6px">Pump chalao</p><div id="ord"></div><button id="em">Email alert bhejo</button></div>
+  </div>
+</div>
+<div id="toast"></div>
+<script>
+var TANKS = [], WINGS = [], wing = 'All', last = null;
+var COL = ['#5ff0e6', '#8fd7ff', '#c7a6ff', '#ffd36b'];
+// show: 0-1, film/loading ke liye. boot = panel, fill = paani, low = laal alert, list = pump list, t = lehar (wave) ka time
+var show = { boot: 1, fill: 1, low: 1, list: 1, t: 0 };
+
+function $(id) { return document.getElementById(id); }
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function sv(box, tag, at, text) {
+  var e = document.createElementNS('http://www.w3.org/2000/svg', tag), k;
+  for (k in at) e.setAttribute(k, at[k]);
+  if (text !== undefined) e.textContent = text;
+  box.appendChild(e); return e;
+}
+function cl(x) { return Math.max(0, Math.min(1, x)); }
+function isLow(t) { return t.litre < t.min; }
+function need(t) { return Math.max(0, t.cap - t.litre); }
+
+function calc(w) {
+  var o = { wing: w, total: 0, count: 0, low: [], on: [] }, i;
+  for (i = 0; i < WINGS.length; i++) o.on.push(w === 'All' || w === WINGS[i] ? 1 : 0);
+  for (i = 0; i < TANKS.length; i++) {
+    if (w !== 'All' && TANKS[i].wing !== w) continue;
+    o.total += TANKS[i].litre; o.count++;
+    if (isLow(TANKS[i])) o.low.push(TANKS[i]);
+  }
+  o.low.sort(function (a, b) { return a.litre / a.min - b.litre / b.min; });
+  return o;
+}
+
+// chhat: har wing ek building, upar 2 tanki; chuni hui wing mein pipe se paani girta hai
+function roof(a, b, k) {
+  var box = $('roof'), s, d, i, j, x, op, list, t, tx, ty, lv, lo, wy, p, q, e, W = 196, TH = 176, TW = 74, all, pour;
+  box.textContent = '';
+  s = sv(box, 'svg', { viewBox: '0 0 ' + (WINGS.length * W + 20) + ' 560' });
+  d = sv(s, 'defs', {});
+  e = sv(d, 'linearGradient', { id: 'wat', x1: 0, y1: 0, x2: 0, y2: 1 });
+  sv(e, 'stop', { offset: 0, 'stop-color': '#8ffff4' }); sv(e, 'stop', { offset: 1, 'stop-color': '#0f8f86' });
+  e = sv(d, 'linearGradient', { id: 'gls', x1: 0, y1: 0, x2: 1, y2: 0 });
+  sv(e, 'stop', { offset: 0, 'stop-color': '#fff', 'stop-opacity': .2 }); sv(e, 'stop', { offset: .3, 'stop-color': '#fff', 'stop-opacity': .04 }); sv(e, 'stop', { offset: 1, 'stop-color': '#000', 'stop-opacity': .3 });
+  // upar ki pipe
+  sv(s, 'rect', { x: 6, y: 20, width: WINGS.length * W + 8, height: 16, rx: 8, fill: '#3d6d66', opacity: .5 + .5 * show.boot });
+  sv(s, 'rect', { x: 6, y: 22, width: WINGS.length * W + 8, height: 4, rx: 2, fill: '#fff', opacity: .18 });
+  for (i = 0; i < WINGS.length; i++) {
+    x = 14 + i * W; op = a.on[i] + (b.on[i] - a.on[i]) * k;
+    all = (a.wing === 'All' ? 1 - k : 0) + (b.wing === 'All' ? k : 0); pour = Math.max(0, op - all) * show.boot;
+    // building
+    sv(s, 'rect', { x: x + 8, y: 330, width: W - 24, height: 240, rx: 4, fill: '#06231f', opacity: .9 });
+    for (j = 0; j < 12; j++) sv(s, 'rect', { x: x + 26 + (j % 4) * 38, y: 372 + Math.floor(j / 4) * 52, width: 22, height: 28, rx: 3, fill: (j * 7 + i * 3) % 5 ? '#ff9d3c' : '#1c4a43', opacity: ((j * 7 + i * 3) % 5 ? .35 + .5 * op : .6) * show.boot });
+    sv(s, 'rect', { x: x + 2, y: 322, width: W - 12, height: 12, rx: 3, fill: '#2f5a53' });
+    sv(s, 'text', { x: x + W / 2 - 4, y: 360, 'text-anchor': 'middle', style: 'font-size:23px;font-weight:900;font-stretch:120%;letter-spacing:1px', opacity: (.35 + .65 * op) * show.boot }, WINGS[i].toUpperCase());
+    // valve + girta paani
+    var vx = x + 14 + TW / 2;
+    list = TANKS.filter(function (z) { return z.wing === WINGS[i]; }).slice(0, 2);
+    var lowest = 0; for (j = 1; j < list.length; j++) if (list[j].litre / (list[j].cap || 1) < list[lowest].litre / (list[lowest].cap || 1)) lowest = j;
+    vx = x + 14 + lowest * (TW + 20) + TW / 2;
+    sv(s, 'rect', { x: vx - 7, y: 34, width: 14, height: 36, fill: '#3d6d66' });
+    e = sv(s, 'g', { transform: 'rotate(' + (pour * 270) + ' ' + vx + ' 28)' });
+    sv(e, 'circle', { cx: vx, cy: 28, r: 15, fill: 'none', stroke: pour > .1 ? '#ff9d3c' : '#7fa9a1', 'stroke-width': 5 });
+    sv(e, 'rect', { x: vx - 15, y: 26, width: 30, height: 4, fill: pour > .1 ? '#ff9d3c' : '#7fa9a1' });
+    if (pour > 0) {
+      sv(s, 'rect', { x: vx - 9 * pour, y: 70, width: 18 * pour, height: 104 * cl(pour * 1.6), rx: 5, fill: 'url(#wat)', opacity: .9 });
+      for (j = 0; j < 4; j++) sv(s, 'circle', { cx: vx + (j - 1.5) * 9, cy: 100 + ((show.t * 260 + j * 23) % 64), r: 3, fill: '#bffff8', opacity: .8 * pour });
+    }
+    for (j = 0; j < list.length; j++) {
+      t = list[j]; tx = x + 14 + j * (TW + 20); ty = 140; lo = isLow(t) ? show.low : 0;
+      lv = t.cap ? cl(t.litre / t.cap) : 0; lv *= cl(show.fill * 2.4 - i * .25 - j * .2);
+      if (b.wing !== a.wing && b.on[i]) lv *= .55 + .45 * k;
+      if (lo > 0) sv(s, 'rect', { x: tx - 8, y: ty - 8, width: TW + 16, height: TH + 16, rx: 22, fill: '#ff5a4a', opacity: (.18 + .16 * Math.abs(Math.sin(show.t * 6))) * lo * (.2 + .8 * op) });
+      sv(s, 'rect', { x: tx, y: ty, width: TW, height: TH, rx: 16, fill: '#02110f', opacity: .75 });
+      wy = ty + TH - TH * lv; p = 'M' + tx + ' ' + wy;
+      for (q = 0; q <= 8; q++) p += ' L' + (tx + q * TW / 8) + ' ' + (wy + (lv > 0 ? 3.5 * Math.sin(show.t * 5 + q * .9 + i + j) : 0));
+      p += ' L' + (tx + TW) + ' ' + (ty + TH) + ' L' + tx + ' ' + (ty + TH) + 'Z';
+      e = sv(s, 'g', { opacity: .3 + .7 * op });
+      sv(e, 'clipPath', { id: 'c' + i + j }).appendChild(sv(s, 'rect', { x: tx, y: ty, width: TW, height: TH, rx: 16 }));
+      sv(e, 'path', { d: p, fill: lo > .5 ? '#ff7a5e' : 'url(#wat)', 'clip-path': 'url(#c' + i + j + ')' });
+      sv(s, 'rect', { x: tx, y: ty, width: TW, height: TH, rx: 16, fill: 'url(#gls)', stroke: lo > .5 ? '#ff5a4a' : '#9fe9dd', 'stroke-width': 3, 'stroke-opacity': .35 + .65 * show.boot });
+      for (q = 1; q < 4; q++) sv(s, 'rect', { x: tx + TW - 16, y: ty + q * TH / 4, width: 10, height: 2, fill: '#fff', opacity: .35 });
+      sv(s, 'rect', { x: tx + 8, y: ty + TH, width: 8, height: 180 - TH + 10, fill: '#2f5a53' }); sv(s, 'rect', { x: tx + TW - 16, y: ty + TH, width: 8, height: 180 - TH + 10, fill: '#2f5a53' });
+      sv(s, 'text', { x: tx + TW / 2, y: ty + 30, 'text-anchor': 'middle', style: 'font-size:18px;font-weight:800;fill:#bfeee5', opacity: show.boot * (.3 + .7 * op) }, t.name);
+      sv(s, 'text', { x: tx + TW / 2, y: ty + TH / 2 + 10, 'text-anchor': 'middle', style: 'font-size:26px;font-weight:900;font-stretch:112%;paint-order:stroke;stroke:#02110f;stroke-width:5px;fill:' + (lo > .5 ? '#ffd0c4' : '#fff'), opacity: show.fill * (.3 + .7 * op) }, Math.round(100 * lv) + '%');
+    }
+  }
+}
+
+function draw(a, b, k) {
+  function mix(x, y) { return Math.round((x + (y - x) * k) * cl(show.fill)); }
+  var i, e, box = $('ord');
+  roof(a, b, k);
+  $('tot').textContent = mix(a.total, b.total).toLocaleString('en-IN');
+  $('cnt').textContent = mix(a.count, b.count);
+  $('low').textContent = Math.round((a.low.length + (b.low.length - a.low.length) * k) * show.low);
+  $('lowc').style.background = show.low > 0 && b.low.length ? 'linear-gradient(160deg,rgba(255,90,74,' + (.12 + .78 * show.low) + '),rgba(170,40,30,' + (.05 + .6 * show.low) + '))' : '';
+  box.textContent = '';
+  for (i = 0; i < Math.min(4, b.low.length); i++) {
+    e = el('div', 'r'); e.appendChild(el('span', '', b.low[i].name)); e.appendChild(el('b', '', '+' + need(b.low[i]).toLocaleString('en-IN') + ' L'));
+    e.style.opacity = cl(show.list * 2 - i * .3); e.style.transform = 'translateX(' + 40 * (1 - cl(show.list * 2 - i * .3)) + 'px)';
+    box.appendChild(e);
+  }
+}
+function buttons() {
+  var box = $('nav'), list = ['All'].concat(WINGS), i, b, d;
+  box.textContent = '';
+  for (i = 0; i < list.length; i++) {
+    b = el('button', list[i] === wing ? 'on' : ''); d = el('i'); d.style.background = i ? COL[(i - 1) % 4] : '#fff';
+    b.appendChild(d); b.appendChild(document.createTextNode(list[i] === 'All' ? 'Sab' : list[i]));
+    b.onclick = (function (n) { return function () { pick(n); }; })(list[i]);
+    box.appendChild(b);
+  }
+}
+function pick(n) {
+  wing = n; buttons();
+  var from = last || calc('All'), to = calc(n), s = null; last = to;
+  function step(ts) {
+    if (last !== to) return;
+    if (s === null) s = ts;
+    var x = Math.min(1, (ts - s) / 600);
+    show.t = ts / 1000;
+    draw(from, to, 1 - Math.pow(1 - x, 3));
+    if (x < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+function toast(text, k) { var t = $('toast'); t.textContent = text; t.style.opacity = k; t.style.transform = 'translate(-50%,' + (-90 * (1 - k)) + 'px)'; }
+function setRows(rows) {
+  TANKS = rows; WINGS = [];
+  for (var i = 0; i < rows.length; i++) if (WINGS.indexOf(rows[i].wing) < 0 && WINGS.length < 4) WINGS.push(rows[i].wing);
+}
+function fail(e) { $('em').disabled = false; toast('Error: ' + e.message, 1); }
+$('em').onclick = function () {
+  if (!(window.google && google.script)) return;
+  $('em').disabled = true;
+  google.script.run.withSuccessHandler(function (n) {
+    $('em').disabled = false; toast(n ? 'Email gaya: ' + n + ' tanki' : 'Sab tanki bhari hain', 1);
+    setTimeout(function () { toast('', 0); }, 3000);
+  }).withFailureHandler(fail).emailLowTanks();
+};
+if (window.google && google.script) {
+  google.script.run.withSuccessHandler(function (rows) { setRows(rows); pick('All'); }).withFailureHandler(fail).getTanks();
+}
+</script>
+</body>
+</html>

@@ -535,6 +535,18 @@
    "cover": "reels/2027-01-01/cover.jpg",
    "page": "reels/2027-01-01/",
    "caption_file": "reels/2027-01-01/caption.txt"
+  },
+  {
+   "id": "2027-01-01-pm",
+   "tip_no": 52,
+   "tag": "Water Tank App",
+   "topic": "Society water tank level app: Google Sheet + Apps Script web app with low tank email alert",
+   "design": "rooftop skyline of cutaway water tanks on wing buildings | deep jade night with glacier aqua water, sodium orange windows and brick red | glass tanks with wavy water levels and percent | valve wheel spins and a water stream pours into the chosen wing's emptiest tank",
+   "format": "C",
+   "video": "reels/2027-01-01-pm/reel.mp4",
+   "cover": "reels/2027-01-01-pm/cover.jpg",
+   "page": "reels/2027-01-01-pm/",
+   "caption_file": "reels/2027-01-01-pm/caption.txt"
   }
  ]
 }

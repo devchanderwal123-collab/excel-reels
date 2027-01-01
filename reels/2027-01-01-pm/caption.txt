@@ -1,0 +1,16 @@
+Society ki tanki khaali hone se pehle hi pata chal jaye? 💧 Google Sheet + Apps Script se bana ye live app 👇
+
+1️⃣ Sheet mein tab banao "Tanks": Tank, Wing, Litre, Capacity, Min
+2️⃣ Apps Script mein Code.gs aur Index.html paste karo
+3️⃣ Deploy > Web app, link guard ya secretary ko bhej do
+
+✅ Har wing ki tanki ka paani % mein, live Sheet se
+✅ Min se kam wali tanki laal ho jaati hai
+✅ "Pump chalao" list: kis tanki mein kitna litre chahiye
+✅ Ek click mein khaali tankiyon ka email alert
+
+Comment mein "TANKI" likho 👇 DM mein bhej dunga.
+Save karo, kaam aayega 📌
+Follow karo @mis_tips_hindi Google Sheets, Apps Script aur automation ke liye.
+
+#googlesheets #appsscript #automation #society #watertank #excelhindi #mistips #googlesheetshindi #nocode #productivity

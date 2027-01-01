@@ -1,0 +1,7 @@
+{
+ "id": "2027-01-01-pm",
+ "tip_no": 52,
+ "tag": "Water Tank App",
+ "topic": "Society water tank level app: Google Sheet + Apps Script web app with low tank email alert",
+ "caption": "Society ki tanki khaali hone se pehle hi pata chal jaye? 💧 Google Sheet + Apps Script se bana ye live app 👇\n\n1️⃣ Sheet mein tab banao \"Tanks\": Tank, Wing, Litre, Capacity, Min\n2️⃣ Apps Script mein Code.gs aur Index.html paste karo\n3️⃣ Deploy > Web app, link guard ya secretary ko bhej do\n\n✅ Har wing ki tanki ka paani % mein, live Sheet se\n✅ Min se kam wali tanki laal ho jaati hai\n✅ \"Pump chalao\" list: kis tanki mein kitna litre chahiye\n✅ Ek click mein khaali tankiyon ka email alert\n\nComment mein \"TANKI\" likho 👇 DM mein bhej dunga.\nSave karo, kaam aayega 📌\nFollow karo @mis_tips_hindi Google Sheets, Apps Script aur automation ke liye.\n\n#googlesheets #appsscript #automation #society #watertank #excelhindi #mistips #googlesheetshindi #nocode #productivity"
+}
