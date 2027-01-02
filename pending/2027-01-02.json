@@ -1,0 +1,230 @@
+{
+ "tag": "PROPER",
+ "topic": "PROPER se Customer naam ka case sahi karna (amit sharma → Amit Sharma)",
+ "cover": [
+  "Naam ulte-seedhe?",
+  "amit SHARMA",
+  "PROPER lagao"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "lines": [
+    "Naam ka case kharab?",
+    "rAVI kumar, NEHA GUPTA",
+    "Report bekaar dikhe!"
+   ],
+   "box": [
+    "PROPER lagao",
+    "Har naam sahi case mein"
+   ],
+   "say": [
+    "Customer के नाम कहीं छोटे, कहीं CAPITAL में, जैसे rAVI kumar या NEHA GUPTA? Report एकदम बेकार दिखती है!",
+    "बस PROPER लगाओ, हर नाम सही case में आ जाएगा।"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Ye hai data:",
+   "subtitle": "Customer code aur naam",
+   "headers": [
+    "Code",
+    "Name",
+    "Sahi Naam"
+   ],
+   "rows": [
+    [
+     "C101",
+     "amit sharma",
+     ""
+    ],
+    [
+     "C102",
+     "NEHA GUPTA",
+     ""
+    ],
+    [
+     "C103",
+     "rAVI kumar",
+     ""
+    ],
+    [
+     "C104",
+     "pooja SINGH",
+     ""
+    ],
+    [
+     "C105",
+     "karan mehta",
+     ""
+    ]
+   ],
+   "note": [
+    "Case sab ulta-pulta hai",
+    "Dobara type mat karo"
+   ],
+   "refs": true,
+   "say": [
+    "ये है data। Customer का code और उसका नाम।",
+    "Case सब उल्टा-पुल्टा है, पर दोबारा type मत करो।"
+   ]
+  },
+  {
+   "type": "type",
+   "step": "Step 1",
+   "title": "C2 mein ye likho",
+   "headers": [
+    "Code",
+    "Name",
+    "Sahi Naam"
+   ],
+   "rows": [
+    [
+     "C101",
+     "amit sharma",
+     ""
+    ],
+    [
+     "C102",
+     "NEHA GUPTA",
+     ""
+    ],
+    [
+     "C103",
+     "rAVI kumar",
+     ""
+    ],
+    [
+     "C104",
+     "pooja SINGH",
+     ""
+    ],
+    [
+     "C105",
+     "karan mehta",
+     ""
+    ]
+   ],
+   "cell": [
+    0,
+    2
+   ],
+   "text": "=PROPER(B2)",
+   "result": "Amit Sharma",
+   "note": "Pehla letter capital!",
+   "refs": true,
+   "say": [
+    "Step one। C2 में ये formula लिखो,",
+    "equal to PROPER, bracket में B2।",
+    "Enter दबाओ। हर word का पहला letter capital, बाकी small!"
+   ]
+  },
+  {
+   "type": "keys",
+   "step": "Step 2",
+   "title": "C2 se C6 select karo",
+   "headers": [
+    "Code",
+    "Name",
+    "Sahi Naam"
+   ],
+   "rows": [
+    [
+     "C101",
+     "amit sharma",
+     "Amit Sharma"
+    ],
+    [
+     "C102",
+     "NEHA GUPTA",
+     ""
+    ],
+    [
+     "C103",
+     "rAVI kumar",
+     ""
+    ],
+    [
+     "C104",
+     "pooja SINGH",
+     ""
+    ],
+    [
+     "C105",
+     "karan mehta",
+     ""
+    ]
+   ],
+   "sel": [
+    0,
+    2
+   ],
+   "keys": [
+    "Ctrl",
+    "D"
+   ],
+   "fill": [
+    [
+     1,
+     2,
+     "Neha Gupta"
+    ],
+    [
+     2,
+     2,
+     "Ravi Kumar"
+    ],
+    [
+     3,
+     2,
+     "Pooja Singh"
+    ],
+    [
+     4,
+     2,
+     "Karan Mehta"
+    ]
+   ],
+   "done": "Saare naam sahi!",
+   "refs": true,
+   "say": [
+    "Step two। C2 से C6 तक select करो,",
+    "और दबाओ Control plus D।",
+    "सारे नाम सही! अब report साफ दिखेगी।"
+   ]
+  },
+  {
+   "type": "list",
+   "big": [
+    "UPPER, LOWER,",
+    "PROPER: teen bhai"
+   ],
+   "sub": "Kahan use karein:",
+   "items": [
+    "Customer naam list",
+    "Employee master",
+    "City / State naam",
+    "Mail merge data"
+   ],
+   "say": [
+    "याद रखो, UPPER सब capital करता है, LOWER सब small,",
+    "और PROPER हर word का पहला letter capital।",
+    "कहाँ use करें?",
+    "Customer की naam list में,",
+    "Employee master data में,",
+    "City और State के नाम में,",
+    "और mail merge वाले data में।"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": [
+    "इसे save कर लो, काम आएगा!",
+    "ऐसी ही Excel और MIS tips के लिए, follow करो!"
+   ]
+  }
+ ],
+ "caption": "Customer ke naam kahin small, kahin CAPITAL mein? PROPER se 1 second mein sahi karo! ✍️\n\nFormula:\n=PROPER(B2)\n\nKaise kaam karta hai:\nHar word ka pehla letter Capital, baaki sab small.\n\nResult:\namit sharma → Amit Sharma\nNEHA GUPTA → Neha Gupta\nrAVI kumar → Ravi Kumar\n\nTeen bhai yaad rakho:\n=UPPER(B2) → AMIT SHARMA\n=LOWER(B2) → amit sharma\n=PROPER(B2) → Amit Sharma\n\nTip: extra space bhi hai? =PROPER(TRIM(B2)) lagao.\nOriginal data waisa hi rehta hai. Final list chahiye to Copy > Paste Special > Values kar lo.\n\nKahan use karo:\n👉 Customer naam list saaf karna\n👉 Employee master data\n👉 City / State ke naam\n👉 Mail merge aur WhatsApp list\n\n(Har Excel version mein chalta hai.)\n\nSave karo, kaam aayega 📌\nDaily Excel & MIS tips ke liye Follow karo!\n\n#excel #exceltips #msexcel #exceltricks #excelformulas #proper #datacleaning #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #hinglish #officetips",
+ "id": "2027-01-02",
+ "tip_no": 53
+}
