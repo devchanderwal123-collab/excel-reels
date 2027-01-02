@@ -1,0 +1,33 @@
+Customer ke naam kahin small, kahin CAPITAL mein? PROPER se 1 second mein sahi karo! ✍️
+
+Formula:
+=PROPER(B2)
+
+Kaise kaam karta hai:
+Har word ka pehla letter Capital, baaki sab small.
+
+Result:
+amit sharma → Amit Sharma
+NEHA GUPTA → Neha Gupta
+rAVI kumar → Ravi Kumar
+
+Teen bhai yaad rakho:
+=UPPER(B2) → AMIT SHARMA
+=LOWER(B2) → amit sharma
+=PROPER(B2) → Amit Sharma
+
+Tip: extra space bhi hai? =PROPER(TRIM(B2)) lagao.
+Original data waisa hi rehta hai. Final list chahiye to Copy > Paste Special > Values kar lo.
+
+Kahan use karo:
+👉 Customer naam list saaf karna
+👉 Employee master data
+👉 City / State ke naam
+👉 Mail merge aur WhatsApp list
+
+(Har Excel version mein chalta hai.)
+
+Save karo, kaam aayega 📌
+Daily Excel & MIS tips ke liye Follow karo!
+
+#excel #exceltips #msexcel #exceltricks #excelformulas #proper #datacleaning #mis #misexecutive #dataanalyst #learnexcel #exceltutorial #hinglish #officetips

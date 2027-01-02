@@ -547,6 +547,16 @@
    "cover": "reels/2027-01-01-pm/cover.jpg",
    "page": "reels/2027-01-01-pm/",
    "caption_file": "reels/2027-01-01-pm/caption.txt"
+  },
+  {
+   "id": "2027-01-02",
+   "tip_no": 53,
+   "tag": "PROPER",
+   "topic": "PROPER se Customer naam ka case sahi karna (amit sharma → Amit Sharma)",
+   "video": "reels/2027-01-02/reel.mp4",
+   "cover": "reels/2027-01-02/cover.jpg",
+   "page": "reels/2027-01-02/",
+   "caption_file": "reels/2027-01-02/caption.txt"
   }
  ]
 }
