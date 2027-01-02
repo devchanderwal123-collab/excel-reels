@@ -1,0 +1,17 @@
+Salary slip banana ab 1 click ka kaam 💸
+
+Google Sheet + Apps Script se bana live Payday Desk:
+1️⃣ Sheet mein Emp ID, Naam, Dept, Basic, HRA, Bonus, Kati likho
+2️⃣ Apps Script mein Code.gs aur Index.html paste karo
+3️⃣ Deploy > Web app, link team ko bhej do
+
+✅ Har employee ki salary slip apne aap, net pay ke saath
+✅ Department chuno, sirf us team ki slips dikhengi
+✅ "Pay karo" dabao, slip nikal jaati hai aur Sheet mein Paid + date likh jaata hai
+✅ Paid ring, department bars aur latest paid list live update
+
+Comment mein "SALARY" likho 👇 DM mein bhej dunga.
+Save karo, kaam aayega 📌
+Follow karo Google Sheets, Apps Script aur automation ke aise aur tips ke liye.
+
+#googlesheets #appsscript #salaryslip #payroll #automation #excelhindi #hrtools #smallbusiness #officehacks #mis_tips_hindi

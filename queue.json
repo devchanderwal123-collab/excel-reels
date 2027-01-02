@@ -557,6 +557,18 @@
    "cover": "reels/2027-01-02/cover.jpg",
    "page": "reels/2027-01-02/",
    "caption_file": "reels/2027-01-02/caption.txt"
+  },
+  {
+   "id": "2027-01-02-pm",
+   "tip_no": 54,
+   "tag": "Salary Slip App",
+   "topic": "Salary slip app with Google Sheets + Apps Script",
+   "design": "card stack | pistachio mint with charcoal desk, vermilion red and powder blue | fanned perforated payslip cards with big serif net pay | top payslip tears off at the perforation and the paid ring fills",
+   "format": "A",
+   "video": "reels/2027-01-02-pm/reel.mp4",
+   "cover": "reels/2027-01-02-pm/cover.jpg",
+   "page": "reels/2027-01-02-pm/",
+   "caption_file": "reels/2027-01-02-pm/caption.txt"
   }
  ]
 }

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500..900&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--pis:#cfe8b8;--ink:#1c211e;--desk:#222826;--paper:#fbf9f0;--ver:#ff4a2e;--pb:#b8d8f5;--pbd:#1f4f86;--mut:#6b7567;--stub:#e6f2d8}
+body{font-family:'Schibsted Grotesk','Segoe UI',Arial,sans-serif;background:radial-gradient(900px 500px at 85% 0,#e4f3d6,transparent),var(--pis);color:var(--ink);padding:22px 26px;min-height:100vh;font-weight:500;font-size:16px}
+h1,h3,.n,.net strong,.stub b{font-family:'Bodoni Moda',Georgia,serif}
+.top{display:flex;align-items:center;gap:14px;height:60px;margin-bottom:16px}
+h1{font-size:40px;font-weight:800;letter-spacing:-1px;margin-right:auto;line-height:1}h1 small{font:700 14px 'Schibsted Grotesk',Arial,sans-serif;letter-spacing:3px;display:block;color:var(--mut);margin-top:4px}
+button{font:700 16px 'Schibsted Grotesk','Segoe UI',Arial,sans-serif;cursor:pointer;border:0}
+#f{display:flex;background:var(--desk);padding:6px;border-radius:16px}
+#f button{background:none;color:#cfe8b8;padding:11px 18px;border-radius:11px}
+#f button.on{background:var(--pis);color:var(--ink)}
+#pay{background:var(--ver);color:#fff;padding:16px 26px;border-radius:16px;font-size:18px;box-shadow:0 10px 24px rgba(255,74,46,.35)}
+#pay:disabled{opacity:.45;cursor:default}
+.g{display:grid;grid-template-columns:650px 1fr;grid-template-rows:262px 196px 1fr;gap:16px;height:712px}
+.c{border-radius:34px;padding:22px 26px;position:relative;overflow:hidden}
+h2{font-size:15px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:12px}
+.desk{grid-row:span 3;overflow:visible;z-index:2;background:var(--desk);color:#e9f4dc;border-radius:30px;
+ background-image:linear-gradient(rgba(207,232,184,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(207,232,184,.07) 1px,transparent 1px);background-size:40px 40px}
+.desk h2{display:flex;justify-content:space-between;color:#cfe8b8}.desk h2 span{color:#fff;background:var(--ver);border-radius:20px;padding:3px 12px;letter-spacing:1px}
+.stk{position:absolute;left:34px;top:76px;width:590px;height:430px}
+.slip{position:absolute;left:0;top:0;width:540px;height:370px;display:flex}
+.slip .stub,.slip .sb{background:var(--paper);color:var(--ink);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.stub{width:118px;border-radius:18px 0 0 18px;background:var(--stub)!important;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:20px 0 18px}
+.stub b{writing-mode:vertical-rl;transform:rotate(180deg);font-size:34px;font-weight:800;letter-spacing:1px}
+.stub small{font-size:14px;font-weight:800;letter-spacing:1px}
+.stub i{display:block;width:62px;height:34px;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 5px,var(--ink) 5px 6px,transparent 6px 10px)}
+.sb{flex:1;border-radius:0 18px 18px 0;padding:24px 30px 22px 30px;position:relative;overflow:hidden;
+ border-left:5px dotted var(--pis)}
+.sb:after{content:'\20B9';position:absolute;right:-18px;top:-64px;font:800 230px 'Bodoni Moda',Georgia,serif;color:rgba(31,79,134,.06)}
+.sh{display:flex;align-items:center;gap:12px}
+h3{font-size:36px;font-weight:800;letter-spacing:-.5px;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dp{background:var(--pb);color:var(--pbd);font-weight:800;font-size:14px;border-radius:20px;padding:5px 12px;flex:none}
+.sub{color:var(--mut);font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin:6px 0 14px}
+.ln{display:grid;grid-template-columns:1fr auto;row-gap:9px;font-size:20px;font-weight:600;padding-bottom:14px;border-bottom:2px dashed #cfd6c6}
+.ln em{font-style:normal;text-align:right;font-weight:700}.ln em.m{color:var(--ver)}
+.net{display:flex;align-items:flex-end;justify-content:space-between;margin-top:12px}
+.net span{font-weight:800;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--mut);padding-bottom:10px}
+.net strong{font-size:64px;font-weight:900;color:var(--ver);letter-spacing:-1.5px;line-height:1}
+.none{position:absolute;left:34px;top:190px;width:560px;text-align:center;font:800 40px 'Bodoni Moda',Georgia,serif;color:#cfe8b8}
+.sum{position:absolute;left:26px;right:26px;bottom:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sum div{background:rgba(207,232,184,.1);border-radius:20px;padding:14px 18px}.sum small{display:block;font-size:13px;font-weight:800;letter-spacing:2px;color:#9fb394}
+.sum b{font:800 32px 'Bodoni Moda',Georgia,serif;color:#fff}
+.tot{background:var(--ver);color:#fff}.tot h2{color:#ffe0d8}
+.tot .n{font-size:58px;font-weight:900;letter-spacing:-2px;line-height:1}
+.tot svg{position:absolute;right:20px;top:22px;width:200px;height:200px}
+.tot svg text{font-family:'Bodoni Moda',Georgia,serif;font-weight:900;fill:#fff}
+.chips{display:flex;flex-direction:column;gap:8px;margin-top:20px;align-items:flex-start}.chips span{background:rgba(255,255,255,.2);border-radius:30px;padding:8px 16px;font-weight:700}
+.dep{background:var(--pb);color:var(--pbd)}
+.b{display:flex;align-items:center;gap:12px;font-weight:700;margin-top:11px}.b span{width:76px}.b em{font-style:normal;width:62px;text-align:right}
+.trk{flex:1;height:22px;border-radius:8px;background:rgba(31,79,134,.16);position:relative;overflow:hidden}.trk i,.trk u{position:absolute;left:0;top:0;bottom:0;border-radius:8px}.trk i{background:rgba(31,79,134,.35)}.trk u{background:var(--pbd)}
+.lst{background:var(--paper)}.lst h2{color:var(--mut)}
+.o{display:flex;align-items:center;gap:12px;font-weight:700;margin-top:10px}
+.o i{width:40px;height:40px;border-radius:12px;background:var(--pis);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;flex:none}
+.o small{display:block;color:var(--mut);font-size:13px}.o em{margin-left:auto;font-style:normal}
+.err{background:var(--paper);border-radius:24px;padding:30px;font-size:22px;font-weight:700}
+@media(max-width:800px){body{padding:14px}.top{height:auto;flex-wrap:wrap;gap:10px}h1{font-size:30px;width:100%}#f{order:3;width:100%}#f button{flex:1;padding:9px 4px;font-size:14px}#pay{padding:11px 16px;font-size:15px;position:absolute;right:14px;top:18px}
+.g{display:flex;flex-direction:column;height:auto;gap:12px}.desk{height:440px}.stk{left:16px;top:64px;transform:scale(.58);transform-origin:0 0}.none{left:0;width:100%;font-size:28px}
+.sum{left:14px;right:14px;bottom:14px;gap:8px}.sum div{padding:10px 12px}.sum b{font-size:21px}.sum small{font-size:11px}
+.c{padding:18px 20px;border-radius:26px}.tot{height:230px}.tot .n{font-size:42px}.tot svg{width:150px;height:150px;top:40px;right:12px}.b span{width:64px}}
+</style>
+</head>
+<body>
+<div class="top"><h1>Payday Desk<small id="mon"></small></h1><div id="f"></div><button id="pay">Pay karo &rarr;</button></div>
+<div class="g" id="body">
+  <div class="c desk"><h2>Pending salary slips <span id="pn"></span></h2><div class="stk" id="stk"></div>
+    <div class="sum"><div><small>GROSS</small><b id="sg"></b></div><div><small>KATI</small><b id="sd"></b></div><div><small>NET</small><b id="sn"></b></div></div></div>
+  <div class="c tot"><h2>Is mahine ki salary</h2><div class="n" id="tot"></div><div class="chips" id="chips"></div><svg id="ring" viewBox="0 0 200 200"></svg></div>
+  <div class="c dep"><h2>Department</h2><div id="bars"></div></div>
+  <div class="c lst"><h2>Abhi paid hue</h2><div id="o"></div></div>
+</div>
+<script>
+var MONTH = 'Dec 2026'; // <- kis mahine ki salary
+var ROWS = [], DEPTS = [], dept = 'All', last = null, busy = false;
+var SLOT = [[0, 0, -2], [18, 16, 2.5], [32, 30, -1], [44, 44, 3.5]];
+
+function $(id) { return document.getElementById(id); }
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function sv(box, tag, at, text) {
+  var e = document.createElementNS('http://www.w3.org/2000/svg', tag), k;
+  for (k in at) e.setAttribute(k, at[k]);
+  if (text !== undefined) e.textContent = text;
+  box.appendChild(e);
+  return e;
+}
+function rs(n) { return '\u20B9' + Math.round(n).toLocaleString('en-IN'); }
+function kk(n) { return (n / 1000).toFixed(0) + 'K'; }
+function net(r) { return r[3] + r[4] + r[5] - r[6]; }
+function clear(id) { var b = $(id); b.textContent = ''; return b; }
+function ease(x) { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); }
+var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function day(s) { return s.length >= 10 ? s.substring(8, 10) + ' ' + MON[Number(s.substring(5, 7)) - 1] : s; }
+
+// Ek department ke saare numbers nikalo
+function calc(d) {
+  var c = { dept: d, n: 0, np: 0, tot: 0, paidAmt: 0, gross: 0, ded: 0, pend: [], paid: [], depts: {} }, i, r, x, p;
+  for (i = 0; i < ROWS.length; i++) {
+    r = ROWS[i]; x = net(r);
+    p = c.depts[r[2]] || (c.depts[r[2]] = { sum: 0, paid: 0 });
+    p.sum += x; if (r[7]) p.paid += x;
+    if (d !== 'All' && r[2] !== d) continue;
+    c.n++; c.tot += x; c.gross += r[3] + r[4] + r[5]; c.ded += r[6];
+    if (r[7]) { c.np++; c.paidAmt += x; c.paid.unshift(r); } else c.pend.push(r);
+  }
+  c.paid.sort(function (a, b) { return a[8] < b[8] ? 1 : a[8] > b[8] ? -1 : 0; });
+  return c;
+}
+
+function slip(r) {
+  var s = el('div', 'slip'), st = s.appendChild(el('div', 'stub')), b = s.appendChild(el('div', 'sb')), h, g, n, i, L;
+  st.appendChild(el('b', '', MONTH)); st.appendChild(el('i')); st.appendChild(el('small', '', r[0]));
+  h = b.appendChild(el('div', 'sh')); h.appendChild(el('h3', '', r[1])); h.appendChild(el('span', 'dp', r[2]));
+  b.appendChild(el('div', 'sub', 'Salary slip \u00B7 ' + MONTH));
+  g = b.appendChild(el('div', 'ln'));
+  L = [['Basic', r[3]], ['HRA', r[4]], ['Bonus', r[5]], ['Kati (PF + Tax)', -r[6]]];
+  for (i = 0; i < L.length; i++) {
+    g.appendChild(el('span', '', L[i][0]));
+    g.appendChild(el('em', L[i][1] < 0 ? 'm' : '', (L[i][1] < 0 ? '- ' : '') + rs(Math.abs(L[i][1]))));
+  }
+  n = b.appendChild(el('div', 'net')); n.appendChild(el('span', '', 'Net pay')); n.appendChild(el('strong', '', rs(net(r))));
+  return s;
+}
+
+// a se b tak animate: k = 0 se 1
+function draw(a, b, k) {
+  function mix(x, y) { return (x || 0) + ((y || 0) - (x || 0)) * k; }
+  var i, e, s, w, x, box, max = 1, enter = a === ZERO || a.dept !== b.dept, list = b.pend.slice(0, 4);
+  $('mon').textContent = MONTH.toUpperCase() + ' \u00B7 ' + b.n + ' LOG';
+  $('pn').textContent = b.pend.length;
+  $('pay').disabled = !b.pend.length || busy;
+
+  // slip stack: sabse upar agli slip
+  box = clear('stk');
+  for (i = list.length - 1; i >= 0; i--) {
+    s = box.appendChild(slip(list[i]));
+    x = enter ? ease(k * 1.7 - i * .22) : 1;
+    s.style.transform = 'translate(' + SLOT[i][0] + 'px,' + (SLOT[i][1] + (1 - x) * 80) + 'px) rotate(' + SLOT[i][2] + 'deg)';
+    s.style.opacity = x;
+  }
+  if (!list.length) box.appendChild(el('div', 'none', 'Sab ki salary ho gayi!'));
+  $('sg').textContent = kk(mix(a.gross, b.gross));
+  $('sd').textContent = kk(mix(a.ded, b.ded));
+  $('sn').textContent = kk(mix(a.tot, b.tot));
+
+  // total + paid ring
+  $('tot').textContent = rs(mix(a.tot, b.tot));
+  box = clear('chips');
+  box.appendChild(el('span', '', rs(mix(a.paidAmt, b.paidAmt)) + ' paid'));
+  box.appendChild(el('span', '', rs(mix(a.tot - a.paidAmt, b.tot - b.paidAmt)) + ' baaki'));
+  box = clear('ring'); w = b.n ? mix(a.n ? a.np / a.n : 0, b.np / b.n) : 0;
+  sv(box, 'circle', { cx: 100, cy: 100, r: 78, style: 'fill:none;stroke:rgba(255,255,255,.22);stroke-width:22' });
+  sv(box, 'circle', { cx: 100, cy: 100, r: 78, transform: 'rotate(-90 100 100)', 'stroke-dasharray': (w * 490) + ' 500',
+    style: 'fill:none;stroke:#b8d8f5;stroke-width:22;stroke-linecap:round' });
+  sv(box, 'text', { x: 100, y: 108, 'text-anchor': 'middle', style: 'font-size:46px' }, Math.round(mix(a.np, b.np)) + '/' + b.n);
+  sv(box, 'text', { x: 100, y: 136, 'text-anchor': 'middle', style: "font:700 16px 'Schibsted Grotesk',Arial,sans-serif" }, 'paid');
+
+  // department bars: halka = total, gehra = paid
+  box = clear('bars');
+  for (i = 0; i < DEPTS.length; i++) max = Math.max(max, b.depts[DEPTS[i]].sum);
+  for (i = 0; i < DEPTS.length; i++) {
+    x = b.depts[DEPTS[i]]; s = a.depts && a.depts[DEPTS[i]] || { sum: 0, paid: 0 };
+    e = el('div', 'b'); e.appendChild(el('span', '', DEPTS[i]));
+    w = e.appendChild(el('div', 'trk'));
+    w.appendChild(el('i')).style.width = mix(s.sum, x.sum) / max * 100 + '%';
+    w.appendChild(el('u')).style.width = mix(s.paid, x.paid) / max * 100 + '%';
+    e.appendChild(el('em', '', kk(mix(s.sum, x.sum))));
+    e.style.opacity = b.dept === 'All' || b.dept === DEPTS[i] ? 1 : 1 - .6 * k;
+    box.appendChild(e);
+  }
+
+  // latest paid
+  box = clear('o');
+  for (i = 0; i < Math.min(3, b.paid.length); i++) {
+    x = b.paid[i]; e = el('div', 'o');
+    e.appendChild(el('i', '', x[1].charAt(0)));
+    s = e.appendChild(el('div', '', x[1])); s.appendChild(el('small', '', 'Paid \u00B7 ' + day(x[8])));
+    e.appendChild(el('em', '', rs(net(x)))); box.appendChild(e);
+  }
+}
+
+// Pay: upar wali slip perforation se phat ke nikalti hai (p = 0 se 1)
+function tear(p) {
+  var s = $('stk').lastChild, i, k;
+  if (!s || s.className !== 'slip') return;
+  s.querySelector('.sb').style.transform = p ? 'translate(' + (p * 760) + 'px,' + (-p * 260 + Math.sin(p * 3) * 40) + 'px) rotate(' + (p * 24) + 'deg)' : '';
+  k = ease((p - .2) / .4);
+  s.querySelector('.stub').style.opacity = 1 - k;
+  s.querySelector('.stub').style.transform = p ? 'translateY(' + k * 90 + 'px) rotate(' + (-k * 8) + 'deg)' : '';
+  k = ease((p - .3) / .7);
+  for (i = 1; i < $('stk').children.length; i++) {
+    var e = $('stk').children[$('stk').children.length - 1 - i], A = SLOT[i], B = SLOT[i - 1];
+    e.style.transform = 'translate(' + (A[0] + (B[0] - A[0]) * k) + 'px,' + (A[1] + (B[1] - A[1]) * k) + 'px) rotate(' + (A[2] + (B[2] - A[2]) * k) + 'deg)';
+  }
+}
+
+function buttons() {
+  var box = clear('f'), list = ['All'].concat(DEPTS), i, b;
+  for (i = 0; i < list.length; i++) {
+    b = el('button', list[i] === dept ? 'on' : '', list[i]);
+    b.onclick = (function (n) { return function () { if (!busy) pick(n); }; })(list[i]);
+    box.appendChild(b);
+  }
+}
+var ZERO = { pend: [], paid: [], depts: {} };
+function animate(from, to, then) {
+  var s = null;
+  last = to;
+  function step(ts) {
+    if (last !== to) return;
+    if (s === null) s = ts;
+    var x = Math.min(1, (ts - s) / 700);
+    draw(from, to, ease(x));
+    if (x < 1) requestAnimationFrame(step); else if (then) then();
+  }
+  requestAnimationFrame(step);
+}
+function pick(n) { dept = n; buttons(); animate(last || ZERO, calc(n)); }
+function pay() {
+  var c = last, r = c && c.pend[0], s = null;
+  if (!r || busy) return;
+  busy = true; $('pay').disabled = true;
+  function step(ts) {
+    if (s === null) s = ts;
+    var x = Math.min(1, (ts - s) / 800);
+    tear(x);
+    if (x < 1) return requestAnimationFrame(step);
+    google.script.run.withSuccessHandler(function (rows) {
+      busy = false; setRows(rows); buttons(); animate(c, calc(dept));
+    }).withFailureHandler(function (e) { busy = false; draw(c, c, 1); alert('Error: ' + e.message); }).markPaid(r[0]);
+  }
+  requestAnimationFrame(step);
+}
+$('pay').onclick = pay;
+function setRows(rows) {
+  var i; ROWS = rows; DEPTS = [];
+  for (i = 0; i < rows.length; i++) if (DEPTS.indexOf(rows[i][2]) < 0) DEPTS.push(rows[i][2]);
+  if (dept !== 'All' && DEPTS.indexOf(dept) < 0) dept = 'All';
+}
+function fail(e) { clear('body').appendChild(el('div', 'err', 'Error: ' + e.message)); }
+if (window.google && google.script) {
+  google.script.run.withSuccessHandler(function (rows) { setRows(rows); pick('All'); }).withFailureHandler(fail).getSlips();
+}
+</script>
+</body>
+</html>
